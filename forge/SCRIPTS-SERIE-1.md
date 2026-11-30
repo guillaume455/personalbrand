@@ -42,6 +42,7 @@ Même budget de départ. Douze fois plus de ventes.
 La voiture qui fait la plus belle marge sur le papier, c'est souvent celle qui fait tourner ton argent le moins vite. Ce qui compte, ce n'est pas la marge d'une vente. C'est combien de fois ton argent revient dans l'année.
 Et il y a le risque. Une panne sur une sportive se paie au prix d'une sportive. Sur une citadine, c'est cinq fois moins.
 Au début, prends les voitures qui tournent vite et qui cassent pas cher.
+Et si tu vends sans acheter, tu n'immobilises même pas ces trente mille euros. Ce qui compte, c'est le nombre de voitures que tu vends.
 Moi, c'est Guillaume Herbin, fondateur du programme FORGE. Si tu veux apprendre ce métier, abonne-toi.
 
 ## 5. voix-off-garantie-forge.mp3 (ex « Extension de garantie »)
@@ -55,6 +56,7 @@ Deux : la vétusté. Plus ta voiture a de kilomètres, moins la pièce est rembo
 Trois : le remboursement. La garantie paie le garage, ou c'est toi qui avances l'argent ?
 Quatre : les exclusions. Tout ce qui n'est pas couvert.
 Demande au vendeur de te montrer ces quatre lignes. S'il te les montre, tu sais ce que tu achètes. S'il bafouille, tu as ta réponse.
+Et si c'est toi qui vends, montre ces quatre lignes avant qu'on te les demande. C'est comme ça qu'on gagne la confiance d'un client.
 Moi, c'est Guillaume Herbin, fondateur du programme FORGE. Si tu veux apprendre ce métier, abonne-toi.
 
 ## 6. voix-off-porsche-forge.mp3 (ex « L'annonce que personne ne voulait »)
