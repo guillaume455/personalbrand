@@ -19,7 +19,7 @@ SCENES = [
       sfx=[("impact-bass-1", "trois", 1, -.1, .2)]),
  dict(id="05-prix", name="Le prix moyen", window=(30, 37), chunks=["Quatre~:", "*20~200~euros*", "de prix moyen,", "en *baisse*", "de près de 4~%", "sur un an.", "Les prix *descendent*."],
       shots=[("x4.jpg", None, "55% 50%"), ("parc3.jpg", "baisse", "60% 50%"), ("parc2.jpg", "descendent", "35% 50%")],
-      items=[B("4", "quatre", 260, 240, "n"), B("20 200 €", "20200euros", 760, 200), K("PRIX MOYEN", "prix", 960), SRC("SOURCE · LA CENTRALE, 2025", "prix", 1040), K("- 4 % SUR UN AN", "baisse", 960), T("LES PRIX|DESCENDENT", "descendent", 560)],
+      items=[B("4", "quatre", 260, 240, "n"), B("20 200 €", "20200euros", 760, 200), K("PRIX MOYEN", "prix", 960), SRC("SOURCE · LA CENTRALE, 2025", "prix", 1040), K("- 4 % SUR UN AN", "baisse", 960), T("LES PRIX DESCENDENT", "descendent", 1120, 72)],
       sfx=[("impact-bass-1", "quatre", 1, -.1, .2)]),
  dict(id="06-delai", name="Le délai", window=(37, 49), chunks=["Cinq~:", "*147~jours*.", "C'est le temps moyen", "qu'une voiture reste", "chez un marchand", "avant d'être vendue.", "Cinq *mois*.", "Si tu vends", "en *30~jours*,", "tu es cinq fois", "plus *rapide*", "que le marché."],
       shots=[("parc4.jpg", None, "50% 50%"), ("parc1.jpg", "marchand", "30% 50%"), ("golf.jpg", "si", "45% 50%"), ("x4.jpg", "rapide", "55% 50%")],
