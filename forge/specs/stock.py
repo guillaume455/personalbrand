@@ -11,7 +11,7 @@ SCENES = [
  dict(id="03-acheter", name="Acheter pour revendre", window=(9, 24), chunks=["Le premier l'achète", "*12~000* euros,", "avec son *argent*.", "Il la *stocke*.", "Et pendant qu'elle dort,", "elle *coûte*~:", "les frais", "sur l'argent immobilisé,", "la place, le parc.", "Et tout le *risque*", "est pour lui~:", "la garantie légale,", "les vices cachés,", "et la voiture", "qui peut rester des mois", "sans se vendre."],
       shots=[("parc3.jpg", None, "60% 50%"), ("parc2.jpg", "stocke", "35% 50%"), ("parc4.jpg", "frais", "50% 50%"), ("ph-moteur22.jpg", "risque", "50% 50%"), ("parc1.jpg", "mois", "30% 50%")],
       items=[T("ACHETER|POUR REVENDRE", "premier"), B("12 000 €", "12000"), K("DE SON ARGENT", "argent"), T("IL LA STOCKE", "stocke"),
-             K("FRAIS · PLACE · PARC", "frais"), ST("TOUT LE RISQUE : POUR LUI", "risque"), K("GARANTIE LÉGALE · VICES CACHÉS", "garantie"), K("DES MOIS SANS SE VENDRE", "mois")],
+             K("FRAIS · PLACE · PARC", "frais"), ST("TOUT LE RISQUE : POUR LUI", "risque", 820), K("GARANTIE LÉGALE · VICES CACHÉS", "garantie"), K("DES MOIS SANS SE VENDRE", "mois")],
       sfx=[("impact-bass-2", "risque", 1, -.1, .26)]),
  dict(id="04-sans-acheter", name="Vendre sans acheter", window=(24, 35), chunks=["Le second", "n'achète *rien*.", "Le propriétaire", "lui confie la *vente*.", "Il *estime* la voiture,", "il fait l'*annonce*,", "il trouve le *client*.", "La voiture reste", "au *propriétaire*", "jusqu'à la vente."],
       shots=[("x4.jpg", None, "55% 50%"), ("fiat.jpg", "propriétaire", "50% 50%"), ("parc3.jpg", "estime", "60% 50%"), ("golf.jpg", "l'annonce", "45% 50%"), ("20140606_174128.jpg", "client", "50% 50%"), ("x4.jpg", "reste", "40% 50%")],

@@ -7,7 +7,7 @@ SCENES = [
       items=[T("TU TROUVES TES CLIENTS|AU TÉLÉPHONE ?", None, 330, 92), ST("PROBLÈME", "problème", 900), K("DEPUIS LE 11 AOÛT", "11août", 1090)]),
  dict(id="02-loi", name="La loi", window=(4, 10), chunks=["La loi est *passée*~:", "tu n'as plus le droit", "d'appeler un particulier", "pour lui proposer", "de vendre sa voiture,", "sans son *accord*."],
       shots=[("fiat.jpg", None, "50% 50%"), ("x4.jpg", "particulier", "55% 50%")],
-      items=[T("LA LOI EST PASSÉE", "loi"), K("APPELER UN PARTICULIER", "particulier"), ST("SANS ACCORD : INTERDIT", "accord")]),
+      items=[T("LA LOI EST PASSÉE", "loi"), K("APPELER UN PARTICULIER", "particulier"), ST("SANS ACCORD : INTERDIT", "accord", 1170)]),
  dict(id="03-mourait", name="Le téléphone mourait", window=(10, 17), chunks=["Mais soyons honnêtes,", "le téléphone", "mourait *déjà*.", "Quand j'ai commencé,", "sur *dix* appels,", "je décrochais", "*neuf* rendez-vous.", "Aujourd'hui, *trois*."],
       shots=[("parc1.jpg", None, "30% 50%"), ("20140530_170820.jpg", "commencé", "40% 50%"), ("parc2.jpg", "aujourd'hui", "35% 50%")],
       items=[T("LE TÉLÉPHONE|MOURAIT DÉJÀ", "mais"), B("9 / 10", "neuf"), K("RENDEZ-VOUS DÉCROCHÉS", "rendez-vous"), B("3 / 10", "trois")]),
