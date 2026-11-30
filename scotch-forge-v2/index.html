@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0A0A0A;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="55.43"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="el-01-hook"
+        class="scene"
+        data-composition-id="01-hook"
+        data-composition-src="compositions/frames/01-hook.html"
+        data-start="0"
+        data-duration="3.9"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-02-promesse"
+        class="scene"
+        data-composition-id="02-promesse"
+        data-composition-src="compositions/frames/02-promesse.html"
+        data-start="3.9"
+        data-duration="3.63"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-03-histoire"
+        class="scene"
+        data-composition-id="03-histoire"
+        data-composition-src="compositions/frames/03-histoire.html"
+        data-start="7.529999999999999"
+        data-duration="6"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-04-revelation"
+        class="scene"
+        data-composition-id="04-revelation"
+        data-composition-src="compositions/frames/04-revelation.html"
+        data-start="13.53"
+        data-duration="6.4"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-05-pivot"
+        class="scene"
+        data-composition-id="05-pivot"
+        data-composition-src="compositions/frames/05-pivot.html"
+        data-start="19.93"
+        data-duration="4.73"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-06-bascule"
+        class="scene"
+        data-composition-id="06-bascule"
+        data-composition-src="compositions/frames/06-bascule.html"
+        data-start="24.66"
+        data-duration="6.33"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-07-verif1"
+        class="scene"
+        data-composition-id="07-verif1"
+        data-composition-src="compositions/frames/07-verif1.html"
+        data-start="30.990000000000002"
+        data-duration="3.07"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-08-verif2"
+        class="scene"
+        data-composition-id="08-verif2"
+        data-composition-src="compositions/frames/08-verif2.html"
+        data-start="34.06"
+        data-duration="4.3"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-09-verif3"
+        class="scene"
+        data-composition-id="09-verif3"
+        data-composition-src="compositions/frames/09-verif3.html"
+        data-start="38.36"
+        data-duration="4.07"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-10-verif4"
+        class="scene"
+        data-composition-id="10-verif4"
+        data-composition-src="compositions/frames/10-verif4.html"
+        data-start="42.43"
+        data-duration="4.1"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-11-regle"
+        class="scene"
+        data-composition-id="11-regle"
+        data-composition-src="compositions/frames/11-regle.html"
+        data-start="46.53"
+        data-duration="3.1"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-12-signature"
+        class="scene"
+        data-composition-id="12-signature"
+        data-composition-src="compositions/frames/12-signature.html"
+        data-start="49.63"
+        data-duration="2.87"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-13-fin"
+        class="scene"
+        data-composition-id="13-fin"
+        data-composition-src="compositions/frames/13-fin.html"
+        data-start="52.5"
+        data-duration="2.93"
+        data-track-index="1"
+      ></div>
+      <audio id="mix" data-start="0" data-duration="55.433" data-track-index="11" src="assets/audio/mix.wav" data-volume="1"></audio>
+
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
