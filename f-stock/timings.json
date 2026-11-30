@@ -1,0 +1,86 @@
+{
+ "provisional": false,
+ "total": 56.833,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Hook",
+   "start": 0.0,
+   "end": 5.767,
+   "dur": 5.767,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "Tu veux vendre des voitures. D'accord. Mais tu veux porter le stock, ou pas ? Parce que ce sont deux métiers différents."
+  },
+  {
+   "n": 2,
+   "id": "02-voiture",
+   "name": "La même voiture",
+   "start": 5.767,
+   "end": 9.067,
+   "dur": 3.3,
+   "src": "compositions/frames/02-voiture.html",
+   "vo": "Prenons la même voiture, 15 000 euros, vendue au même client."
+  },
+  {
+   "n": 3,
+   "id": "03-acheter",
+   "name": "Acheter pour revendre",
+   "start": 9.067,
+   "end": 23.7,
+   "dur": 14.633,
+   "src": "compositions/frames/03-acheter.html",
+   "vo": "Le premier l'achète 12 000 euros, avec son argent. Il la stocke. Et pendant qu'elle dort, elle coûte : les frais sur l'argent immobilisé, la place, le parc. Et tout le risque est pour lui : la garantie légale, les vices cachés, et la voiture qui peut rester des mois sans se vendre."
+  },
+  {
+   "n": 4,
+   "id": "04-sans-acheter",
+   "name": "Vendre sans acheter",
+   "start": 23.7,
+   "end": 32.667,
+   "dur": 8.967,
+   "src": "compositions/frames/04-sans-acheter.html",
+   "vo": "Le second n'achète rien. Le propriétaire lui confie la vente. Il estime la voiture, il fait l'annonce, il trouve le client. La voiture reste au propriétaire jusqu'à la vente."
+  },
+  {
+   "n": 5,
+   "id": "05-face",
+   "name": "Face à face",
+   "start": 32.667,
+   "end": 38.067,
+   "dur": 5.4,
+   "src": "compositions/frames/05-face.html",
+   "vo": "D'un côté, 12 000 euros immobilisés et tous les risques. De l'autre, zéro euro dans la voiture."
+  },
+  {
+   "n": 6,
+   "id": "06-avantage",
+   "name": "L'avantage",
+   "start": 38.067,
+   "end": 50.867,
+   "dur": 12.8,
+   "src": "compositions/frames/06-avantage.html",
+   "vo": "Avec 5 000 euros en poche, tu ne peux pas acheter de stock. Mais tu peux déjà vendre des voitures sans les acheter. Certains passent au stock plus tard. Beaucoup choisissent de ne jamais le faire. Parce que ne pas avoir de stock, ce n'est pas une étape. C'est un avantage."
+  },
+  {
+   "n": 7,
+   "id": "07-signature",
+   "name": "Signature",
+   "start": 50.867,
+   "end": 53.767,
+   "dur": 2.9,
+   "src": "compositions/frames/07-signature.html",
+   "vo": "Moi, c'est Guillaume Herbin, fondateur du programme FORGE."
+  },
+  {
+   "n": 8,
+   "id": "08-fin",
+   "name": "Carton de fin",
+   "start": 53.767,
+   "end": 56.833,
+   "dur": 3.066,
+   "src": "compositions/frames/08-fin.html",
+   "vo": "Si tu veux apprendre ce métier, abonne-toi."
+  }
+ ]
+}

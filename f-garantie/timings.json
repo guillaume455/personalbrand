@@ -1,0 +1,96 @@
+{
+ "provisional": false,
+ "total": 62.267,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Hook",
+   "start": 0.0,
+   "end": 6.167,
+   "dur": 6.167,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "L'extension de garantie : arnaque, ou vrai bon plan ? J'en vends depuis seize ans. Réponse avec deux clients."
+  },
+  {
+   "n": 2,
+   "id": "02-principe",
+   "name": "Le principe",
+   "start": 6.167,
+   "end": 12.0,
+   "dur": 5.833,
+   "src": "compositions/frames/02-principe.html",
+   "vo": "Le principe : quand tu achètes une voiture d'occasion, tu peux payer un supplément pour que les grosses pannes ne soient plus pour toi."
+  },
+  {
+   "n": 3,
+   "id": "03-non",
+   "name": "Le premier dit non",
+   "start": 12.0,
+   "end": 17.833,
+   "dur": 5.833,
+   "src": "compositions/frames/03-non.html",
+   "vo": "Le premier dit non merci. Huit mois plus tard, sa boîte de vitesses lâche. Il a payé 6 700 euros."
+  },
+  {
+   "n": 4,
+   "id": "04-oui",
+   "name": "Le deuxième dit oui",
+   "start": 17.833,
+   "end": 25.4,
+   "dur": 7.567,
+   "src": "compositions/frames/04-oui.html",
+   "vo": "Le deuxième dit oui. Un jour, son turbo casse : 2 500 euros. Lui, il a payé zéro. La garantie a réglé le garage."
+  },
+  {
+   "n": 5,
+   "id": "05-non",
+   "name": "Toujours un bon plan ?",
+   "start": 25.4,
+   "end": 29.433,
+   "dur": 4.033,
+   "src": "compositions/frames/05-non.html",
+   "vo": "Donc toujours un bon plan ? Non. Tout dépend de quatre lignes du contrat."
+  },
+  {
+   "n": 6,
+   "id": "06-lignes",
+   "name": "Les quatre lignes",
+   "start": 29.433,
+   "end": 44.7,
+   "dur": 15.267,
+   "src": "compositions/frames/06-lignes.html",
+   "vo": "Un : le plafond. Le maximum que la garantie paie par panne. Deux : la vétusté. Plus ta voiture a de kilomètres, moins la pièce est remboursée. Trois : le remboursement. La garantie paie le garage, ou c'est toi qui avances l'argent ? Quatre : les exclusions. Tout ce qui n'est pas couvert."
+  },
+  {
+   "n": 7,
+   "id": "07-demande",
+   "name": "Demande les 4 lignes",
+   "start": 44.7,
+   "end": 56.6,
+   "dur": 11.9,
+   "src": "compositions/frames/07-demande.html",
+   "vo": "Demande au vendeur de te montrer ces quatre lignes. S'il te les montre, tu sais ce que tu achètes. S'il bafouille, tu as ta réponse. Et si c'est toi qui vends, montre ces quatre lignes avant qu'on te les demande. C'est comme ça qu'on gagne la confiance d'un client."
+  },
+  {
+   "n": 8,
+   "id": "08-signature",
+   "name": "Signature",
+   "start": 56.6,
+   "end": 59.4,
+   "dur": 2.8,
+   "src": "compositions/frames/08-signature.html",
+   "vo": "Moi, c'est Guillaume Herbin, fondateur du programme FORGE."
+  },
+  {
+   "n": 9,
+   "id": "09-fin",
+   "name": "Carton de fin",
+   "start": 59.4,
+   "end": 62.267,
+   "dur": 2.867,
+   "src": "compositions/frames/09-fin.html",
+   "vo": "Si tu veux apprendre ce métier, abonne-toi."
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "provisional": false,
+ "total": 51.833,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Hook",
+   "start": 0.0,
+   "end": 3.933,
+   "dur": 3.933,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "Tu as 30 000 euros et douze mois devant toi. Deux façons de les placer."
+  },
+  {
+   "n": 2,
+   "id": "02-sportive",
+   "name": "La sportive",
+   "start": 3.933,
+   "end": 8.933,
+   "dur": 5.0,
+   "src": "compositions/frames/02-sportive.html",
+   "vo": "Option un : une sportive à 30 000. Elle met quatre mois à se vendre. Trois ventes dans l'année."
+  },
+  {
+   "n": 3,
+   "id": "03-suv",
+   "name": "SUV et citadine",
+   "start": 8.933,
+   "end": 17.733,
+   "dur": 8.8,
+   "src": "compositions/frames/03-suv.html",
+   "vo": "Option deux : un SUV à 20 000 et une citadine à 10 000. Le SUV part en un mois, la citadine en quinze jours. Trente-six ventes dans l'année."
+  },
+  {
+   "n": 4,
+   "id": "04-budget",
+   "name": "Même budget",
+   "start": 17.733,
+   "end": 20.4,
+   "dur": 2.667,
+   "src": "compositions/frames/04-budget.html",
+   "vo": "Même budget de départ. Douze fois plus de ventes."
+  },
+  {
+   "n": 5,
+   "id": "05-rotation",
+   "name": "La rotation",
+   "start": 20.4,
+   "end": 30.267,
+   "dur": 9.867,
+   "src": "compositions/frames/05-rotation.html",
+   "vo": "La voiture qui fait la plus belle marge sur le papier, c'est souvent celle qui fait tourner ton argent le moins vite. Ce qui compte, ce n'est pas la marge d'une vente. C'est combien de fois ton argent revient dans l'année."
+  },
+  {
+   "n": 6,
+   "id": "06-risque",
+   "name": "Le risque",
+   "start": 30.267,
+   "end": 36.4,
+   "dur": 6.133,
+   "src": "compositions/frames/06-risque.html",
+   "vo": "Et il y a le risque. Une panne sur une sportive se paie au prix d'une sportive. Sur une citadine, c'est cinq fois moins."
+  },
+  {
+   "n": 7,
+   "id": "07-regle",
+   "name": "La règle",
+   "start": 36.4,
+   "end": 45.967,
+   "dur": 9.567,
+   "src": "compositions/frames/07-regle.html",
+   "vo": "Au début, prends les voitures qui tournent vite et qui cassent pas cher. Et si tu vends sans acheter, tu n'immobilises même pas ces 30 000 euros. Ce qui compte, c'est le nombre de voitures que tu vends."
+  },
+  {
+   "n": 8,
+   "id": "08-signature",
+   "name": "Signature",
+   "start": 45.967,
+   "end": 48.833,
+   "dur": 2.866,
+   "src": "compositions/frames/08-signature.html",
+   "vo": "Moi, c'est Guillaume Herbin, fondateur du programme FORGE."
+  },
+  {
+   "n": 9,
+   "id": "09-fin",
+   "name": "Carton de fin",
+   "start": 48.833,
+   "end": 51.833,
+   "dur": 3.0,
+   "src": "compositions/frames/09-fin.html",
+   "vo": "Si tu veux apprendre ce métier, abonne-toi."
+  }
+ ]
+}

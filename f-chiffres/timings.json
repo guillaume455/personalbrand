@@ -1,0 +1,86 @@
+{
+ "provisional": false,
+ "total": 47.6,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Hook",
+   "start": 0.0,
+   "end": 4.933,
+   "dur": 4.933,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "Cinq chiffres sur le marché de l'occasion en France. Si tu veux vendre des voitures, tu dois les connaître."
+  },
+  {
+   "n": 2,
+   "id": "02-volume",
+   "name": "Le volume",
+   "start": 4.933,
+   "end": 12.333,
+   "dur": 7.4,
+   "src": "compositions/frames/02-volume.html",
+   "vo": "Un : 5,5 millions de voitures d'occasion vendues l'an dernier. Plus de trois occasions pour une neuve. Le marché est là, et il est énorme."
+  },
+  {
+   "n": 3,
+   "id": "03-particuliers",
+   "name": "Entre particuliers",
+   "start": 12.333,
+   "end": 20.033,
+   "dur": 7.7,
+   "src": "compositions/frames/03-particuliers.html",
+   "vo": "Deux : 47 % des ventes se font entre particuliers. Près d'une voiture sur deux se vend sans passer par un professionnel. C'est un marché à prendre."
+  },
+  {
+   "n": 4,
+   "id": "04-age",
+   "name": "L'âge moyen",
+   "start": 20.033,
+   "end": 26.8,
+   "dur": 6.767,
+   "src": "compositions/frames/04-age.html",
+   "vo": "Trois : 11 ans d'âge moyen. Près d'une voiture vendue sur trois a plus de 15 ans. Le vrai volume est sur les voitures abordables."
+  },
+  {
+   "n": 5,
+   "id": "05-prix",
+   "name": "Le prix moyen",
+   "start": 26.8,
+   "end": 32.633,
+   "dur": 5.833,
+   "src": "compositions/frames/05-prix.html",
+   "vo": "Quatre : 20 200 euros de prix moyen, en baisse de près de 4 % sur un an. Les prix descendent."
+  },
+  {
+   "n": 6,
+   "id": "06-delai",
+   "name": "Le délai",
+   "start": 32.633,
+   "end": 41.967,
+   "dur": 9.334,
+   "src": "compositions/frames/06-delai.html",
+   "vo": "Cinq : 147 jours. C'est le temps moyen qu'une voiture reste chez un marchand avant d'être vendue. Cinq mois. Si tu vends en 30 jours, tu es cinq fois plus rapide que le marché."
+  },
+  {
+   "n": 7,
+   "id": "07-signature",
+   "name": "Signature",
+   "start": 41.967,
+   "end": 44.767,
+   "dur": 2.8,
+   "src": "compositions/frames/07-signature.html",
+   "vo": "Moi, c'est Guillaume Herbin, fondateur du programme FORGE."
+  },
+  {
+   "n": 8,
+   "id": "08-fin",
+   "name": "Carton de fin",
+   "start": 44.767,
+   "end": 47.6,
+   "dur": 2.833,
+   "src": "compositions/frames/08-fin.html",
+   "vo": "Si tu veux apprendre ce métier, abonne-toi."
+  }
+ ]
+}

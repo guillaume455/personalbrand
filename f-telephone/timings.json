@@ -1,0 +1,106 @@
+{
+ "provisional": false,
+ "total": 55.167,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Hook",
+   "start": 0.0,
+   "end": 3.8,
+   "dur": 3.8,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "Si tu trouves tes clients au téléphone, tu as un problème depuis le 11 août."
+  },
+  {
+   "n": 2,
+   "id": "02-loi",
+   "name": "La loi",
+   "start": 3.8,
+   "end": 9.7,
+   "dur": 5.9,
+   "src": "compositions/frames/02-loi.html",
+   "vo": "La loi est passée : tu n'as plus le droit d'appeler un particulier pour lui proposer de vendre sa voiture, sans son accord."
+  },
+  {
+   "n": 3,
+   "id": "03-mourait",
+   "name": "Le téléphone mourait",
+   "start": 9.7,
+   "end": 17.567,
+   "dur": 7.867,
+   "src": "compositions/frames/03-mourait.html",
+   "vo": "Mais soyons honnêtes, le téléphone mourait déjà. Quand j'ai commencé, sur dix appels, je décrochais neuf rendez-vous. Aujourd'hui, trois."
+  },
+  {
+   "n": 4,
+   "id": "04-probleme",
+   "name": "Le vrai problème",
+   "start": 17.567,
+   "end": 23.833,
+   "dur": 6.266,
+   "src": "compositions/frames/04-probleme.html",
+   "vo": "Le vrai problème, ce n'est pas la loi. Si tu pêches là où pêchent tous tes concurrents, c'est normal d'avoir de la concurrence."
+  },
+  {
+   "n": 5,
+   "id": "05-un",
+   "name": "Montre ton travail",
+   "start": 23.833,
+   "end": 31.3,
+   "dur": 7.467,
+   "src": "compositions/frames/05-un.html",
+   "vo": "Un : montre ton travail. Chaque voiture vendue, chaque client livré, c'est un contenu. On achète à quelqu'un qu'on a déjà vu bosser."
+  },
+  {
+   "n": 6,
+   "id": "06-deux",
+   "name": "Ta réputation",
+   "start": 31.3,
+   "end": 38.667,
+   "dur": 7.367,
+   "src": "compositions/frames/06-deux.html",
+   "vo": "Deux : ta réputation. Les avis, les clients qui reviennent, ceux qui t'envoient leur beau-frère. Ça, aucun concurrent ne peut te le prendre."
+  },
+  {
+   "n": 7,
+   "id": "07-trois",
+   "name": "Sois installé",
+   "start": 38.667,
+   "end": 44.733,
+   "dur": 6.066,
+   "src": "compositions/frames/07-trois.html",
+   "vo": "Trois : sois installé. Une adresse, une vitrine. Face à un inconnu sur internet, c'est ce qui rassure."
+  },
+  {
+   "n": 8,
+   "id": "08-posseder",
+   "name": "Posséder ses canaux",
+   "start": 44.733,
+   "end": 49.5,
+   "dur": 4.767,
+   "src": "compositions/frames/08-posseder.html",
+   "vo": "Ça prend du temps. Mais le téléphone, c'est louer tes clients. Ces canaux-là, tu les possèdes."
+  },
+  {
+   "n": 9,
+   "id": "09-signature",
+   "name": "Signature",
+   "start": 49.5,
+   "end": 52.333,
+   "dur": 2.833,
+   "src": "compositions/frames/09-signature.html",
+   "vo": "Moi, c'est Guillaume Herbin, fondateur du programme FORGE."
+  },
+  {
+   "n": 10,
+   "id": "10-fin",
+   "name": "Carton de fin",
+   "start": 52.333,
+   "end": 55.167,
+   "dur": 2.834,
+   "src": "compositions/frames/10-fin.html",
+   "vo": "Si tu veux apprendre ce métier, abonne-toi."
+  }
+ ]
+}
