@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""FORGE cover for a series reel: darkened photo, cream title, bronze rule, subtitle, logo.
+Usage: python3 forge/make_cover.py  (all reels of COVERS)"""
+import os, shutil, subprocess
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONTS = os.path.join(ROOT, "charte/forge/fonts")
+LOGO = os.path.join(ROOT, "vendre-sans-acheter-forge/cover/forge-entete-fond-sombre.svg")
+C, PM, PO = "cycles/assets/img/", "pire-marge/assets/img/", "porsche997/assets/img/"
+COVERS = {  # project: (title lines, key word underlined in bronze, subtitle, photo, photo position)
+    "stock": (["PORTER", "LE STOCK", "OU PAS ?"], "STOCK", "DEUX MÉTIERS DIFFÉRENTS", C + "parc4.jpg", "50% 50%"),
+    "telephone": (["LE TÉLÉPHONE", "NE SUFFIT", "PLUS"], "TÉLÉPHONE", "3 CANAUX QUI T'APPARTIENNENT", C + "parc2.jpg", "70% 50%"),
+    "reprise": (["L'ACHETEUR", "AVEC UNE", "REPRISE"], "REPRISE", "MÊME CLIENT, DEUX VENTES", C + "golf.jpg", "45% 50%"),
+    "rotation": (["SPORTIVE", "OU SUV", "+ CITADINE ?"], "SPORTIVE", "LA ROTATION DÉCIDE", C + "parc2.jpg", "35% 50%"),
+    "garantie": (["EXTENSION", "DE GARANTIE :", "ARNAQUE ?"], "ARNAQUE", "LIS CES 4 LIGNES", PM + "moteur.jpg", "55% 50%"),
+    "porsche": (["MAUVAISE", "ANNONCE,", "BONNE VOITURE"], "BONNE", "MA PREMIÈRE PORSCHE", PO + "20140606_174128.jpg", "50% 50%"),
+    "chiffres": (["LE MARCHÉ", "DE L'OCCASION", "EN 5 CHIFFRES"], "CHIFFRES", "SOURCES 2025", C + "x4.jpg", "55% 50%"),
+}
+CHROME = "/opt/pw-browsers/chromium_headless_shell"
+HTML = """<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face {{ font-family: "T"; src: url("FUJECKA-ExtraBold.ttf"); }} @font-face {{ font-family: "U"; src: url("FUJECKA-Bold.ttf"); }}
+html,body{{margin:0;background:#0A0A0A}} #c{{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0A0A0A}}
+#p{{position:absolute;inset:0;background:url("{img}") {pos}/cover no-repeat;filter:grayscale(.85) brightness(.55) contrast(1.05)}}
+#g{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.25) 30%,rgba(10,10,10,.35) 55%,rgba(10,10,10,.92) 82%,#0A0A0A 100%)}}
+#t{{position:absolute;left:0;top:520px;width:1080px;text-align:center;color:#F8F6F3;font:{size}px/1.05 "T";text-shadow:0 6px 30px rgba(0,0,0,.6)}}
+#k{{position:relative;display:inline-block}} #k i{{position:absolute;left:-3%;right:-3%;bottom:-.06em;height:.09em;background:#8B7355;border-radius:99px}}
+#rule{{position:absolute;left:240px;top:1170px;width:600px;height:6px;background:#8B7355}}
+#s{{position:absolute;left:0;top:1215px;width:1080px;text-align:center;color:#F8F6F3;font:56px/1.1 "U";letter-spacing:.04em;text-shadow:0 4px 20px rgba(0,0,0,.7)}}
+.logo{{position:absolute;left:390px;top:1700px;width:300px}}
+</style></head><body><div id="c"><div id="p"></div><div id="g"></div>
+<div id="t">{title}</div><div id="rule"></div><div id="s">{sub}</div>
+<img class="logo" src="forge-entete-fond-sombre.svg"></div></body></html>"""
+
+for name, (lines, key, sub, img, pos) in COVERS.items():
+    d = os.path.join(ROOT, f"f-{name}", "cover")
+    os.makedirs(d, exist_ok=True)
+    for f in ("FUJECKA-ExtraBold.ttf", "FUJECKA-Bold.ttf"):
+        shutil.copy(os.path.join(FONTS, f), d)
+    shutil.copy(LOGO, d)
+    shutil.copy(os.path.join(ROOT, img), os.path.join(d, "photo.jpg"))
+    html_lines = [l.replace(key, f'<span id="k">{key}<i></i></span>', 1) for l in lines]
+    size = 128 if max(len(l) for l in lines) <= 11 else 112
+    open(os.path.join(d, "cover.html"), "w").write(HTML.format(img="photo.jpg", pos=pos, size=size, title="<br>".join(html_lines), sub=sub))
+    out = os.path.join(d, f"cover-{name}-forge.png")
+    subprocess.run([CHROME, "--no-sandbox", "--allow-file-access-from-files", "--hide-scrollbars", "--window-size=1080,1920",
+                    "--virtual-time-budget=3000", f"--screenshot={out}", "file://" + os.path.join(d, "cover.html")],
+                   check=True, capture_output=True)
+    jpg = out[:-4] + ".jpg"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out, "-q:v", "2", jpg], check=True)
+    os.remove(out)
+    print(jpg)

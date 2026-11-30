@@ -1,0 +1,32 @@
+exec(open("forge/specs/_tail.py").read())
+IMAGES = [C + f for f in ["parc1.jpg", "parc2.jpg", "parc3.jpg", "parc4.jpg", "golf.jpg", "x4.jpg", "fiat.jpg", "mustang.jpg"]] + [J + "jag-01.jpg", PO + "20140606_174128.jpg", PO + "20140530_170820.jpg"]
+SPOKEN_SYL = {"11août": 3}
+SCENES = [
+ dict(id="01-hook", name="Hook", window=(0, 4), sfx=HOOK, chunks=["Si tu trouves tes clients", "au téléphone,", "tu as un problème", "depuis le 11~août."],
+      shots=[("parc3.jpg", None, "60% 50%"), ("golf.jpg", "problème", "45% 50%")],
+      items=[T("TU TROUVES TES CLIENTS|AU TÉLÉPHONE ?", None, 330, 92), ST("PROBLÈME", "problème", 900), K("DEPUIS LE 11 AOÛT", "11août", 1090)]),
+ dict(id="02-loi", name="La loi", window=(4, 10), chunks=["La loi est *passée*~:", "tu n'as plus le droit", "d'appeler un particulier", "pour lui proposer", "de vendre sa voiture,", "sans son *accord*."],
+      shots=[("fiat.jpg", None, "50% 50%"), ("x4.jpg", "particulier", "55% 50%")],
+      items=[T("LA LOI EST PASSÉE", "loi"), K("APPELER UN PARTICULIER", "particulier"), ST("SANS ACCORD : INTERDIT", "accord")]),
+ dict(id="03-mourait", name="Le téléphone mourait", window=(10, 17), chunks=["Mais soyons honnêtes,", "le téléphone", "mourait *déjà*.", "Quand j'ai commencé,", "sur *dix* appels,", "je décrochais", "*neuf* rendez-vous.", "Aujourd'hui, *trois*."],
+      shots=[("parc1.jpg", None, "30% 50%"), ("20140530_170820.jpg", "commencé", "40% 50%"), ("parc2.jpg", "aujourd'hui", "35% 50%")],
+      items=[T("LE TÉLÉPHONE|MOURAIT DÉJÀ", "mais"), B("9 / 10", "neuf"), K("RENDEZ-VOUS DÉCROCHÉS", "rendez-vous"), B("3 / 10", "trois")]),
+ dict(id="04-probleme", name="Le vrai problème", window=(17, 23), chunks=["Le vrai problème,", "ce n'est pas la *loi*.", "Si tu pêches", "là où pêchent", "tous tes *concurrents*,", "c'est normal", "d'avoir de la concurrence."],
+      shots=[("parc4.jpg", None, "50% 50%"), ("parc3.jpg", "si", "60% 50%")],
+      items=[T("LE VRAI PROBLÈME", "vrai"), T("TU PÊCHES OÙ PÊCHENT|TES CONCURRENTS", "si", 330, 92)]),
+ dict(id="05-un", name="Montre ton travail", window=(23, 29), chunks=["Un~:", "montre ton *travail*.", "Chaque voiture vendue,", "chaque client livré,", "c'est un *contenu*.", "On achète à quelqu'un", "qu'on a déjà vu *bosser*."],
+      shots=[("20140606_174128.jpg", None, "50% 50%"), ("golf.jpg", "chaque", "45% 50%"), ("parc2.jpg", "contenu", "35% 50%"), ("mustang.jpg", "achète", "45% 50%")],
+      items=[B("1", "un", 260, 240, "n"), T("MONTRE TON TRAVAIL", "travail", 560), K("CHAQUE VENTE = UN CONTENU", "contenu"), K("ON ACHÈTE À QUELQU'UN QU'ON A VU BOSSER", "achète", 1040, 46)],
+      sfx=[("impact-bass-1", "un", 1, -.1, .2)]),
+ dict(id="06-deux", name="Ta réputation", window=(29, 36), chunks=["Deux~:", "ta *réputation*.", "Les avis,", "les clients qui reviennent,", "ceux qui t'envoient", "leur *beau-frère*.", "Ça, aucun concurrent", "ne peut te le *prendre*."],
+      shots=[("x4.jpg", None, "55% 50%"), ("mustang.jpg", "avis", "45% 50%"), ("fiat.jpg", "ceux", "50% 50%"), ("parc1.jpg", "ça", "30% 50%")],
+      items=[B("2", "deux", 260, 240, "n"), T("TA RÉPUTATION", "réputation", 560), K("LES AVIS · LES CLIENTS QUI REVIENNENT", "avis", 1040, 50), K("PERSONNE NE PEUT TE LA PRENDRE", "ça")],
+      sfx=[("impact-bass-1", "deux", 1, -.1, .2)]),
+ dict(id="07-trois", name="Sois installé", window=(36, 42), chunks=["Trois~:", "sois *installé*.", "Une adresse,", "une *vitrine*.", "Face à un inconnu", "sur internet,", "c'est ce qui *rassure*."],
+      shots=[("parc4.jpg", None, "50% 50%"), ("parc2.jpg", "adresse", "35% 50%"), ("parc3.jpg", "face", "60% 50%")],
+      items=[B("3", "trois", 260, 240, "n"), T("SOIS INSTALLÉ", "installé", 560), K("UNE ADRESSE · UNE VITRINE", "adresse"), K("C'EST CE QUI RASSURE", "rassure")],
+      sfx=[("impact-bass-1", "trois", 1, -.1, .2)]),
+ dict(id="08-posseder", name="Posséder ses canaux", window=(42, 48), chunks=["Ça prend du *temps*.", "Mais le téléphone,", "c'est *louer* tes clients.", "Ces canaux-là,", "tu les *possèdes*."],
+      shots=[("golf.jpg", None, "45% 50%"), ("parc1.jpg", "mais", "30% 50%"), ("x4.jpg", "ces", "55% 50%")],
+      items=[T("ÇA PREND DU TEMPS", "ça"), T("LE TÉLÉPHONE :|TU LOUES TES CLIENTS", "mais", 330, 92), T("CES CANAUX :|TU LES POSSÈDES", "ces", 330, 100)]),
+] + tail(9)

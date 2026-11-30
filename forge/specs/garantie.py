@@ -1,0 +1,31 @@
+exec(open("forge/specs/_tail.py").read())
+IMAGES = [C + f for f in ["parc1.jpg", "parc3.jpg", "golf.jpg", "x4.jpg", "fiat.jpg"]] + [J + "jag-32.jpg", J + "jag-11.jpg", PM + "moteur.jpg", PM + "ph-moteur22.jpg"]
+SPOKEN_SYL = {"6700": 5, "2500": 4}
+SCENES = [
+ dict(id="01-hook", name="Hook", window=(0, 6), sfx=HOOK, chunks=["L'extension de garantie~:", "arnaque,", "ou vrai bon plan~?", "J'en vends", "depuis seize ans.", "Réponse avec", "deux clients."],
+      shots=[("moteur.jpg", None, "55% 50%"), ("jag-11.jpg", "arnaque", "50% 50%"), ("ph-moteur22.jpg", "vends", "50% 50%"), ("parc3.jpg", "réponse", "60% 50%")],
+      items=[T("EXTENSION|DE GARANTIE", None, 330, 116), T("ARNAQUE|OU BON PLAN ?", "arnaque", 330, 116), K("16 ANS QUE J'EN VENDS", "seize", 1040), T("DEUX CLIENTS", "réponse", 330, 116)]),
+ dict(id="02-principe", name="Le principe", window=(6, 12), chunks=["Le *principe*~:", "quand tu achètes", "une voiture d'occasion,", "tu peux payer", "un *supplément*", "pour que les grosses *pannes*", "ne soient plus pour toi."],
+      shots=[("golf.jpg", None, "45% 50%"), ("moteur.jpg", "pannes", "55% 50%")],
+      items=[T("LE PRINCIPE", "principe"), K("UN SUPPLÉMENT À L'ACHAT", "supplément"), T("LES GROSSES PANNES|NE SONT PLUS POUR TOI", "pannes", 330, 88)]),
+ dict(id="03-non", name="Le premier dit non", window=(12, 19), chunks=["Le premier", "dit *non~merci*.", "Huit mois plus tard,", "sa boîte de vitesses *lâche*.", "Il a payé", "*6~700* euros."],
+      shots=[("fiat.jpg", None, "50% 50%"), ("ph-moteur22.jpg", "boîte", "50% 50%"), ("moteur.jpg", "payé", "55% 50%")],
+      items=[ST("NON MERCI", "nonmerci", 600), K("8 MOIS PLUS TARD", "huit", 820, 60), T("BOÎTE DE VITESSES", "boîte"), B("6 700 €", "6700"), K("DE SA POCHE", "6700", 1040)],
+      sfx=[("impact-bass-2", "6700", 1, -.1, .26)]),
+ dict(id="04-oui", name="Le deuxième dit oui", window=(19, 27), chunks=["Le deuxième", "dit *oui*.", "Un jour,", "son *turbo* casse~:", "*2~500* euros.", "Lui, il a payé *zéro*.", "La garantie", "a réglé le garage."],
+      shots=[("x4.jpg", None, "55% 50%"), ("ph-moteur22.jpg", "turbo", "50% 50%"), ("golf.jpg", "lui", "45% 50%")],
+      items=[ST("OUI", "oui", 600), T("LE TURBO CASSE", "turbo"), B("2 500 €", "2500"), B("PAYÉ : 0 €", "zéro", 820, 150), K("LA GARANTIE A RÉGLÉ LE GARAGE", "garantie")]),
+ dict(id="05-non", name="Toujours un bon plan ?", window=(27, 31), chunks=["Donc toujours", "un bon plan~?", "*Non*.", "Tout dépend", "de *quatre* lignes", "du contrat."],
+      shots=[("parc1.jpg", None, "30% 50%"), ("jag-11.jpg", "tout", "50% 50%")],
+      items=[T("TOUJOURS|UN BON PLAN ?", "donc"), ST("NON", "non"), T("4 LIGNES|DU CONTRAT", "quatre")]),
+ dict(id="06-lignes", name="Les quatre lignes", window=(31, 46), chunks=["Un~:", "le *plafond*.", "Le maximum", "que la garantie paie", "par panne.", "Deux~:", "la *vétusté*.", "Plus ta voiture", "a de kilomètres,", "moins la pièce", "est remboursée.", "Trois~:", "le *remboursement*.", "La garantie paie", "le garage,", "ou c'est toi", "qui avances l'argent~?", "Quatre~:", "les *exclusions*.", "Tout ce qui", "n'est pas couvert."],
+      shots=[("moteur.jpg", None, "55% 50%"), ("x4.jpg", "deux", "55% 50%"), ("golf.jpg", "trois", "45% 50%"), ("ph-moteur22.jpg", "quatre", "50% 50%")],
+      items=[B("1", "un", 260, 240, "n"), T("LE PLAFOND", "plafond", 560), K("LE MAXIMUM PAR PANNE", "maximum"),
+             B("2", "deux", 260, 240, "n"), T("LA VÉTUSTÉ", "vétusté", 560), K("PLUS DE KM, MOINS REMBOURSÉ", "kilomètres"),
+             B("3", "trois", 260, 240, "n"), T("LE REMBOURSEMENT", "remboursement", 560), K("QUI AVANCE L'ARGENT ?", "avances"),
+             B("4", "quatre", 260, 240, "n"), T("LES EXCLUSIONS", "exclusions", 560), K("TOUT CE QUI N'EST PAS COUVERT", "couvert")],
+      sfx=[("impact-bass-1", "un", 1, -.1, .2), ("impact-bass-1", "deux", 1, -.1, .2), ("impact-bass-1", "trois", 1, -.1, .2), ("impact-bass-1", "quatre", 1, -.1, .2)]),
+ dict(id="07-demande", name="Demande les 4 lignes", window=(46, 59), chunks=["Demande au vendeur", "de te montrer", "ces *quatre* lignes.", "S'il te les *montre*,", "tu sais ce que tu achètes.", "S'il *bafouille*,", "tu as ta réponse.", "Et si c'est toi qui vends,", "montre ces quatre lignes", "avant qu'on te les demande.", "C'est comme ça", "qu'on gagne la *confiance*", "d'un client."],
+      shots=[("parc1.jpg", None, "30% 50%"), ("golf.jpg", "bafouille", "45% 50%"), ("parc3.jpg", "si", "60% 50%"), ("x4.jpg", "confiance", "55% 50%")],
+      items=[T("DEMANDE|CES 4 LIGNES", "demande"), T("S'IL BAFOUILLE :|TA RÉPONSE", "bafouille", 330, 100), T("TU VENDS ?|MONTRE-LES D'ABORD", "si", 330, 100), K("C'EST ÇA, LA CONFIANCE", "confiance")]),
+] + tail(8)
