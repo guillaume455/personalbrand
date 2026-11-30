@@ -1,0 +1,136 @@
+{
+ "provisional": false,
+ "total": 55.433,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Hook",
+   "start": 0.0,
+   "end": 3.9,
+   "dur": 3.9,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "Un morceau de scotch. C'est tout ce qu'il a fallu pour vendre cette voiture."
+  },
+  {
+   "n": 2,
+   "id": "02-promesse",
+   "name": "Promesse",
+   "start": 3.9,
+   "end": 7.533,
+   "dur": 3.633,
+   "src": "compositions/frames/02-promesse.html",
+   "vo": "Reste jusqu'au bout, je te donne les quatre vérifications qui t'évitent ça."
+  },
+  {
+   "n": 3,
+   "id": "03-histoire",
+   "name": "L'histoire",
+   "start": 7.533,
+   "end": 13.533,
+   "dur": 6.0,
+   "src": "compositions/frames/03-histoire.html",
+   "vo": "Un acheteur français. Une vente aux enchères, en Italie. Un prix très intéressant. Il achète sur photos."
+  },
+  {
+   "n": 4,
+   "id": "04-revelation",
+   "name": "La révélation",
+   "start": 13.533,
+   "end": 19.933,
+   "dur": 6.4,
+   "src": "compositions/frames/04-revelation.html",
+   "vo": "Le jour où il récupère la voiture : voyant moteur allumé. Sur les photos, le vendeur l'avait caché avec de l'adhésif."
+  },
+  {
+   "n": 5,
+   "id": "05-pivot",
+   "name": "Le pivot",
+   "start": 19.933,
+   "end": 24.667,
+   "dur": 4.734,
+   "src": "compositions/frames/05-pivot.html",
+   "vo": "Mais le vrai problème, ce n'est pas le scotch. C'est qu'il ne savait pas d'où sortait cette voiture."
+  },
+  {
+   "n": 6,
+   "id": "06-bascule",
+   "name": "La bascule",
+   "start": 24.667,
+   "end": 31.0,
+   "dur": 6.333,
+   "src": "compositions/frames/06-bascule.html",
+   "vo": "Que tu achètes une voiture ou que tu la vendes pour quelqu'un, c'est ton nom qui est dessus. Alors voilà ce que je vérifie à chaque fois."
+  },
+  {
+   "n": 7,
+   "id": "07-verif1",
+   "name": "Vérification 1",
+   "start": 31.0,
+   "end": 34.067,
+   "dur": 3.067,
+   "src": "compositions/frames/07-verif1.html",
+   "vo": "Un : d'où elle vient, et par combien de mains elle est passée."
+  },
+  {
+   "n": 8,
+   "id": "08-verif2",
+   "name": "Vérification 2",
+   "start": 34.067,
+   "end": 38.367,
+   "dur": 4.3,
+   "src": "compositions/frames/08-verif2.html",
+   "vo": "Deux : l'historique. Factures, entretiens, kilométrage cohérent."
+  },
+  {
+   "n": 9,
+   "id": "09-verif3",
+   "name": "Vérification 3",
+   "start": 38.367,
+   "end": 42.433,
+   "dur": 4.066,
+   "src": "compositions/frames/09-verif3.html",
+   "vo": "Trois : le tableau de bord au démarrage. Les voyants s'allument, puis s'éteignent."
+  },
+  {
+   "n": 10,
+   "id": "10-verif4",
+   "name": "Vérification 4",
+   "start": 42.433,
+   "end": 46.533,
+   "dur": 4.1,
+   "src": "compositions/frames/10-verif4.html",
+   "vo": "Quatre : une visio en direct. Et c'est moi qui décide ce que je veux voir."
+  },
+  {
+   "n": 11,
+   "id": "11-regle",
+   "name": "La règle",
+   "start": 46.533,
+   "end": 49.633,
+   "dur": 3.1,
+   "src": "compositions/frames/11-regle.html",
+   "vo": "Une bonne affaire, ça se vérifie. Ça ne se devine pas."
+  },
+  {
+   "n": 12,
+   "id": "12-signature",
+   "name": "Signature",
+   "start": 49.633,
+   "end": 52.5,
+   "dur": 2.867,
+   "src": "compositions/frames/12-signature.html",
+   "vo": "Moi, c'est Guillaume Herbin, fondateur du programme FORGE."
+  },
+  {
+   "n": 13,
+   "id": "13-fin",
+   "name": "Carton de fin",
+   "start": 52.5,
+   "end": 55.433,
+   "dur": 2.933,
+   "src": "compositions/frames/13-fin.html",
+   "vo": "Si tu veux apprendre ce métier, abonne-toi."
+  }
+ ]
+}
