@@ -3,13 +3,13 @@ IMAGES = [C + f for f in ["parc1.jpg", "parc2.jpg", "parc3.jpg", "parc4.jpg", "g
 SPOKEN_SYL = {"30000": 3, "20000": 2, "10000": 2}
 SCENES = [
  dict(id="01-hook", name="Hook", window=(0, 5), sfx=HOOK, chunks=["Tu as 30~000 euros", "et douze mois", "devant toi.", "Deux façons", "de les placer."],
-      shots=[('calc-voiture', None, '50% 50%'), ('jours', 'douze', 0), ('aerien-rangees', 'deux', 5)],
+      shots=[('calc-voiture', None, '50% 50%'), ('sablier', 'douze', 2), ('aerien-rangees', 'deux', 5)],
       items=[B("30 000 €", None, 600, 190), K("12 MOIS", "douze", 820, 70), T("DEUX FAÇONS|DE LES PLACER", "deux", 330, 100)]),
  dict(id="02-sportive", name="La sportive", window=(5, 12), chunks=["Option un~:", "une *sportive*", "à 30~000.", "Elle met *quatre* mois", "à se vendre.", "*Trois* ventes", "dans l'année."],
-      shots=[('phares-reveal', None, 6), ('tunnel', 'quatre', 0), ('calendrier', 'trois', 0)],
+      shots=[('phares-reveal', None, 9), ('tunnel', 'quatre', 0), ('silhouette-garage', 'trois', '50% 50%')],
       items=[T("OPTION 1 :|UNE SPORTIVE", "option"), B("4 MOIS", "quatre"), K("POUR SE VENDRE", "vendre"), B("3 VENTES / AN", "trois", 820, 140)]),
  dict(id="03-suv", name="SUV et citadine", window=(12, 22), chunks=["Option deux~:", "un *SUV* à 20~000", "et une *citadine*", "à 10~000.", "Le SUV part", "en un mois,", "la citadine", "en quinze jours.", "*Trente-six* ventes", "dans l'année."],
-      shots=[('rue-garees', None, 0), ('parc-marche', 'citadine', 0), ('remise-cles', 'part', 0), ('jours', 'trente-six', 4)],
+      shots=[('rue-garees', None, 0), ('parc-marche', 'citadine', 0), ('remise-cles', 'part', 0), ('aerien-parking', 'trente-six', 6)],
       items=[T("OPTION 2 :|SUV + CITADINE", "option"), B("1 MOIS", ("suv", 2)), B("15 JOURS", "quinze"), B("36 VENTES / AN", "trente-six", 820, 140)]),
  dict(id="04-budget", name="Même budget", window=(22, 26), chunks=["Même *budget*", "de départ.", "*Douze* fois", "plus de ventes."],
       shots=[('calculatrice', None, 0), ('aerien-parking', 'douze', 2)],

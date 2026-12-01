@@ -22,7 +22,7 @@ SCENES = [
       items=[B("4", "quatre", 260, 240, "n"), B("20 200 €", "20200euros", 760, 200), K("PRIX MOYEN", "prix", 960), SRC("SOURCE · LA CENTRALE, 2025", "prix", 1040), K("- 4 % SUR UN AN", "baisse", 960), T("LES PRIX DESCENDENT", "descendent", 1120, 72)],
       sfx=[("impact-bass-1", "quatre", 1, -.1, .2)]),
  dict(id="06-delai", name="Le délai", window=(37, 49), chunks=["Cinq~:", "*147~jours*.", "C'est le temps moyen", "qu'une voiture reste", "chez un marchand", "avant d'être vendue.", "Cinq *mois*.", "Si tu vends", "en *30~jours*,", "tu es cinq fois", "plus *rapide*", "que le marché."],
-      shots=[('jours', None, 0), ('showroom', 'marchand', 0), ('sablier', 'mois', 0), ('remise-cles', 'si', 4), ('tunnel', 'rapide', 0)],
+      shots=[('horloge', None, 0), ('showroom', 'marchand', 0), ('sablier', 'mois', 0), ('remise-cles', 'si', 4), ('tunnel', 'rapide', 0)],
       items=[B("5", "cinq", 260, 240, "n"), B("147 JOURS", "147jours", 760, 180), K("CHEZ UN MARCHAND", "marchand", 960), SRC("SOURCE · MOBILIANS / AAA DATA, 2026", "marchand", 1040), K("5 MOIS", "mois", 960), B("30 JOURS", "30jours", 760, 180), T("5 FOIS PLUS RAPIDE", "rapide", 560)],
       sfx=[("impact-bass-1", "cinq", 1, -.1, .2)]),
 ] + tail(7)

@@ -3,7 +3,7 @@ IMAGES = [C + f for f in ["parc1.jpg", "parc2.jpg", "parc3.jpg", "parc4.jpg", "g
 SPOKEN_SYL = {"11août": 3}
 SCENES = [
  dict(id="01-hook", name="Hook", window=(0, 4), sfx=HOOK, chunks=["Si tu trouves tes clients", "au téléphone,", "tu as un problème", "depuis le 11~août."],
-      shots=[('appel-refuse', None, 0), ('homme-tel', 'problème', 0), ('calendrier', '11août', 0)],
+      shots=[('appel-refuse', None, 0), ('homme-tel', 'problème', 0), ('tampon', '11août', 0)],
       items=[T("TU TROUVES TES CLIENTS|AU TÉLÉPHONE ?", None, 330, 92), ST("PROBLÈME", "problème", 900), K("DEPUIS LE 11 AOÛT", "11août", 1090)]),
  dict(id="02-loi", name="La loi", window=(4, 10), chunks=["La loi est *passée*~:", "tu n'as plus le droit", "d'appeler un particulier", "pour lui proposer", "de vendre sa voiture,", "sans son *accord*."],
       shots=[('marteau', None, 0), ('tel-bureau', 'particulier', 0), ('cle-gris', 'vendre', '50% 50%'), ('appel-refuse', 'accord', 3)],
