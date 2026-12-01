@@ -21,3 +21,4 @@ examples/*/*/snapshots/
 _references/
 .DS_Store
 __pycache__/
+banque/
