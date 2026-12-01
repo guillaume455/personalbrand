@@ -6,7 +6,7 @@ SCENES = [
       shots=[('calc-voiture', None, '50% 50%'), ('sablier', 'douze', 2), ('aerien-rangees', 'deux', 5)],
       items=[B("30 000 €", None, 600, 190), K("12 MOIS", "douze", 820, 70), T("DEUX FAÇONS|DE LES PLACER", "deux", 330, 100)]),
  dict(id="02-sportive", name="La sportive", window=(5, 12), chunks=["Option un~:", "une *sportive*", "à 30~000.", "Elle met *quatre* mois", "à se vendre.", "*Trois* ventes", "dans l'année."],
-      shots=[('phares-reveal', None, 9), ('tunnel', 'quatre', 0), ('silhouette-garage', 'trois', '50% 50%')],
+      shots=[('silhouette-garage', None, '50% 50%'), ('tunnel', 'quatre', 0), ('phare-led', 'trois', '50% 50%')],
       items=[T("OPTION 1 :|UNE SPORTIVE", "option"), B("4 MOIS", "quatre"), K("POUR SE VENDRE", "vendre"), B("3 VENTES / AN", "trois", 820, 140)]),
  dict(id="03-suv", name="SUV et citadine", window=(12, 22), chunks=["Option deux~:", "un *SUV* à 20~000", "et une *citadine*", "à 10~000.", "Le SUV part", "en un mois,", "la citadine", "en quinze jours.", "*Trente-six* ventes", "dans l'année."],
       shots=[('rue-garees', None, 0), ('parc-marche', 'citadine', 0), ('remise-cles', 'part', 0), ('aerien-parking', 'trente-six', 6)],
