@@ -72,6 +72,7 @@
     .r3-gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 "Fujecka Texte", sans-serif; color: #F8F6F3; opacity: 0;
       letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
     .r3-title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .r3-vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
   </style>
 
   <div id="root" data-composition-id="03-particuliers" data-width="1080" data-height="1920" data-duration="7.7">
@@ -80,7 +81,7 @@
       <div class="r3-grain"></div>
     </div>
     <div id="r3-push" class="r3-cam"><div id="r3-shk" class="r3-cam"><div id="r3-cran" class="r3-cam">
-      <div id="r3-g0" class="r3-bg"><img src="assets/img/golf.jpg" style="object-position:45% 50%"></div><div id="r3-g1" class="r3-bg"><img src="assets/img/fiat.jpg" style="object-position:50% 50%"></div><div id="r3-g2" class="r3-bg"><img src="assets/img/x4.jpg" style="object-position:55% 50%"></div><div class="r3-veil"></div>
+      <div id="r3-g0" class="r3-bg"><video id="r3-g0v" class="clip r3-vid" src="assets/vid/echange-cles.mp4" muted playsinline data-start="0.0" data-duration="3.397" data-media-start="0" data-track-index="30"></video></div><div id="r3-g1" class="r3-bg"><video id="r3-g1v" class="clip r3-vid" src="assets/vid/rue-garees.mp4" muted playsinline data-start="3.347" data-duration="3.553" data-media-start="0" data-track-index="31"></video></div><div id="r3-g2" class="r3-bg"><video id="r3-g2v" class="clip r3-vid" src="assets/vid/remise-cles.mp4" muted playsinline data-start="6.85" data-duration="0.9" data-media-start="0" data-track-index="32"></video></div><div class="r3-veil"></div>
     </div></div></div>
     <div id="r3-hud" class="r3-cam r3-hudcam">
       <div id="r3-i0" class="r3-gbig" style="top:260px;font-size:240px;">2</div><div id="r3-i1" class="r3-gbig" style="top:760px;font-size:200px;">47 %</div><div id="r3-i2" class="r3-gkick" style="top:960px;font-size:56px;">ENTRE PARTICULIERS</div><div id="r3-i3" class="r3-gsrc" style="top:1040px;">SOURCE · NGC-DATA, 2025</div><div class="r3-title" id="r3-i4" style="top:1120px;font-size:72px;"><span class="r3-tline" id="r3-i4-0">UN MARCHÉ À PRENDRE<i class="r3-stilt"><i class="r3-stk" id="r3-i4-s"></i></i></span></div>

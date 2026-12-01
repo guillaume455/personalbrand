@@ -72,6 +72,7 @@
     .r6-gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 "Fujecka Texte", sans-serif; color: #F8F6F3; opacity: 0;
       letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
     .r6-title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .r6-vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
   </style>
 
   <div id="root" data-composition-id="06-deux" data-width="1080" data-height="1920" data-duration="7.367">
@@ -80,7 +81,7 @@
       <div class="r6-grain"></div>
     </div>
     <div id="r6-push" class="r6-cam"><div id="r6-shk" class="r6-cam"><div id="r6-cran" class="r6-cam">
-      <div id="r6-g0" class="r6-bg"><img src="assets/img/x4.jpg" style="object-position:55% 50%"></div><div id="r6-g1" class="r6-bg"><img src="assets/img/mustang.jpg" style="object-position:45% 50%"></div><div id="r6-g2" class="r6-bg"><img src="assets/img/fiat.jpg" style="object-position:50% 50%"></div><div id="r6-g3" class="r6-bg"><img src="assets/img/parc1.jpg" style="object-position:30% 50%"></div><div class="r6-veil"></div>
+      <div id="r6-g0" class="r6-bg"><video id="r6-g0v" class="clip r6-vid" src="assets/vid/etoiles.mp4" muted playsinline data-start="0.0" data-duration="2.51" data-media-start="0" data-track-index="30"></video></div><div id="r6-g1" class="r6-bg"><video id="r6-g1v" class="clip r6-vid" src="assets/vid/cles-poignee.mp4" muted playsinline data-start="2.46" data-duration="1.025" data-media-start="0" data-track-index="31"></video></div><div id="r6-g2" class="r6-bg"><video id="r6-g2v" class="clip r6-vid" src="assets/vid/poignee-mains.mp4" muted playsinline data-start="3.435" data-duration="1.715" data-media-start="0" data-track-index="32"></video></div><div id="r6-g3" class="r6-bg"><img src="assets/img/cadenas.jpg" style="object-position:50% 50%"></div><div class="r6-veil"></div>
     </div></div></div>
     <div id="r6-hud" class="r6-cam r6-hudcam">
       <div id="r6-i0" class="r6-gbig" style="top:260px;font-size:240px;">2</div><div class="r6-title" id="r6-i1" style="top:560px;font-size:104px;"><span class="r6-tline" id="r6-i1-0">TA RÉPUTATION<i class="r6-stilt"><i class="r6-stk" id="r6-i1-s"></i></i></span></div><div id="r6-i2" class="r6-gkick" style="top:1040px;font-size:50px;">LES AVIS · LES CLIENTS QUI REVIENNENT</div><div id="r6-i3" class="r6-gkick" style="top:1040px;font-size:56px;">PERSONNE NE PEUT TE LA PRENDRE</div>
@@ -223,8 +224,8 @@
       }
 
       var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }
-      bgcut("g0", 0, (Math.max(0.02, at("avis", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
-      bgcut("g1", Math.max(0.02, at("avis", 1) + (-0.1)), (Math.max(0.02, at("ceux", 1) + (-0.1))) - (Math.max(0.02, at("avis", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g0", 0, (Math.max(0.02, at("clients", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
+      bgcut("g1", Math.max(0.02, at("clients", 1) + (-0.1)), (Math.max(0.02, at("ceux", 1) + (-0.1))) - (Math.max(0.02, at("clients", 1) + (-0.1))), 1.14, 1.0, 30);
       bgcut("g2", Math.max(0.02, at("ceux", 1) + (-0.1)), (Math.max(0.02, at("ça", 1) + (-0.1))) - (Math.max(0.02, at("ceux", 1) + (-0.1))), 1.0, 1.12, -30);
       bgcut("g3", Math.max(0.02, at("ça", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("ça", 1) + (-0.1))), 1.14, 1.0, 30);
       slot("n", "i0", Math.max(0.02, at("deux", 1) + (-0.12)));

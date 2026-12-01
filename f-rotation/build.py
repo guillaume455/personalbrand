@@ -703,6 +703,7 @@ GEN_CSS = """
     .§gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 ⟦FU⟧, sans-serif; color: ⟦TEXT⟧; opacity: 0;
       letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
     .§title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .§vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
 """
 
 
@@ -716,7 +717,28 @@ def _cue(c, off=-0.12):
 def gen(sp):
     def mk():
         shots, items = sp["shots"], sp.get("items", [])
-        st = bgs([(f"g{k}", img, pos) for k, (img, c, pos) in enumerate(shots)])
+        # shot start times in scene seconds, from the voice (CUR_W / CUR_DUR set by build() just before mk())
+        def tcue(c):
+            if c is None:
+                return 0.0
+            w, n = (c, 1) if isinstance(c, str) else c
+            hits = [x[1] for x in CUR_W if x[0] == w]
+            if len(hits) < n:
+                raise SystemExit(f"gen: shot cue {w} #{n} not in the voice")
+            return max(0.02, hits[n - 1] - 0.1)
+        T = [tcue(c) for _, c, _ in shots] + [CUR_DUR + 0.1]
+        st = ""
+        for k, (img, c, pos) in enumerate(shots):
+            if "." not in img and os.path.exists(f"assets/vid/{img}.mp4"):
+                ms = pos if isinstance(pos, (int, float)) else 0
+                d = round(min(T[k + 1], CUR_DUR) - T[k] + 0.05, 3)
+                st += (f'<div id="§g{k}" class="§bg"><video id="§g{k}v" class="clip §vid" src="assets/vid/{img}.mp4" muted playsinline '
+                       f'data-start="{round(T[k], 3)}" data-duration="{d}" data-media-start="{ms}" data-track-index="{30 + k}"></video></div>')
+            else:
+                f = img if "." in img else img + ".jpg"
+                p_ = pos if isinstance(pos, str) else "50% 50%"
+                st += f'<div id="§g{k}" class="§bg"><img src="assets/img/{f}" style="object-position:{p_}"></div>'
+        st += '<div class="§veil"></div>'
         hud, js = "", MEDIA_JS + BG_JS + "\n      var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }\n"
         starts = [_cue(c, -0.1) for _, c, _ in shots]
         for k in range(len(shots)):
@@ -757,7 +779,7 @@ def gen(sp):
     return mk
 
 
-GEN_SPECS = [{'id': '01-hook', 'sfx': [('impact-bass-1', None, 0, 0.0, 0.26)], 'shots': [('parc4.jpg', None, '50% 50%'), ('mustang.jpg', 'douze', '45% 50%'), ('parc2.jpg', 'deux', '35% 50%')], 'items': [('big', '30 000 €', None, 600, 190, 'b'), ('kick', '12 MOIS', 'douze', 820, 70, 'k'), ('title', 'DEUX FAÇONS|DE LES PLACER', 'deux', 330, 100, 't')]}, {'id': '02-sportive', 'shots': [('mustang.jpg', None, '45% 50%'), ('mustang.jpg', 'quatre', '65% 50%'), ('parc2.jpg', 'trois', '35% 50%')], 'items': [('title', 'OPTION 1 :|UNE SPORTIVE', 'option', 330, 104, 't'), ('big', '4 MOIS', 'quatre', 820, 190, 'b'), ('kick', 'POUR SE VENDRE', 'vendre', 1040, 56, 'k'), ('big', '3 VENTES / AN', 'trois', 820, 140, 'b')]}, {'id': '03-suv', 'shots': [('x4.jpg', None, '55% 50%'), ('mini.jpg', 'citadine', '50% 50%'), ('x4.jpg', ('suv', 2), '40% 50%'), ('mini.jpg', ('citadine', 2), '60% 50%'), ('parc1.jpg', 'trente-six', '30% 50%')], 'items': [('title', 'OPTION 2 :|SUV + CITADINE', 'option', 330, 104, 't'), ('big', '1 MOIS', ('suv', 2), 820, 190, 'b'), ('big', '15 JOURS', 'quinze', 820, 190, 'b'), ('big', '36 VENTES / AN', 'trente-six', 820, 140, 'b')]}, {'id': '04-budget', 'shots': [('parc3.jpg', None, '60% 50%'), ('parc4.jpg', 'douze', '50% 50%')], 'items': [('title', 'MÊME BUDGET', 'même', 330, 104, 't'), ('big', '12 FOIS', 'douze', 760, 200, 'b'), ('kick', 'PLUS DE VENTES', 'ventes', 1040, 56, 'k')]}, {'id': '05-rotation', 'shots': [('mustang.jpg', None, '45% 50%'), ('parc2.jpg', 'souvent', '35% 50%'), ('golf.jpg', 'compte', '45% 50%'), ('fiat.jpg', 'combien', '50% 50%')], 'items': [('title', 'LA PLUS BELLE MARGE', 'marge', 330, 104, 't'), ('kick', 'TOURNE SOUVENT LE MOINS VITE', 'souvent', 1040, 56, 'k'), ('title', 'CE QUI COMPTE', 'compte', 330, 104, 't'), ('title', 'COMBIEN DE FOIS|TON ARGENT REVIENT', 'combien', 330, 96, 't')]}, {'id': '06-risque', 'shots': [('moteur.jpg', None, '55% 50%'), ('mini.jpg', 'citadine', '50% 50%')], 'items': [('stamp', 'LE RISQUE', 'risque', 600, None, 'b'), ('kick', "UNE PANNE AU PRIX D'UNE SPORTIVE", 'panne', 1040, 56, 'k'), ('big', '5 FOIS MOINS', 'cinq', 820, 150, 'b')], 'sfx': [('impact-bass-2', 'risque', 1, -0.1, 0.26)]}, {'id': '07-regle', 'shots': [('fiat.jpg', None, '50% 50%'), ('golf.jpg', 'cassent', '45% 50%'), ('parc1.jpg', 'si', '30% 50%'), ('x4.jpg', 'compte', '55% 50%')], 'items': [('title', 'QUI TOURNENT VITE', 'vite', 330, 104, 't'), ('title', 'ET CASSENT PAS CHER', 'cassent', 330, 104, 't'), ('title', 'VENDRE|SANS ACHETER', 'sans', 330, 104, 't'), ('big', '0 € IMMOBILISÉ', "n'immobilises", 920, 130, 'b'), ('title', 'LE NOMBRE DE|VOITURES VENDUES', 'nombre', 330, 100, 't')]}, {'id': '08-signature', 'kind': 'sig'}, {'id': '09-fin', 'kind': 'end'}]
+GEN_SPECS = [{'id': '01-hook', 'sfx': [('impact-bass-1', None, 0, 0.0, 0.26)], 'shots': [('calc-voiture', None, '50% 50%'), ('jours', 'douze', 0), ('aerien-rangees', 'deux', 5)], 'items': [('big', '30 000 €', None, 600, 190, 'b'), ('kick', '12 MOIS', 'douze', 820, 70, 'k'), ('title', 'DEUX FAÇONS|DE LES PLACER', 'deux', 330, 100, 't')]}, {'id': '02-sportive', 'shots': [('phares-reveal', None, 6), ('tunnel', 'quatre', 0), ('calendrier', 'trois', 0)], 'items': [('title', 'OPTION 1 :|UNE SPORTIVE', 'option', 330, 104, 't'), ('big', '4 MOIS', 'quatre', 820, 190, 'b'), ('kick', 'POUR SE VENDRE', 'vendre', 1040, 56, 'k'), ('big', '3 VENTES / AN', 'trois', 820, 140, 'b')]}, {'id': '03-suv', 'shots': [('rue-garees', None, 0), ('parc-marche', 'citadine', 0), ('remise-cles', 'part', 0), ('jours', 'trente-six', 4)], 'items': [('title', 'OPTION 2 :|SUV + CITADINE', 'option', 330, 104, 't'), ('big', '1 MOIS', ('suv', 2), 820, 190, 'b'), ('big', '15 JOURS', 'quinze', 820, 190, 'b'), ('big', '36 VENTES / AN', 'trente-six', 820, 140, 'b')]}, {'id': '04-budget', 'shots': [('calculatrice', None, 0), ('aerien-parking', 'douze', 2)], 'items': [('title', 'MÊME BUDGET', 'même', 330, 104, 't'), ('big', '12 FOIS', 'douze', 760, 200, 'b'), ('kick', 'PLUS DE VENTES', 'ventes', 1040, 56, 'k')]}, {'id': '05-rotation', 'shots': [('voiture-grise', None, '50% 50%'), ('jante', 'tourner', 0), ('horloge', 'compte', 0), ('postits', 'combien', '50% 50%')], 'items': [('title', 'LA PLUS BELLE MARGE', 'marge', 330, 104, 't'), ('kick', 'TOURNE SOUVENT LE MOINS VITE', 'souvent', 1040, 56, 'k'), ('title', 'CE QUI COMPTE', 'compte', 330, 104, 't'), ('title', 'COMBIEN DE FOIS|TON ARGENT REVIENT', 'combien', 330, 96, 't')]}, {'id': '06-risque', 'shots': [('triangle', None, 0), ('depanneuse', 'panne', 0), ('disque', 'citadine', 0)], 'items': [('stamp', 'LE RISQUE', 'risque', 600, None, 'b'), ('kick', "UNE PANNE AU PRIX D'UNE SPORTIVE", 'panne', 1040, 56, 'k'), ('big', '5 FOIS MOINS', 'cinq', 820, 150, 'b')], 'sfx': [('impact-bass-2', 'risque', 1, -0.1, 0.26)]}, {'id': '07-regle', 'shots': [('route-nuit', None, 0), ('pieces', 'cassent', '50% 50%'), ('cles-poignee', 'si', 0), ('train-autos', 'nombre', 0)], 'items': [('title', 'QUI TOURNENT VITE', 'vite', 330, 104, 't'), ('title', 'ET CASSENT PAS CHER', 'cassent', 330, 104, 't'), ('title', 'VENDRE|SANS ACHETER', 'sans', 330, 104, 't'), ('big', '0 € IMMOBILISÉ', "n'immobilises", 920, 130, 'b'), ('title', 'LE NOMBRE DE|VOITURES VENDUES', 'nombre', 330, 100, 't')]}, {'id': '08-signature', 'kind': 'sig'}, {'id': '09-fin', 'kind': 'end'}]
 BUILDERS = [scene_07 if s.get('kind') == 'sig' else scene_08 if s.get('kind') == 'end' else gen(s) for s in GEN_SPECS]
 
 
@@ -800,6 +822,7 @@ def build():
         for ch in sc["chunks"]:
             tt = [t for t in ch.split(" ") if t]
             cw.append([(t, W[k + m][1], W[k + m][2]) for m, t in enumerate(tt)]); k += len(tt)
+        globals().update(CUR_W=W, CUR_DUR=dur)
         css, st, hud, js, halo, sfx = mk()
         # every cue used in the js must exist in this scene's words
         names = [w[0] for w in W]

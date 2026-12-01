@@ -72,6 +72,7 @@
     .r8-gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 "Fujecka Texte", sans-serif; color: #F8F6F3; opacity: 0;
       letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
     .r8-title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .r8-vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
   </style>
 
   <div id="root" data-composition-id="08-posseder" data-width="1080" data-height="1920" data-duration="4.767">
@@ -80,7 +81,7 @@
       <div class="r8-grain"></div>
     </div>
     <div id="r8-push" class="r8-cam"><div id="r8-shk" class="r8-cam"><div id="r8-cran" class="r8-cam">
-      <div id="r8-g0" class="r8-bg"><img src="assets/img/golf.jpg" style="object-position:45% 50%"></div><div id="r8-g1" class="r8-bg"><img src="assets/img/parc1.jpg" style="object-position:30% 50%"></div><div id="r8-g2" class="r8-bg"><img src="assets/img/x4.jpg" style="object-position:55% 50%"></div><div class="r8-veil"></div>
+      <div id="r8-g0" class="r8-bg"><video id="r8-g0v" class="clip r8-vid" src="assets/vid/horloge.mp4" muted playsinline data-start="0.0" data-duration="0.967" data-media-start="0" data-track-index="30"></video></div><div id="r8-g1" class="r8-bg"><img src="assets/img/tel-noir.jpg" style="object-position:40% 50%"></div><div id="r8-g2" class="r8-bg"><img src="assets/img/deux-cles.jpg" style="object-position:50% 50%"></div><div class="r8-veil"></div>
     </div></div></div>
     <div id="r8-hud" class="r8-cam r8-hudcam">
       <div class="r8-title" id="r8-i0" style="top:330px;font-size:104px;"><span class="r8-tline" id="r8-i0-0">ÇA PREND DU TEMPS<i class="r8-stilt"><i class="r8-stk" id="r8-i0-s"></i></i></span></div><div class="r8-title" id="r8-i1" style="top:330px;font-size:92px;"><span class="r8-tline" id="r8-i1-0">LE TÉLÉPHONE :</span><br><span class="r8-tline" id="r8-i1-1">TU LOUES TES CLIENTS<i class="r8-stilt"><i class="r8-stk" id="r8-i1-s"></i></i></span></div><div class="r8-title" id="r8-i2" style="top:330px;font-size:100px;"><span class="r8-tline" id="r8-i2-0">CES CANAUX :</span><br><span class="r8-tline" id="r8-i2-1">TU LES POSSÈDES<i class="r8-stilt"><i class="r8-stk" id="r8-i2-s"></i></i></span></div>

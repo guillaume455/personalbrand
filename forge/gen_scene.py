@@ -13,6 +13,7 @@ GEN_CSS = """
     .§gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 ⟦FU⟧, sans-serif; color: ⟦TEXT⟧; opacity: 0;
       letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
     .§title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .§vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
 """
 
 
@@ -26,7 +27,28 @@ def _cue(c, off=-0.12):
 def gen(sp):
     def mk():
         shots, items = sp["shots"], sp.get("items", [])
-        st = bgs([(f"g{k}", img, pos) for k, (img, c, pos) in enumerate(shots)])
+        # shot start times in scene seconds, from the voice (CUR_W / CUR_DUR set by build() just before mk())
+        def tcue(c):
+            if c is None:
+                return 0.0
+            w, n = (c, 1) if isinstance(c, str) else c
+            hits = [x[1] for x in CUR_W if x[0] == w]
+            if len(hits) < n:
+                raise SystemExit(f"gen: shot cue {w} #{n} not in the voice")
+            return max(0.02, hits[n - 1] - 0.1)
+        T = [tcue(c) for _, c, _ in shots] + [CUR_DUR + 0.1]
+        st = ""
+        for k, (img, c, pos) in enumerate(shots):
+            if "." not in img and os.path.exists(f"assets/vid/{img}.mp4"):
+                ms = pos if isinstance(pos, (int, float)) else 0
+                d = round(min(T[k + 1], CUR_DUR) - T[k] + 0.05, 3)
+                st += (f'<div id="§g{k}" class="§bg"><video id="§g{k}v" class="clip §vid" src="assets/vid/{img}.mp4" muted playsinline '
+                       f'data-start="{round(T[k], 3)}" data-duration="{d}" data-media-start="{ms}" data-track-index="{30 + k}"></video></div>')
+            else:
+                f = img if "." in img else img + ".jpg"
+                p_ = pos if isinstance(pos, str) else "50% 50%"
+                st += f'<div id="§g{k}" class="§bg"><img src="assets/img/{f}" style="object-position:{p_}"></div>'
+        st += '<div class="§veil"></div>'
         hud, js = "", MEDIA_JS + BG_JS + "\n      var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }\n"
         starts = [_cue(c, -0.1) for _, c, _ in shots]
         for k in range(len(shots)):

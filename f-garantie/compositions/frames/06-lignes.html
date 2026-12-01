@@ -72,6 +72,7 @@
     .r6-gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 "Fujecka Texte", sans-serif; color: #F8F6F3; opacity: 0;
       letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
     .r6-title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .r6-vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
   </style>
 
   <div id="root" data-composition-id="06-lignes" data-width="1080" data-height="1920" data-duration="15.267">
@@ -80,7 +81,7 @@
       <div class="r6-grain"></div>
     </div>
     <div id="r6-push" class="r6-cam"><div id="r6-shk" class="r6-cam"><div id="r6-cran" class="r6-cam">
-      <div id="r6-g0" class="r6-bg"><img src="assets/img/moteur.jpg" style="object-position:55% 50%"></div><div id="r6-g1" class="r6-bg"><img src="assets/img/x4.jpg" style="object-position:55% 50%"></div><div id="r6-g2" class="r6-bg"><img src="assets/img/golf.jpg" style="object-position:45% 50%"></div><div id="r6-g3" class="r6-bg"><img src="assets/img/ph-moteur22.jpg" style="object-position:50% 50%"></div><div class="r6-veil"></div>
+      <div id="r6-g0" class="r6-bg"><img src="assets/img/compteur.jpg" style="object-position:50% 50%"></div><div id="r6-g1" class="r6-bg"><img src="assets/img/cadenas.jpg" style="object-position:50% 50%"></div><div id="r6-g2" class="r6-bg"><img src="assets/img/compteur-nuit.jpg" style="object-position:50% 50%"></div><div id="r6-g3" class="r6-bg"><img src="assets/img/pieces.jpg" style="object-position:50% 50%"></div><div id="r6-g4" class="r6-bg"><video id="r6-g4v" class="clip r6-vid" src="assets/vid/calculatrice.mp4" muted playsinline data-start="8.771" data-duration="2.859" data-media-start="0" data-track-index="34"></video></div><div id="r6-g5" class="r6-bg"><img src="assets/img/tampon-doc.jpg" style="object-position:50% 50%"></div><div id="r6-g6" class="r6-bg"><video id="r6-g6v" class="clip r6-vid" src="assets/vid/surligneur.mp4" muted playsinline data-start="13.272" data-duration="1.495" data-media-start="4" data-track-index="36"></video></div><div id="r6-g7" class="r6-bg"><img src="assets/img/cadenas.jpg" style="object-position:60% 50%"></div><div class="r6-veil"></div>
     </div></div></div>
     <div id="r6-hud" class="r6-cam r6-hudcam">
       <div id="r6-i0" class="r6-gbig" style="top:260px;font-size:240px;">1</div><div class="r6-title" id="r6-i1" style="top:560px;font-size:104px;"><span class="r6-tline" id="r6-i1-0">LE PLAFOND<i class="r6-stilt"><i class="r6-stk" id="r6-i1-s"></i></i></span></div><div id="r6-i2" class="r6-gkick" style="top:1040px;font-size:56px;">LE MAXIMUM PAR PANNE</div><div id="r6-i3" class="r6-gbig" style="top:260px;font-size:240px;">2</div><div class="r6-title" id="r6-i4" style="top:560px;font-size:104px;"><span class="r6-tline" id="r6-i4-0">LA VÉTUSTÉ<i class="r6-stilt"><i class="r6-stk" id="r6-i4-s"></i></i></span></div><div id="r6-i5" class="r6-gkick" style="top:1040px;font-size:56px;">PLUS DE KM, MOINS REMBOURSÉ</div><div id="r6-i6" class="r6-gbig" style="top:260px;font-size:240px;">3</div><div class="r6-title" id="r6-i7" style="top:560px;font-size:104px;"><span class="r6-tline" id="r6-i7-0">LE REMBOURSEMENT<i class="r6-stilt"><i class="r6-stk" id="r6-i7-s"></i></i></span></div><div id="r6-i8" class="r6-gkick" style="top:1040px;font-size:56px;">QUI AVANCE L'ARGENT ?</div><div id="r6-i9" class="r6-gbig" style="top:260px;font-size:240px;">4</div><div class="r6-title" id="r6-i10" style="top:560px;font-size:104px;"><span class="r6-tline" id="r6-i10-0">LES EXCLUSIONS<i class="r6-stilt"><i class="r6-stk" id="r6-i10-s"></i></i></span></div><div id="r6-i11" class="r6-gkick" style="top:1040px;font-size:56px;">TOUT CE QUI N'EST PAS COUVERT</div>
@@ -236,10 +237,14 @@
       }
 
       var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }
-      bgcut("g0", 0, (Math.max(0.02, at("deux", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
-      bgcut("g1", Math.max(0.02, at("deux", 1) + (-0.1)), (Math.max(0.02, at("trois", 1) + (-0.1))) - (Math.max(0.02, at("deux", 1) + (-0.1))), 1.14, 1.0, 30);
-      bgcut("g2", Math.max(0.02, at("trois", 1) + (-0.1)), (Math.max(0.02, at("quatre", 1) + (-0.1))) - (Math.max(0.02, at("trois", 1) + (-0.1))), 1.0, 1.12, -30);
-      bgcut("g3", Math.max(0.02, at("quatre", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("quatre", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g0", 0, (Math.max(0.02, at("maximum", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
+      bgcut("g1", Math.max(0.02, at("maximum", 1) + (-0.1)), (Math.max(0.02, at("vétusté", 1) + (-0.1))) - (Math.max(0.02, at("maximum", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g2", Math.max(0.02, at("vétusté", 1) + (-0.1)), (Math.max(0.02, at("kilomètres", 1) + (-0.1))) - (Math.max(0.02, at("vétusté", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g3", Math.max(0.02, at("kilomètres", 1) + (-0.1)), (Math.max(0.02, at("remboursement", 1) + (-0.1))) - (Math.max(0.02, at("kilomètres", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g4", Math.max(0.02, at("remboursement", 1) + (-0.1)), (Math.max(0.02, at("avances", 1) + (-0.1))) - (Math.max(0.02, at("remboursement", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g5", Math.max(0.02, at("avances", 1) + (-0.1)), (Math.max(0.02, at("exclusions", 1) + (-0.1))) - (Math.max(0.02, at("avances", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g6", Math.max(0.02, at("exclusions", 1) + (-0.1)), (Math.max(0.02, at("couvert", 1) + (-0.1))) - (Math.max(0.02, at("exclusions", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g7", Math.max(0.02, at("couvert", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("couvert", 1) + (-0.1))), 1.14, 1.0, 30);
       slot("n", "i0", Math.max(0.02, at("un", 1) + (-0.12)));
       pre("i0", { opacity: 0, scale: 1.6 }); go("i0", { opacity: 1, scale: 1 }, Math.max(0.02, at("un", 1) + (-0.12)), 0.16, "expo.in");
       slot("t", "i1", Math.max(0.02, at("plafond", 1) + (-0.12)));

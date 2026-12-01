@@ -704,6 +704,7 @@ GEN_CSS = """
     .§gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 ⟦FU⟧, sans-serif; color: ⟦TEXT⟧; opacity: 0;
       letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
     .§title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .§vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
 """
 
 
@@ -717,7 +718,28 @@ def _cue(c, off=-0.12):
 def gen(sp):
     def mk():
         shots, items = sp["shots"], sp.get("items", [])
-        st = bgs([(f"g{k}", img, pos) for k, (img, c, pos) in enumerate(shots)])
+        # shot start times in scene seconds, from the voice (CUR_W / CUR_DUR set by build() just before mk())
+        def tcue(c):
+            if c is None:
+                return 0.0
+            w, n = (c, 1) if isinstance(c, str) else c
+            hits = [x[1] for x in CUR_W if x[0] == w]
+            if len(hits) < n:
+                raise SystemExit(f"gen: shot cue {w} #{n} not in the voice")
+            return max(0.02, hits[n - 1] - 0.1)
+        T = [tcue(c) for _, c, _ in shots] + [CUR_DUR + 0.1]
+        st = ""
+        for k, (img, c, pos) in enumerate(shots):
+            if "." not in img and os.path.exists(f"assets/vid/{img}.mp4"):
+                ms = pos if isinstance(pos, (int, float)) else 0
+                d = round(min(T[k + 1], CUR_DUR) - T[k] + 0.05, 3)
+                st += (f'<div id="§g{k}" class="§bg"><video id="§g{k}v" class="clip §vid" src="assets/vid/{img}.mp4" muted playsinline '
+                       f'data-start="{round(T[k], 3)}" data-duration="{d}" data-media-start="{ms}" data-track-index="{30 + k}"></video></div>')
+            else:
+                f = img if "." in img else img + ".jpg"
+                p_ = pos if isinstance(pos, str) else "50% 50%"
+                st += f'<div id="§g{k}" class="§bg"><img src="assets/img/{f}" style="object-position:{p_}"></div>'
+        st += '<div class="§veil"></div>'
         hud, js = "", MEDIA_JS + BG_JS + "\n      var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }\n"
         starts = [_cue(c, -0.1) for _, c, _ in shots]
         for k in range(len(shots)):
@@ -758,7 +780,7 @@ def gen(sp):
     return mk
 
 
-GEN_SPECS = [{'id': '01-hook', 'sfx': [('impact-bass-1', None, 0, 0.0, 0.26)], 'shots': [('parc3.jpg', None, '60% 50%'), ('golf.jpg', 'problème', '45% 50%')], 'items': [('title', 'TU TROUVES TES CLIENTS|AU TÉLÉPHONE ?', None, 330, 92, 't'), ('stamp', 'PROBLÈME', 'problème', 900, None, 'b'), ('kick', 'DEPUIS LE 11 AOÛT', '11août', 1090, 56, 'k')]}, {'id': '02-loi', 'shots': [('fiat.jpg', None, '50% 50%'), ('x4.jpg', 'particulier', '55% 50%')], 'items': [('title', 'LA LOI EST PASSÉE', 'loi', 330, 104, 't'), ('kick', 'APPELER UN PARTICULIER', 'particulier', 1040, 56, 'k'), ('stamp', 'SANS ACCORD : INTERDIT', 'accord', 1170, None, 'b')]}, {'id': '03-mourait', 'shots': [('parc1.jpg', None, '30% 50%'), ('20140530_170820.jpg', 'commencé', '40% 50%'), ('parc2.jpg', "aujourd'hui", '35% 50%')], 'items': [('title', 'LE TÉLÉPHONE|MOURAIT DÉJÀ', 'mais', 330, 104, 't'), ('big', '9 / 10', 'neuf', 820, 190, 'b'), ('kick', 'RENDEZ-VOUS DÉCROCHÉS', 'rendez-vous', 1040, 56, 'k'), ('big', '3 / 10', 'trois', 820, 190, 'b')]}, {'id': '04-probleme', 'shots': [('parc4.jpg', None, '50% 50%'), ('parc3.jpg', 'si', '60% 50%')], 'items': [('title', 'LE VRAI PROBLÈME', 'vrai', 330, 104, 't'), ('title', 'TU PÊCHES OÙ PÊCHENT|TES CONCURRENTS', 'si', 330, 92, 't')]}, {'id': '05-un', 'shots': [('20140606_174128.jpg', None, '50% 50%'), ('golf.jpg', 'chaque', '45% 50%'), ('parc2.jpg', 'contenu', '35% 50%'), ('mustang.jpg', 'achète', '45% 50%')], 'items': [('big', '1', 'un', 260, 240, 'n'), ('title', 'MONTRE TON TRAVAIL', 'travail', 560, 104, 't'), ('kick', 'CHAQUE VENTE = UN CONTENU', 'contenu', 1040, 56, 'k'), ('kick', "ON ACHÈTE À QUELQU'UN QU'ON A VU BOSSER", 'achète', 1040, 46, 'k')], 'sfx': [('impact-bass-1', 'un', 1, -0.1, 0.2)]}, {'id': '06-deux', 'shots': [('x4.jpg', None, '55% 50%'), ('mustang.jpg', 'avis', '45% 50%'), ('fiat.jpg', 'ceux', '50% 50%'), ('parc1.jpg', 'ça', '30% 50%')], 'items': [('big', '2', 'deux', 260, 240, 'n'), ('title', 'TA RÉPUTATION', 'réputation', 560, 104, 't'), ('kick', 'LES AVIS · LES CLIENTS QUI REVIENNENT', 'avis', 1040, 50, 'k'), ('kick', 'PERSONNE NE PEUT TE LA PRENDRE', 'ça', 1040, 56, 'k')], 'sfx': [('impact-bass-1', 'deux', 1, -0.1, 0.2)]}, {'id': '07-trois', 'shots': [('parc4.jpg', None, '50% 50%'), ('parc2.jpg', 'adresse', '35% 50%'), ('parc3.jpg', 'face', '60% 50%')], 'items': [('big', '3', 'trois', 260, 240, 'n'), ('title', 'SOIS INSTALLÉ', 'installé', 560, 104, 't'), ('kick', 'UNE ADRESSE · UNE VITRINE', 'adresse', 1040, 56, 'k'), ('kick', "C'EST CE QUI RASSURE", 'rassure', 1040, 56, 'k')], 'sfx': [('impact-bass-1', 'trois', 1, -0.1, 0.2)]}, {'id': '08-posseder', 'shots': [('golf.jpg', None, '45% 50%'), ('parc1.jpg', 'mais', '30% 50%'), ('x4.jpg', 'ces', '55% 50%')], 'items': [('title', 'ÇA PREND DU TEMPS', 'ça', 330, 104, 't'), ('title', 'LE TÉLÉPHONE :|TU LOUES TES CLIENTS', 'mais', 330, 92, 't'), ('title', 'CES CANAUX :|TU LES POSSÈDES', 'ces', 330, 100, 't')]}, {'id': '09-signature', 'kind': 'sig'}, {'id': '10-fin', 'kind': 'end'}]
+GEN_SPECS = [{'id': '01-hook', 'sfx': [('impact-bass-1', None, 0, 0.0, 0.26)], 'shots': [('appel-refuse', None, 0), ('homme-tel', 'problème', 0), ('calendrier', '11août', 0)], 'items': [('title', 'TU TROUVES TES CLIENTS|AU TÉLÉPHONE ?', None, 330, 92, 't'), ('stamp', 'PROBLÈME', 'problème', 900, None, 'b'), ('kick', 'DEPUIS LE 11 AOÛT', '11août', 1090, 56, 'k')]}, {'id': '02-loi', 'shots': [('marteau', None, 0), ('tel-bureau', 'particulier', 0), ('cle-gris', 'vendre', '50% 50%'), ('appel-refuse', 'accord', 3)], 'items': [('title', 'LA LOI EST PASSÉE', 'loi', 330, 104, 't'), ('kick', 'APPELER UN PARTICULIER', 'particulier', 1040, 56, 'k'), ('stamp', 'SANS ACCORD : INTERDIT', 'accord', 1170, None, 'b')]}, {'id': '03-mourait', 'shots': [('tel-noir', None, '50% 50%'), ('homme-tel', 'commencé', 4), ('sablier', "aujourd'hui", 3)], 'items': [('title', 'LE TÉLÉPHONE|MOURAIT DÉJÀ', 'mais', 330, 104, 't'), ('big', '9 / 10', 'neuf', 820, 190, 'b'), ('kick', 'RENDEZ-VOUS DÉCROCHÉS', 'rendez-vous', 1040, 56, 'k'), ('big', '3 / 10', 'trois', 820, 190, 'b')]}, {'id': '04-probleme', 'shots': [('marteau', None, 4), ('canne-peche', 'si', 0), ('pecheurs', 'concurrents', 0)], 'items': [('title', 'LE VRAI PROBLÈME', 'vrai', 330, 104, 't'), ('title', 'TU PÊCHES OÙ PÊCHENT|TES CONCURRENTS', 'si', 330, 92, 't')]}, {'id': '05-un', 'shots': [('photo-tel', None, 0), ('remise-cles', 'chaque', 0), ('camera-toit', 'contenu', '50% 50%'), ('aile', 'achète', 0)], 'items': [('big', '1', 'un', 260, 240, 'n'), ('title', 'MONTRE TON TRAVAIL', 'travail', 560, 104, 't'), ('kick', 'CHAQUE VENTE = UN CONTENU', 'contenu', 1040, 56, 'k'), ('kick', "ON ACHÈTE À QUELQU'UN QU'ON A VU BOSSER", 'achète', 1040, 46, 'k')], 'sfx': [('impact-bass-1', 'un', 1, -0.1, 0.2)]}, {'id': '06-deux', 'shots': [('etoiles', None, 0), ('cles-poignee', 'clients', 0), ('poignee-mains', 'ceux', 0), ('cadenas', 'ça', '50% 50%')], 'items': [('big', '2', 'deux', 260, 240, 'n'), ('title', 'TA RÉPUTATION', 'réputation', 560, 104, 't'), ('kick', 'LES AVIS · LES CLIENTS QUI REVIENNENT', 'avis', 1040, 50, 'k'), ('kick', 'PERSONNE NE PEUT TE LA PRENDRE', 'ça', 1040, 56, 'k')], 'sfx': [('impact-bass-1', 'deux', 1, -0.1, 0.2)]}, {'id': '07-trois', 'shots': [('facade-nuit', None, 0), ('showroom', 'vitrine', 0), ('annonces-tel', 'face', 0), ('echange-cles', 'rassure', 0)], 'items': [('big', '3', 'trois', 260, 240, 'n'), ('title', 'SOIS INSTALLÉ', 'installé', 560, 104, 't'), ('kick', 'UNE ADRESSE · UNE VITRINE', 'adresse', 1040, 56, 'k'), ('kick', "C'EST CE QUI RASSURE", 'rassure', 1040, 56, 'k')], 'sfx': [('impact-bass-1', 'trois', 1, -0.1, 0.2)]}, {'id': '08-posseder', 'shots': [('horloge', None, 0), ('tel-noir', 'mais', '40% 50%'), ('deux-cles', 'ces', '50% 50%')], 'items': [('title', 'ÇA PREND DU TEMPS', 'ça', 330, 104, 't'), ('title', 'LE TÉLÉPHONE :|TU LOUES TES CLIENTS', 'mais', 330, 92, 't'), ('title', 'CES CANAUX :|TU LES POSSÈDES', 'ces', 330, 100, 't')]}, {'id': '09-signature', 'kind': 'sig'}, {'id': '10-fin', 'kind': 'end'}]
 BUILDERS = [scene_07 if s.get('kind') == 'sig' else scene_08 if s.get('kind') == 'end' else gen(s) for s in GEN_SPECS]
 
 
@@ -801,6 +823,7 @@ def build():
         for ch in sc["chunks"]:
             tt = [t for t in ch.split(" ") if t]
             cw.append([(t, W[k + m][1], W[k + m][2]) for m, t in enumerate(tt)]); k += len(tt)
+        globals().update(CUR_W=W, CUR_DUR=dur)
         css, st, hud, js, halo, sfx = mk()
         # every cue used in the js must exist in this scene's words
         names = [w[0] for w in W]

@@ -702,6 +702,7 @@ GEN_CSS = """
     .§gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 ⟦FU⟧, sans-serif; color: ⟦TEXT⟧; opacity: 0;
       letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
     .§title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .§vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
 """
 
 
@@ -715,7 +716,28 @@ def _cue(c, off=-0.12):
 def gen(sp):
     def mk():
         shots, items = sp["shots"], sp.get("items", [])
-        st = bgs([(f"g{k}", img, pos) for k, (img, c, pos) in enumerate(shots)])
+        # shot start times in scene seconds, from the voice (CUR_W / CUR_DUR set by build() just before mk())
+        def tcue(c):
+            if c is None:
+                return 0.0
+            w, n = (c, 1) if isinstance(c, str) else c
+            hits = [x[1] for x in CUR_W if x[0] == w]
+            if len(hits) < n:
+                raise SystemExit(f"gen: shot cue {w} #{n} not in the voice")
+            return max(0.02, hits[n - 1] - 0.1)
+        T = [tcue(c) for _, c, _ in shots] + [CUR_DUR + 0.1]
+        st = ""
+        for k, (img, c, pos) in enumerate(shots):
+            if "." not in img and os.path.exists(f"assets/vid/{img}.mp4"):
+                ms = pos if isinstance(pos, (int, float)) else 0
+                d = round(min(T[k + 1], CUR_DUR) - T[k] + 0.05, 3)
+                st += (f'<div id="§g{k}" class="§bg"><video id="§g{k}v" class="clip §vid" src="assets/vid/{img}.mp4" muted playsinline '
+                       f'data-start="{round(T[k], 3)}" data-duration="{d}" data-media-start="{ms}" data-track-index="{30 + k}"></video></div>')
+            else:
+                f = img if "." in img else img + ".jpg"
+                p_ = pos if isinstance(pos, str) else "50% 50%"
+                st += f'<div id="§g{k}" class="§bg"><img src="assets/img/{f}" style="object-position:{p_}"></div>'
+        st += '<div class="§veil"></div>'
         hud, js = "", MEDIA_JS + BG_JS + "\n      var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }\n"
         starts = [_cue(c, -0.1) for _, c, _ in shots]
         for k in range(len(shots)):
@@ -756,7 +778,7 @@ def gen(sp):
     return mk
 
 
-GEN_SPECS = [{'id': '01-hook', 'sfx': [('impact-bass-1', None, 0, 0.0, 0.26)], 'shots': [('parc4.jpg', None, '50% 50%'), ('golf.jpg', 'mais', '45% 50%'), ('parc1.jpg', 'parce', '30% 50%')], 'items': [('title', 'PORTER LE STOCK|OU PAS ?', None, 330, 112, 't'), ('title', 'DEUX MÉTIERS|DIFFÉRENTS', 'parce', 330, 112, 't')]}, {'id': '02-voiture', 'shots': [('golf.jpg', None, '45% 50%'), ('golf.jpg', 'vendue', '60% 50%')], 'items': [('title', 'LA MÊME VOITURE', 'prenons', 330, 104, 't'), ('big', '15 000 €', '15000', 820, 190, 'b'), ('kick', 'VENDUE AU MÊME CLIENT', 'vendue', 1040, 56, 'k')]}, {'id': '03-acheter', 'shots': [('parc3.jpg', None, '60% 50%'), ('parc2.jpg', 'stocke', '35% 50%'), ('parc4.jpg', 'frais', '50% 50%'), ('ph-moteur22.jpg', 'risque', '50% 50%'), ('parc1.jpg', 'mois', '30% 50%')], 'items': [('title', 'ACHETER|POUR REVENDRE', 'premier', 330, 104, 't'), ('big', '12 000 €', '12000', 820, 190, 'b'), ('kick', 'DE SON ARGENT', 'argent', 1040, 56, 'k'), ('title', 'IL LA STOCKE', 'stocke', 330, 104, 't'), ('kick', 'FRAIS · PLACE · PARC', 'frais', 1040, 56, 'k'), ('stamp', 'TOUT LE RISQUE : POUR LUI', 'risque', 820, None, 'b'), ('kick', 'GARANTIE LÉGALE · VICES CACHÉS', 'garantie', 1040, 56, 'k'), ('kick', 'DES MOIS SANS SE VENDRE', 'mois', 1040, 56, 'k')], 'sfx': [('impact-bass-2', 'risque', 1, -0.1, 0.26)]}, {'id': '04-sans-acheter', 'shots': [('x4.jpg', None, '55% 50%'), ('fiat.jpg', 'propriétaire', '50% 50%'), ('parc3.jpg', 'estime', '60% 50%'), ('golf.jpg', "l'annonce", '45% 50%'), ('20140606_174128.jpg', 'client', '50% 50%'), ('x4.jpg', 'reste', '40% 50%')], 'items': [('title', 'VENDRE|SANS ACHETER', 'second', 330, 104, 't'), ('big', '0 €', 'rien', 820, 230, 'b'), ('kick', 'IL ESTIME', 'estime', 1040, 56, 'k'), ('kick', "IL FAIT L'ANNONCE", "l'annonce", 1040, 56, 'k'), ('kick', 'IL TROUVE LE CLIENT', 'client', 1040, 56, 'k'), ('kick', 'LA VOITURE RESTE AU PROPRIÉTAIRE', 'reste', 1040, 56, 'k')]}, {'id': '05-face', 'shots': [('parc2.jpg', None, '35% 50%'), ('golf.jpg', "l'autre", '45% 50%')], 'items': [('big', '12 000 €', '12000', 540, 150, 'b1'), ('kick', 'IMMOBILISÉS + TOUS LES RISQUES', 'immobilisés', 710, 52, 'k1'), ('big', '0 €', 'zéro', 880, 170, 'b2'), ('kick', 'DANS LA VOITURE', 'voiture', 1060, 52, 'k2')], 'sfx': [('whoosh-cinematic', None, 0, 0.0, 0.2)]}, {'id': '06-avantage', 'shots': [('fiat.jpg', None, '50% 50%'), ('golf.jpg', 'mais', '45% 50%'), ('parc3.jpg', 'certains', '60% 50%'), ('x4.jpg', 'beaucoup', '55% 50%'), ('golf.jpg', 'parce', '60% 50%')], 'items': [('big', '5 000 €', '5000', 820, 190, 'b'), ('stamp', 'PAS DE STOCK', 'stock', 980, None, 'b'), ('title', 'VENDRE|SANS ACHETER', 'mais', 330, 104, 't'), ('kick', 'CERTAINS PASSENT AU STOCK', 'certains', 1180, 56, 'k'), ('kick', "BEAUCOUP N'Y PASSENT JAMAIS", 'beaucoup', 1180, 56, 'k'), ('title', 'PAS UNE ÉTAPE', 'étape', 330, 104, 't'), ('title', 'UN AVANTAGE', 'avantage', 330, 104, 't')]}, {'id': '07-signature', 'kind': 'sig'}, {'id': '08-fin', 'kind': 'end'}]
+GEN_SPECS = [{'id': '01-hook', 'sfx': [('impact-bass-1', None, 0, 0.0, 0.26)], 'shots': [('aerien-rangees', None, 0), ('cles-poignee', "d'accord", 0), ('bache', 'stock', 0), ('showroom', 'parce', 0)], 'items': [('title', 'PORTER LE STOCK|OU PAS ?', None, 330, 112, 't'), ('title', 'DEUX MÉTIERS|DIFFÉRENTS', 'parce', 330, 112, 't')]}, {'id': '02-voiture', 'shots': [('voiture-grise', None, '50% 50%'), ('remise-cles', 'vendue', 0)], 'items': [('title', 'LA MÊME VOITURE', 'prenons', 330, 104, 't'), ('big', '15 000 €', '15000', 820, 190, 'b'), ('kick', 'VENDUE AU MÊME CLIENT', 'vendue', 1040, 56, 'k')]}, {'id': '03-acheter', 'shots': [('paiement', None, 0), ('bache', 'stocke', 4), ('parking-sombre', 'dort', '50% 50%'), ('silhouette-garage', 'frais', '50% 50%'), ('aerien-parking', 'place', 3), ('pont', 'risque', '50% 50%'), ('diagnostic', 'garantie', 0), ('fumee', 'vices', 0), ('jours', 'mois', 0)], 'items': [('title', 'ACHETER|POUR REVENDRE', 'premier', 330, 104, 't'), ('big', '12 000 €', '12000', 820, 190, 'b'), ('kick', 'DE SON ARGENT', 'argent', 1040, 56, 'k'), ('title', 'IL LA STOCKE', 'stocke', 330, 104, 't'), ('kick', 'FRAIS · PLACE · PARC', 'frais', 1040, 56, 'k'), ('stamp', 'TOUT LE RISQUE : POUR LUI', 'risque', 820, None, 'b'), ('kick', 'GARANTIE LÉGALE · VICES CACHÉS', 'garantie', 1040, 56, 'k'), ('kick', 'DES MOIS SANS SE VENDRE', 'mois', 1040, 56, 'k')], 'sfx': [('impact-bass-2', 'risque', 1, -0.1, 0.26)]}, {'id': '04-sans-acheter', 'shots': [('prend-cles', None, 0), ('signature', 'propriétaire', 0), ('epaisseur', 'estime', 0), ('photo-tel', "l'annonce", 0), ('achat-concession', 'client', 0), ('cle-console', 'reste', '50% 50%')], 'items': [('title', 'VENDRE|SANS ACHETER', 'second', 330, 104, 't'), ('big', '0 €', 'rien', 820, 230, 'b'), ('kick', 'IL ESTIME', 'estime', 1040, 56, 'k'), ('kick', "IL FAIT L'ANNONCE", "l'annonce", 1040, 56, 'k'), ('kick', 'IL TROUVE LE CLIENT', 'client', 1040, 56, 'k'), ('kick', 'LA VOITURE RESTE AU PROPRIÉTAIRE', 'reste', 1040, 56, 'k')]}, {'id': '05-face', 'shots': [('sablier', None, 0), ('cadenas', 'risques', '50% 50%'), ('cle-main', "l'autre", 0)], 'items': [('big', '12 000 €', '12000', 540, 150, 'b1'), ('kick', 'IMMOBILISÉS + TOUS LES RISQUES', 'immobilisés', 710, 52, 'k1'), ('big', '0 €', 'zéro', 880, 170, 'b2'), ('kick', 'DANS LA VOITURE', 'voiture', 1060, 52, 'k2')], 'sfx': [('whoosh-cinematic', None, 0, 0.0, 0.2)]}, {'id': '06-avantage', 'shots': [('calc-docs', None, '50% 50%'), ('etiquette', 'stock', '50% 50%'), ('cles-poignee', 'mais', 4), ('route-nuit', 'certains', 0), ('parc-marche', 'beaucoup', 0), ('phares-reveal', 'parce', 2), ('jante', 'avantage', 0)], 'items': [('big', '5 000 €', '5000', 820, 190, 'b'), ('stamp', 'PAS DE STOCK', 'stock', 980, None, 'b'), ('title', 'VENDRE|SANS ACHETER', 'mais', 330, 104, 't'), ('kick', 'CERTAINS PASSENT AU STOCK', 'certains', 1180, 56, 'k'), ('kick', "BEAUCOUP N'Y PASSENT JAMAIS", 'beaucoup', 1180, 56, 'k'), ('title', 'PAS UNE ÉTAPE', 'étape', 330, 104, 't'), ('title', 'UN AVANTAGE', 'avantage', 330, 104, 't')]}, {'id': '07-signature', 'kind': 'sig'}, {'id': '08-fin', 'kind': 'end'}]
 BUILDERS = [scene_07 if s.get('kind') == 'sig' else scene_08 if s.get('kind') == 'end' else gen(s) for s in GEN_SPECS]
 
 
@@ -799,6 +821,7 @@ def build():
         for ch in sc["chunks"]:
             tt = [t for t in ch.split(" ") if t]
             cw.append([(t, W[k + m][1], W[k + m][2]) for m, t in enumerate(tt)]); k += len(tt)
+        globals().update(CUR_W=W, CUR_DUR=dur)
         css, st, hud, js, halo, sfx = mk()
         # every cue used in the js must exist in this scene's words
         names = [w[0] for w in W]

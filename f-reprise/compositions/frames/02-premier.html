@@ -72,6 +72,7 @@
     .r2-gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 "Fujecka Texte", sans-serif; color: #F8F6F3; opacity: 0;
       letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
     .r2-title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .r2-vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
   </style>
 
   <div id="root" data-composition-id="02-premier" data-width="1080" data-height="1920" data-duration="3.834">
@@ -80,7 +81,7 @@
       <div class="r2-grain"></div>
     </div>
     <div id="r2-push" class="r2-cam"><div id="r2-shk" class="r2-cam"><div id="r2-cran" class="r2-cam">
-      <div id="r2-g0" class="r2-bg"><img src="assets/img/golf.jpg" style="object-position:60% 50%"></div><div id="r2-g1" class="r2-bg"><img src="assets/img/mustang.jpg" style="object-position:45% 50%"></div><div class="r2-veil"></div>
+      <div id="r2-g0" class="r2-bg"><video id="r2-g0v" class="clip r2-vid" src="assets/vid/paiement.mp4" muted playsinline data-start="0.0" data-duration="1.867" data-media-start="0" data-track-index="30"></video></div><div id="r2-g1" class="r2-bg"><video id="r2-g1v" class="clip r2-vid" src="assets/vid/remise-cles.mp4" muted playsinline data-start="1.817" data-duration="1.41" data-media-start="0" data-track-index="31"></video></div><div id="r2-g2" class="r2-bg"><video id="r2-g2v" class="clip r2-vid" src="assets/vid/cle-main.mp4" muted playsinline data-start="3.177" data-duration="0.707" data-media-start="0" data-track-index="32"></video></div><div class="r2-veil"></div>
     </div></div></div>
     <div id="r2-hud" class="r2-cam r2-hudcam">
       <div class="r2-title" id="r2-i0" style="top:330px;font-size:104px;"><span class="r2-tline" id="r2-i0-0">LE PREMIER<i class="r2-stilt"><i class="r2-stk" id="r2-i0-s"></i></i></span></div><div id="r2-i1" class="r2-gbig" style="top:820px;font-size:190px;">10 000 €</div><div id="r2-i2" class="r2-gkick" style="top:1040px;font-size:56px;">COMPTANT, SANS DISCUTER</div><div id="r2-i3" class="r2-gst" style="top:1170px;"><span>LE RÊVE</span></div>
@@ -219,8 +220,9 @@
       }
 
       var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }
-      bgcut("g0", 0, (Math.max(0.02, at("discuter", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
-      bgcut("g1", Math.max(0.02, at("discuter", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("discuter", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g0", 0, (Math.max(0.02, at("sans", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
+      bgcut("g1", Math.max(0.02, at("sans", 1) + (-0.1)), (Math.max(0.02, at("rêve", 1) + (-0.1))) - (Math.max(0.02, at("sans", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g2", Math.max(0.02, at("rêve", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("rêve", 1) + (-0.1))), 1.0, 1.12, -30);
       slot("t", "i0", Math.max(0.02, at("premier", 1) + (-0.12)));
       slam("i0-0", Math.max(0.02, at("premier", 1) + (-0.12)) + 0.0);
       stroke("i0", Math.max(0.02, at("premier", 1) + (-0.12)) + 0.34);

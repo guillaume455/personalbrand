@@ -703,6 +703,7 @@ GEN_CSS = """
     .§gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 ⟦FU⟧, sans-serif; color: ⟦TEXT⟧; opacity: 0;
       letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
     .§title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .§vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
 """
 
 
@@ -716,7 +717,28 @@ def _cue(c, off=-0.12):
 def gen(sp):
     def mk():
         shots, items = sp["shots"], sp.get("items", [])
-        st = bgs([(f"g{k}", img, pos) for k, (img, c, pos) in enumerate(shots)])
+        # shot start times in scene seconds, from the voice (CUR_W / CUR_DUR set by build() just before mk())
+        def tcue(c):
+            if c is None:
+                return 0.0
+            w, n = (c, 1) if isinstance(c, str) else c
+            hits = [x[1] for x in CUR_W if x[0] == w]
+            if len(hits) < n:
+                raise SystemExit(f"gen: shot cue {w} #{n} not in the voice")
+            return max(0.02, hits[n - 1] - 0.1)
+        T = [tcue(c) for _, c, _ in shots] + [CUR_DUR + 0.1]
+        st = ""
+        for k, (img, c, pos) in enumerate(shots):
+            if "." not in img and os.path.exists(f"assets/vid/{img}.mp4"):
+                ms = pos if isinstance(pos, (int, float)) else 0
+                d = round(min(T[k + 1], CUR_DUR) - T[k] + 0.05, 3)
+                st += (f'<div id="§g{k}" class="§bg"><video id="§g{k}v" class="clip §vid" src="assets/vid/{img}.mp4" muted playsinline '
+                       f'data-start="{round(T[k], 3)}" data-duration="{d}" data-media-start="{ms}" data-track-index="{30 + k}"></video></div>')
+            else:
+                f = img if "." in img else img + ".jpg"
+                p_ = pos if isinstance(pos, str) else "50% 50%"
+                st += f'<div id="§g{k}" class="§bg"><img src="assets/img/{f}" style="object-position:{p_}"></div>'
+        st += '<div class="§veil"></div>'
         hud, js = "", MEDIA_JS + BG_JS + "\n      var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }\n"
         starts = [_cue(c, -0.1) for _, c, _ in shots]
         for k in range(len(shots)):
@@ -757,7 +779,7 @@ def gen(sp):
     return mk
 
 
-GEN_SPECS = [{'id': '01-hook', 'sfx': [('impact-bass-1', None, 0, 0.0, 0.26)], 'shots': [('moteur.jpg', None, '55% 50%'), ('jag-11.jpg', 'arnaque', '50% 50%'), ('ph-moteur22.jpg', 'vends', '50% 50%'), ('parc3.jpg', 'réponse', '60% 50%')], 'items': [('title', 'EXTENSION|DE GARANTIE', None, 330, 116, 't'), ('title', 'ARNAQUE|OU BON PLAN ?', 'arnaque', 330, 116, 't'), ('kick', "16 ANS QUE J'EN VENDS", 'seize', 1040, 56, 'k'), ('title', 'DEUX CLIENTS', 'réponse', 330, 116, 't')]}, {'id': '02-principe', 'shots': [('golf.jpg', None, '45% 50%'), ('moteur.jpg', 'pannes', '55% 50%')], 'items': [('title', 'LE PRINCIPE', 'principe', 330, 104, 't'), ('kick', "UN SUPPLÉMENT À L'ACHAT", 'supplément', 1040, 56, 'k'), ('title', 'LES GROSSES PANNES|NE SONT PLUS POUR TOI', 'pannes', 330, 88, 't')]}, {'id': '03-non', 'shots': [('fiat.jpg', None, '50% 50%'), ('ph-moteur22.jpg', 'boîte', '50% 50%'), ('moteur.jpg', 'payé', '55% 50%')], 'items': [('stamp', 'NON MERCI', 'nonmerci', 600, None, 'b'), ('kick', '8 MOIS PLUS TARD', 'huit', 820, 60, 'k'), ('title', 'BOÎTE DE VITESSES', 'boîte', 330, 104, 't'), ('big', '6 700 €', '6700', 820, 190, 'b'), ('kick', 'DE SA POCHE', '6700', 1040, 56, 'k')], 'sfx': [('impact-bass-2', '6700', 1, -0.1, 0.26)]}, {'id': '04-oui', 'shots': [('x4.jpg', None, '55% 50%'), ('ph-moteur22.jpg', 'turbo', '50% 50%'), ('golf.jpg', 'lui', '45% 50%')], 'items': [('stamp', 'OUI', 'oui', 600, None, 'b'), ('title', 'LE TURBO CASSE', 'turbo', 330, 104, 't'), ('big', '2 500 €', '2500', 820, 190, 'b'), ('big', 'PAYÉ : 0 €', 'zéro', 820, 150, 'b'), ('kick', 'LA GARANTIE A RÉGLÉ LE GARAGE', 'garantie', 1040, 56, 'k')]}, {'id': '05-non', 'shots': [('parc1.jpg', None, '30% 50%'), ('jag-11.jpg', 'tout', '50% 50%')], 'items': [('title', 'TOUJOURS|UN BON PLAN ?', 'donc', 330, 104, 't'), ('stamp', 'NON', 'non', 980, None, 'b'), ('title', '4 LIGNES|DU CONTRAT', 'quatre', 330, 104, 't')]}, {'id': '06-lignes', 'shots': [('moteur.jpg', None, '55% 50%'), ('x4.jpg', 'deux', '55% 50%'), ('golf.jpg', 'trois', '45% 50%'), ('ph-moteur22.jpg', 'quatre', '50% 50%')], 'items': [('big', '1', 'un', 260, 240, 'n'), ('title', 'LE PLAFOND', 'plafond', 560, 104, 't'), ('kick', 'LE MAXIMUM PAR PANNE', 'maximum', 1040, 56, 'k'), ('big', '2', 'deux', 260, 240, 'n'), ('title', 'LA VÉTUSTÉ', 'vétusté', 560, 104, 't'), ('kick', 'PLUS DE KM, MOINS REMBOURSÉ', 'kilomètres', 1040, 56, 'k'), ('big', '3', 'trois', 260, 240, 'n'), ('title', 'LE REMBOURSEMENT', 'remboursement', 560, 104, 't'), ('kick', "QUI AVANCE L'ARGENT ?", 'avances', 1040, 56, 'k'), ('big', '4', 'quatre', 260, 240, 'n'), ('title', 'LES EXCLUSIONS', 'exclusions', 560, 104, 't'), ('kick', "TOUT CE QUI N'EST PAS COUVERT", 'couvert', 1040, 56, 'k')], 'sfx': [('impact-bass-1', 'un', 1, -0.1, 0.2), ('impact-bass-1', 'deux', 1, -0.1, 0.2), ('impact-bass-1', 'trois', 1, -0.1, 0.2), ('impact-bass-1', 'quatre', 1, -0.1, 0.2)]}, {'id': '07-demande', 'shots': [('parc1.jpg', None, '30% 50%'), ('golf.jpg', 'bafouille', '45% 50%'), ('parc3.jpg', 'si', '60% 50%'), ('x4.jpg', 'confiance', '55% 50%')], 'items': [('title', 'DEMANDE|CES 4 LIGNES', 'demande', 330, 104, 't'), ('title', "S'IL BAFOUILLE :|TA RÉPONSE", 'bafouille', 330, 100, 't'), ('title', "TU VENDS ?|MONTRE-LES D'ABORD", 'si', 330, 100, 't'), ('kick', "C'EST ÇA, LA CONFIANCE", 'confiance', 1040, 56, 'k')]}, {'id': '08-signature', 'kind': 'sig'}, {'id': '09-fin', 'kind': 'end'}]
+GEN_SPECS = [{'id': '01-hook', 'sfx': [('impact-bass-1', None, 0, 0.0, 0.26)], 'shots': [('fumee', None, 8), ('tampon', 'arnaque', 0), ('meca-discute', 'vends', 0), ('deux-cles', 'réponse', '50% 50%')], 'items': [('title', 'EXTENSION|DE GARANTIE', None, 330, 116, 't'), ('title', 'ARNAQUE|OU BON PLAN ?', 'arnaque', 330, 116, 't'), ('kick', "16 ANS QUE J'EN VENDS", 'seize', 1040, 56, 'k'), ('title', 'DEUX CLIENTS', 'réponse', 330, 116, 't')]}, {'id': '02-principe', 'shots': [('cle-roue', None, '50% 50%'), ('paiement', 'supplément', 0), ('triangle', 'pannes', 0)], 'items': [('title', 'LE PRINCIPE', 'principe', 330, 104, 't'), ('kick', "UN SUPPLÉMENT À L'ACHAT", 'supplément', 1040, 56, 'k'), ('title', 'LES GROSSES PANNES|NE SONT PLUS POUR TOI', 'pannes', 330, 88, 't')]}, {'id': '03-non', 'shots': [('hesite', None, 0), ('levier', 'huit', 0), ('boite-ouverte', 'lâche', '50% 50%'), ('calc-docs', 'payé', '50% 50%')], 'items': [('stamp', 'NON MERCI', 'nonmerci', 600, None, 'b'), ('kick', '8 MOIS PLUS TARD', 'huit', 820, 60, 'k'), ('title', 'BOÎTE DE VITESSES', 'boîte', 330, 104, 't'), ('big', '6 700 €', '6700', 820, 190, 'b'), ('kick', 'DE SA POCHE', '6700', 1040, 56, 'k')], 'sfx': [('impact-bass-2', '6700', 1, -0.1, 0.26)]}, {'id': '04-oui', 'shots': [('signature', None, 0), ('turbo', 'turbo', '50% 50%'), ('diagnostic', 'zéro', 4), ('meca-cles', 'garage', 0)], 'items': [('stamp', 'OUI', 'oui', 600, None, 'b'), ('title', 'LE TURBO CASSE', 'turbo', 330, 104, 't'), ('big', '2 500 €', '2500', 820, 190, 'b'), ('big', 'PAYÉ : 0 €', 'zéro', 820, 150, 'b'), ('kick', 'LA GARANTIE A RÉGLÉ LE GARAGE', 'garantie', 1040, 56, 'k')]}, {'id': '05-non', 'shots': [('loupe', None, 0), ('surligneur', 'quatre', 0)], 'items': [('title', 'TOUJOURS|UN BON PLAN ?', 'donc', 330, 104, 't'), ('stamp', 'NON', 'non', 980, None, 'b'), ('title', '4 LIGNES|DU CONTRAT', 'quatre', 330, 104, 't')]}, {'id': '06-lignes', 'shots': [('compteur', None, '50% 50%'), ('cadenas', 'maximum', '50% 50%'), ('compteur-nuit', 'vétusté', '50% 50%'), ('pieces', 'kilomètres', '50% 50%'), ('calculatrice', 'remboursement', 0), ('tampon-doc', 'avances', '50% 50%'), ('surligneur', 'exclusions', 4), ('cadenas', 'couvert', '60% 50%')], 'items': [('big', '1', 'un', 260, 240, 'n'), ('title', 'LE PLAFOND', 'plafond', 560, 104, 't'), ('kick', 'LE MAXIMUM PAR PANNE', 'maximum', 1040, 56, 'k'), ('big', '2', 'deux', 260, 240, 'n'), ('title', 'LA VÉTUSTÉ', 'vétusté', 560, 104, 't'), ('kick', 'PLUS DE KM, MOINS REMBOURSÉ', 'kilomètres', 1040, 56, 'k'), ('big', '3', 'trois', 260, 240, 'n'), ('title', 'LE REMBOURSEMENT', 'remboursement', 560, 104, 't'), ('kick', "QUI AVANCE L'ARGENT ?", 'avances', 1040, 56, 'k'), ('big', '4', 'quatre', 260, 240, 'n'), ('title', 'LES EXCLUSIONS', 'exclusions', 560, 104, 't'), ('kick', "TOUT CE QUI N'EST PAS COUVERT", 'couvert', 1040, 56, 'k')], 'sfx': [('impact-bass-1', 'un', 1, -0.1, 0.2), ('impact-bass-1', 'deux', 1, -0.1, 0.2), ('impact-bass-1', 'trois', 1, -0.1, 0.2), ('impact-bass-1', 'quatre', 1, -0.1, 0.2)]}, {'id': '07-demande', 'shots': [('vendeur-feux', None, '50% 50%'), ('tampon-doc', 'montre', '50% 50%'), ('hesite', 'bafouille', 0), ('signature', 'vends', 3), ('remise-cles', 'confiance', 0)], 'items': [('title', 'DEMANDE|CES 4 LIGNES', 'demande', 330, 104, 't'), ('title', "S'IL BAFOUILLE :|TA RÉPONSE", 'bafouille', 330, 100, 't'), ('title', "TU VENDS ?|MONTRE-LES D'ABORD", 'si', 330, 100, 't'), ('kick', "C'EST ÇA, LA CONFIANCE", 'confiance', 1040, 56, 'k')]}, {'id': '08-signature', 'kind': 'sig'}, {'id': '09-fin', 'kind': 'end'}]
 BUILDERS = [scene_07 if s.get('kind') == 'sig' else scene_08 if s.get('kind') == 'end' else gen(s) for s in GEN_SPECS]
 
 
@@ -800,6 +822,7 @@ def build():
         for ch in sc["chunks"]:
             tt = [t for t in ch.split(" ") if t]
             cw.append([(t, W[k + m][1], W[k + m][2]) for m, t in enumerate(tt)]); k += len(tt)
+        globals().update(CUR_W=W, CUR_DUR=dur)
         css, st, hud, js, halo, sfx = mk()
         # every cue used in the js must exist in this scene's words
         names = [w[0] for w in W]

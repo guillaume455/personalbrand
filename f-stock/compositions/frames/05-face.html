@@ -72,6 +72,7 @@
     .r5-gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 "Fujecka Texte", sans-serif; color: #F8F6F3; opacity: 0;
       letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
     .r5-title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .r5-vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
   </style>
 
   <div id="root" data-composition-id="05-face" data-width="1080" data-height="1920" data-duration="5.4">
@@ -80,7 +81,7 @@
       <div class="r5-grain"></div>
     </div>
     <div id="r5-push" class="r5-cam"><div id="r5-shk" class="r5-cam"><div id="r5-cran" class="r5-cam">
-      <div id="r5-g0" class="r5-bg"><img src="assets/img/parc2.jpg" style="object-position:35% 50%"></div><div id="r5-g1" class="r5-bg"><img src="assets/img/golf.jpg" style="object-position:45% 50%"></div><div class="r5-veil"></div>
+      <div id="r5-g0" class="r5-bg"><video id="r5-g0v" class="clip r5-vid" src="assets/vid/sablier.mp4" muted playsinline data-start="0.0" data-duration="2.656" data-media-start="0" data-track-index="30"></video></div><div id="r5-g1" class="r5-bg"><img src="assets/img/cadenas.jpg" style="object-position:50% 50%"></div><div id="r5-g2" class="r5-bg"><video id="r5-g2v" class="clip r5-vid" src="assets/vid/cle-main.mp4" muted playsinline data-start="3.448" data-duration="2.002" data-media-start="0" data-track-index="32"></video></div><div class="r5-veil"></div>
     </div></div></div>
     <div id="r5-hud" class="r5-cam r5-hudcam">
       <div id="r5-i0" class="r5-gbig" style="top:540px;font-size:150px;">12 000 €</div><div id="r5-i1" class="r5-gkick" style="top:710px;font-size:52px;">IMMOBILISÉS + TOUS LES RISQUES</div><div id="r5-i2" class="r5-gbig" style="top:880px;font-size:170px;">0 €</div><div id="r5-i3" class="r5-gkick" style="top:1060px;font-size:52px;">DANS LA VOITURE</div>
@@ -221,8 +222,9 @@
       }
 
       var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }
-      bgcut("g0", 0, (Math.max(0.02, at("l'autre", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
-      bgcut("g1", Math.max(0.02, at("l'autre", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("l'autre", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g0", 0, (Math.max(0.02, at("risques", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
+      bgcut("g1", Math.max(0.02, at("risques", 1) + (-0.1)), (Math.max(0.02, at("l'autre", 1) + (-0.1))) - (Math.max(0.02, at("risques", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g2", Math.max(0.02, at("l'autre", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("l'autre", 1) + (-0.1))), 1.0, 1.12, -30);
       slot("b1", "i0", Math.max(0.02, at("12000", 1) + (-0.12)));
       pre("i0", { opacity: 0, scale: 1.6 }); go("i0", { opacity: 1, scale: 1 }, Math.max(0.02, at("12000", 1) + (-0.12)), 0.16, "expo.in");
       slot("k1", "i1", Math.max(0.02, at("immobilisés", 1) + (-0.12)));

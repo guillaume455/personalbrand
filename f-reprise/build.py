@@ -702,6 +702,7 @@ GEN_CSS = """
     .§gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 ⟦FU⟧, sans-serif; color: ⟦TEXT⟧; opacity: 0;
       letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
     .§title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .§vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
 """
 
 
@@ -715,7 +716,28 @@ def _cue(c, off=-0.12):
 def gen(sp):
     def mk():
         shots, items = sp["shots"], sp.get("items", [])
-        st = bgs([(f"g{k}", img, pos) for k, (img, c, pos) in enumerate(shots)])
+        # shot start times in scene seconds, from the voice (CUR_W / CUR_DUR set by build() just before mk())
+        def tcue(c):
+            if c is None:
+                return 0.0
+            w, n = (c, 1) if isinstance(c, str) else c
+            hits = [x[1] for x in CUR_W if x[0] == w]
+            if len(hits) < n:
+                raise SystemExit(f"gen: shot cue {w} #{n} not in the voice")
+            return max(0.02, hits[n - 1] - 0.1)
+        T = [tcue(c) for _, c, _ in shots] + [CUR_DUR + 0.1]
+        st = ""
+        for k, (img, c, pos) in enumerate(shots):
+            if "." not in img and os.path.exists(f"assets/vid/{img}.mp4"):
+                ms = pos if isinstance(pos, (int, float)) else 0
+                d = round(min(T[k + 1], CUR_DUR) - T[k] + 0.05, 3)
+                st += (f'<div id="§g{k}" class="§bg"><video id="§g{k}v" class="clip §vid" src="assets/vid/{img}.mp4" muted playsinline '
+                       f'data-start="{round(T[k], 3)}" data-duration="{d}" data-media-start="{ms}" data-track-index="{30 + k}"></video></div>')
+            else:
+                f = img if "." in img else img + ".jpg"
+                p_ = pos if isinstance(pos, str) else "50% 50%"
+                st += f'<div id="§g{k}" class="§bg"><img src="assets/img/{f}" style="object-position:{p_}"></div>'
+        st += '<div class="§veil"></div>'
         hud, js = "", MEDIA_JS + BG_JS + "\n      var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }\n"
         starts = [_cue(c, -0.1) for _, c, _ in shots]
         for k in range(len(shots)):
@@ -756,7 +778,7 @@ def gen(sp):
     return mk
 
 
-GEN_SPECS = [{'id': '01-hook', 'sfx': [('impact-bass-1', None, 0, 0.0, 0.26)], 'shots': [('parc3.jpg', None, '60% 50%'), ('golf.jpg', 'prenons', '45% 50%')], 'items': [('title', 'DEUX ACHETEURS', None, 330, 116, 't'), ('kick', 'MÊME VOITURE, MÊME PRIX', 'même', 1040, 60, 'k')]}, {'id': '02-premier', 'shots': [('golf.jpg', None, '60% 50%'), ('mustang.jpg', 'discuter', '45% 50%')], 'items': [('title', 'LE PREMIER', 'premier', 330, 104, 't'), ('big', '10 000 €', '10000', 820, 190, 'b'), ('kick', 'COMPTANT, SANS DISCUTER', 'comptant', 1040, 56, 'k'), ('stamp', 'LE RÊVE', 'rêve', 1170, None, 'b')]}, {'id': '03-second', 'shots': [('x4.jpg', None, '55% 50%'), ('fiat.jpg', 'voiture', '50% 50%'), ('parc1.jpg', 'plupart', '30% 50%')], 'items': [('title', 'LE SECOND', 'second', 330, 104, 't'), ('big', '10 000 €', '10000', 820, 190, 'b'), ('kick', '+ UNE VOITURE À REPRENDRE', 'reprendre', 1040, 56, 'k'), ('stamp', 'ERREUR', 'erreur', 1170, None, 'b')], 'sfx': [('impact-bass-2', 'erreur', 1, -0.1, 0.26)]}, {'id': '04-deux-ventes', 'shots': [('fiat.jpg', None, '50% 50%'), ('golf.jpg', 'même', '45% 50%'), ('parc2.jpg', "aujourd'hui", '35% 50%'), ('mini.jpg', 'reprise', '50% 50%')], 'items': [('title', 'TA PROCHAINE VENTE', 'vente', 330, 104, 't'), ('title', 'MÊME CLIENT,|DEUX VENTES', 'même', 330, 104, 't'), ('kick', 'TROUVER DES VOITURES : LE PLUS DUR', 'trouver', 1040, 56, 'k'), ('title', 'UNE VOITURE|QUI VIENT À TOI', 'reprise', 330, 104, 't')]}, {'id': '05-piege', 'shots': [('parc3.jpg', None, '60% 50%'), ('mustang.jpg', 'mange', '45% 50%'), ('jag-11.jpg', "s'estime", '50% 50%')], 'items': [('stamp', 'LE PIÈGE', 'piège', 600, None, 'b'), ('title', 'SURESTIMER|LA REPRISE', 'surestimer', 330, 104, 't'), ('kick', 'ELLE MANGE TOUT', 'mange', 1040, 56, 'k'), ('title', "ELLE S'ESTIME|COMME UN ACHAT", "s'estime", 330, 104, 't'), ('kick', 'AU CENTIME PRÈS', 'centime', 1040, 56, 'k')], 'sfx': [('impact-bass-2', 'piège', 1, -0.1, 0.26)]}, {'id': '06-regle', 'shots': [('parc3.jpg', None, '60% 50%'), ('fiat.jpg', 'prends', '50% 50%')], 'items': [('title', 'ENTRE DEUX CLIENTS', 'entre', 330, 104, 't'), ('title', 'PRENDS CELUI|QUI A UNE REPRISE', 'prends', 330, 104, 't')]}, {'id': '07-signature', 'kind': 'sig'}, {'id': '08-fin', 'kind': 'end'}]
+GEN_SPECS = [{'id': '01-hook', 'sfx': [('impact-bass-1', None, 0, 0.0, 0.26)], 'shots': [('showroom', None, 0), ('achat-concession', 'prenons', 0), ('voiture-grise', 'même', '50% 50%')], 'items': [('title', 'DEUX ACHETEURS', None, 330, 116, 't'), ('kick', 'MÊME VOITURE, MÊME PRIX', 'même', 1040, 60, 'k')]}, {'id': '02-premier', 'shots': [('paiement', None, 0), ('remise-cles', 'sans', 0), ('cle-main', 'rêve', 0)], 'items': [('title', 'LE PREMIER', 'premier', 330, 104, 't'), ('big', '10 000 €', '10000', 820, 190, 'b'), ('kick', 'COMPTANT, SANS DISCUTER', 'comptant', 1040, 56, 'k'), ('stamp', 'LE RÊVE', 'rêve', 1170, None, 'b')]}, {'id': '03-second', 'shots': [('hesite', None, 0), ('bache', 'reprendre', 0), ('vendeur-feux', 'plupart', '50% 50%'), ('tampon', 'erreur', 0)], 'items': [('title', 'LE SECOND', 'second', 330, 104, 't'), ('big', '10 000 €', '10000', 820, 190, 'b'), ('kick', '+ UNE VOITURE À REPRENDRE', 'reprendre', 1040, 56, 'k'), ('stamp', 'ERREUR', 'erreur', 1170, None, 'b')], 'sfx': [('impact-bass-2', 'erreur', 1, -0.1, 0.26)]}, {'id': '04-deux-ventes', 'shots': [('echange-cles', None, 0), ('lavage', 'deux', 0), ('aerien-parking', 'trouver', 0), ('cles-poignee', 'reprise', 2)], 'items': [('title', 'TA PROCHAINE VENTE', 'vente', 330, 104, 't'), ('title', 'MÊME CLIENT,|DEUX VENTES', 'même', 330, 104, 't'), ('kick', 'TROUVER DES VOITURES : LE PLUS DUR', 'trouver', 1040, 56, 'k'), ('title', 'UNE VOITURE|QUI VIENT À TOI', 'reprise', 330, 104, 't')]}, {'id': '05-piege', 'shots': [('signature', None, 3), ('dessous', 'mal', 0), ('epaisseur', "s'estime", 3), ('balance', 'centime', '50% 50%')], 'items': [('stamp', 'LE PIÈGE', 'piège', 600, None, 'b'), ('title', 'SURESTIMER|LA REPRISE', 'surestimer', 330, 104, 't'), ('kick', 'ELLE MANGE TOUT', 'mange', 1040, 56, 'k'), ('title', "ELLE S'ESTIME|COMME UN ACHAT", "s'estime", 330, 104, 't'), ('kick', 'AU CENTIME PRÈS', 'centime', 1040, 56, 'k')], 'sfx': [('impact-bass-2', 'piège', 1, -0.1, 0.26)]}, {'id': '06-regle', 'shots': [('deux-cles', None, '50% 50%'), ('remise-cles', 'prends', 3)], 'items': [('title', 'ENTRE DEUX CLIENTS', 'entre', 330, 104, 't'), ('title', 'PRENDS CELUI|QUI A UNE REPRISE', 'prends', 330, 104, 't')]}, {'id': '07-signature', 'kind': 'sig'}, {'id': '08-fin', 'kind': 'end'}]
 BUILDERS = [scene_07 if s.get('kind') == 'sig' else scene_08 if s.get('kind') == 'end' else gen(s) for s in GEN_SPECS]
 
 
@@ -799,6 +821,7 @@ def build():
         for ch in sc["chunks"]:
             tt = [t for t in ch.split(" ") if t]
             cw.append([(t, W[k + m][1], W[k + m][2]) for m, t in enumerate(tt)]); k += len(tt)
+        globals().update(CUR_W=W, CUR_DUR=dur)
         css, st, hud, js, halo, sfx = mk()
         # every cue used in the js must exist in this scene's words
         names = [w[0] for w in W]

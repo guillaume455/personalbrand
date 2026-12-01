@@ -72,6 +72,7 @@
     .r7-gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 "Fujecka Texte", sans-serif; color: #F8F6F3; opacity: 0;
       letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
     .r7-title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .r7-vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
   </style>
 
   <div id="root" data-composition-id="07-demande" data-width="1080" data-height="1920" data-duration="11.9">
@@ -80,7 +81,7 @@
       <div class="r7-grain"></div>
     </div>
     <div id="r7-push" class="r7-cam"><div id="r7-shk" class="r7-cam"><div id="r7-cran" class="r7-cam">
-      <div id="r7-g0" class="r7-bg"><img src="assets/img/parc1.jpg" style="object-position:30% 50%"></div><div id="r7-g1" class="r7-bg"><img src="assets/img/golf.jpg" style="object-position:45% 50%"></div><div id="r7-g2" class="r7-bg"><img src="assets/img/parc3.jpg" style="object-position:60% 50%"></div><div id="r7-g3" class="r7-bg"><img src="assets/img/x4.jpg" style="object-position:55% 50%"></div><div class="r7-veil"></div>
+      <div id="r7-g0" class="r7-bg"><img src="assets/img/vendeur-feux.jpg" style="object-position:50% 50%"></div><div id="r7-g1" class="r7-bg"><img src="assets/img/tampon-doc.jpg" style="object-position:50% 50%"></div><div id="r7-g2" class="r7-bg"><video id="r7-g2v" class="clip r7-vid" src="assets/vid/hesite.mp4" muted playsinline data-start="4.693" data-duration="2.534" data-media-start="0" data-track-index="32"></video></div><div id="r7-g3" class="r7-bg"><video id="r7-g3v" class="clip r7-vid" src="assets/vid/signature.mp4" muted playsinline data-start="7.177" data-duration="3.865" data-media-start="3" data-track-index="33"></video></div><div id="r7-g4" class="r7-bg"><video id="r7-g4v" class="clip r7-vid" src="assets/vid/remise-cles.mp4" muted playsinline data-start="10.992" data-duration="0.958" data-media-start="0" data-track-index="34"></video></div><div class="r7-veil"></div>
     </div></div></div>
     <div id="r7-hud" class="r7-cam r7-hudcam">
       <div class="r7-title" id="r7-i0" style="top:330px;font-size:104px;"><span class="r7-tline" id="r7-i0-0">DEMANDE</span><br><span class="r7-tline" id="r7-i0-1">CES 4 LIGNES<i class="r7-stilt"><i class="r7-stk" id="r7-i0-s"></i></i></span></div><div class="r7-title" id="r7-i1" style="top:330px;font-size:100px;"><span class="r7-tline" id="r7-i1-0">S'IL BAFOUILLE :</span><br><span class="r7-tline" id="r7-i1-1">TA RÉPONSE<i class="r7-stilt"><i class="r7-stk" id="r7-i1-s"></i></i></span></div><div class="r7-title" id="r7-i2" style="top:330px;font-size:100px;"><span class="r7-tline" id="r7-i2-0">TU VENDS ?</span><br><span class="r7-tline" id="r7-i2-1">MONTRE-LES D'ABORD<i class="r7-stilt"><i class="r7-stk" id="r7-i2-s"></i></i></span></div><div id="r7-i3" class="r7-gkick" style="top:1040px;font-size:56px;">C'EST ÇA, LA CONFIANCE</div>
@@ -228,10 +229,11 @@
       }
 
       var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }
-      bgcut("g0", 0, (Math.max(0.02, at("bafouille", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
-      bgcut("g1", Math.max(0.02, at("bafouille", 1) + (-0.1)), (Math.max(0.02, at("si", 1) + (-0.1))) - (Math.max(0.02, at("bafouille", 1) + (-0.1))), 1.14, 1.0, 30);
-      bgcut("g2", Math.max(0.02, at("si", 1) + (-0.1)), (Math.max(0.02, at("confiance", 1) + (-0.1))) - (Math.max(0.02, at("si", 1) + (-0.1))), 1.0, 1.12, -30);
-      bgcut("g3", Math.max(0.02, at("confiance", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("confiance", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g0", 0, (Math.max(0.02, at("montre", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
+      bgcut("g1", Math.max(0.02, at("montre", 1) + (-0.1)), (Math.max(0.02, at("bafouille", 1) + (-0.1))) - (Math.max(0.02, at("montre", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g2", Math.max(0.02, at("bafouille", 1) + (-0.1)), (Math.max(0.02, at("vends", 1) + (-0.1))) - (Math.max(0.02, at("bafouille", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g3", Math.max(0.02, at("vends", 1) + (-0.1)), (Math.max(0.02, at("confiance", 1) + (-0.1))) - (Math.max(0.02, at("vends", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g4", Math.max(0.02, at("confiance", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("confiance", 1) + (-0.1))), 1.0, 1.12, -30);
       slot("t", "i0", Math.max(0.02, at("demande", 1) + (-0.12)));
       slam("i0-0", Math.max(0.02, at("demande", 1) + (-0.12)) + 0.0);
       slam("i0-1", Math.max(0.02, at("demande", 1) + (-0.12)) + 0.14);

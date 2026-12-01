@@ -72,6 +72,7 @@
     .r4-gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 "Fujecka Texte", sans-serif; color: #F8F6F3; opacity: 0;
       letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
     .r4-title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .r4-vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
   </style>
 
   <div id="root" data-composition-id="04-dossier" data-width="1080" data-height="1920" data-duration="6.1">
@@ -80,7 +81,7 @@
       <div class="r4-grain"></div>
     </div>
     <div id="r4-push" class="r4-cam"><div id="r4-shk" class="r4-cam"><div id="r4-cran" class="r4-cam">
-      <div id="r4-g0" class="r4-bg"><img src="assets/img/20140606_174140.jpg" style="object-position:50% 50%"></div><div id="r4-g1" class="r4-bg"><img src="assets/img/20140607_183242.jpg" style="object-position:50% 50%"></div><div id="r4-g2" class="r4-bg"><img src="assets/img/20140606_174216.jpg" style="object-position:50% 50%"></div><div id="r4-g3" class="r4-bg"><img src="assets/img/20140606_174128.jpg" style="object-position:50% 50%"></div><div class="r4-veil"></div>
+      <div id="r4-g0" class="r4-bg"><img src="assets/img/tampon-doc.jpg" style="object-position:50% 50%"></div><div id="r4-g1" class="r4-bg"><video id="r4-g1v" class="clip r4-vid" src="assets/vid/tampon.mp4" muted playsinline data-start="1.513" data-duration="1.56" data-media-start="0" data-track-index="31"></video></div><div id="r4-g2" class="r4-bg"><video id="r4-g2v" class="clip r4-vid" src="assets/vid/diagnostic.mp4" muted playsinline data-start="3.023" data-duration="1.85" data-media-start="0" data-track-index="32"></video></div><div id="r4-g3" class="r4-bg"><video id="r4-g3v" class="clip r4-vid" src="assets/vid/dossiers.mp4" muted playsinline data-start="4.823" data-duration="1.327" data-media-start="0" data-track-index="33"></video></div><div class="r4-veil"></div>
     </div></div></div>
     <div id="r4-hud" class="r4-cam r4-hudcam">
       <div id="r4-i0" class="r4-gkick" style="top:700px;font-size:64px;">CARNET À JOUR</div><div id="r4-i1" class="r4-gkick" style="top:800px;font-size:64px;">CONTRÔLE TECHNIQUE VIERGE</div><div id="r4-i2" class="r4-gkick" style="top:900px;font-size:64px;">RAPPEL EFFECTUÉ</div><div id="r4-i3" class="r4-gkick" style="top:1000px;font-size:64px;">HISTORIQUE COMPLET</div>

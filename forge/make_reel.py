@@ -21,7 +21,21 @@ if not PATCH:
     p = f"{proj}/assets/audio/{f}"
     if os.path.exists(p): os.remove(p)
   shutil.copy(voice, f"{proj}/assets/audio/voix.mp3")
+# media of the FORGE bank (banque/forge, made by forge/prep_media.py): a shot named without extension
+BANK = "banque/forge"
+for sc_ in S.SCENES:
+    for shot in sc_.get("shots", []):
+        k = shot[0]
+        if "." in k:
+            continue
+        if os.path.exists(f"{BANK}/{k}.mp4"):
+            os.makedirs(f"{proj}/assets/vid", exist_ok=True); shutil.copy(f"{BANK}/{k}.mp4", f"{proj}/assets/vid/")
+        elif os.path.exists(f"{BANK}/{k}.jpg"):
+            shutil.copy(f"{BANK}/{k}.jpg", f"{proj}/assets/img/")
+        else:
+            raise SystemExit(f"make_reel: {k} is not in {BANK} (run forge/prep_media.py)")
 b = open(f"{proj}/build.py").read()
+b = b.replace("css, st, hud, js, halo, sfx = mk()", "globals().update(CUR_W=W, CUR_DUR=dur)\n        css, st, hud, js, halo, sfx = mk()")
 a, z = b.index("SCENES = ["), b.index("SPOKEN_SYL")
 sc = "SCENES = [\n" + "".join(f' dict(id="{s["id"]}", name="{s["name"]}", window=({s["window"][0]}, {s["window"][1]}), chunks={s["chunks"]!r}),\n' for s in S.SCENES) + "]\n"
 b = b[:a] + sc + b[z:]

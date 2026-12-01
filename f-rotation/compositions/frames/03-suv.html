@@ -72,6 +72,7 @@
     .r3-gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 "Fujecka Texte", sans-serif; color: #F8F6F3; opacity: 0;
       letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
     .r3-title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .r3-vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
   </style>
 
   <div id="root" data-composition-id="03-suv" data-width="1080" data-height="1920" data-duration="8.8">
@@ -80,7 +81,7 @@
       <div class="r3-grain"></div>
     </div>
     <div id="r3-push" class="r3-cam"><div id="r3-shk" class="r3-cam"><div id="r3-cran" class="r3-cam">
-      <div id="r3-g0" class="r3-bg"><img src="assets/img/x4.jpg" style="object-position:55% 50%"></div><div id="r3-g1" class="r3-bg"><img src="assets/img/mini.jpg" style="object-position:50% 50%"></div><div id="r3-g2" class="r3-bg"><img src="assets/img/x4.jpg" style="object-position:40% 50%"></div><div id="r3-g3" class="r3-bg"><img src="assets/img/mini.jpg" style="object-position:60% 50%"></div><div id="r3-g4" class="r3-bg"><img src="assets/img/parc1.jpg" style="object-position:30% 50%"></div><div class="r3-veil"></div>
+      <div id="r3-g0" class="r3-bg"><video id="r3-g0v" class="clip r3-vid" src="assets/vid/rue-garees.mp4" muted playsinline data-start="0.0" data-duration="2.472" data-media-start="0" data-track-index="30"></video></div><div id="r3-g1" class="r3-bg"><video id="r3-g1v" class="clip r3-vid" src="assets/vid/parc-marche.mp4" muted playsinline data-start="2.422" data-duration="2.108" data-media-start="0" data-track-index="31"></video></div><div id="r3-g2" class="r3-bg"><video id="r3-g2v" class="clip r3-vid" src="assets/vid/remise-cles.mp4" muted playsinline data-start="4.48" data-duration="2.917" data-media-start="0" data-track-index="32"></video></div><div id="r3-g3" class="r3-bg"><video id="r3-g3v" class="clip r3-vid" src="assets/vid/jours.mp4" muted playsinline data-start="7.347" data-duration="1.503" data-media-start="4" data-track-index="33"></video></div><div class="r3-veil"></div>
     </div></div></div>
     <div id="r3-hud" class="r3-cam r3-hudcam">
       <div class="r3-title" id="r3-i0" style="top:330px;font-size:104px;"><span class="r3-tline" id="r3-i0-0">OPTION 2 :</span><br><span class="r3-tline" id="r3-i0-1">SUV + CITADINE<i class="r3-stilt"><i class="r3-stk" id="r3-i0-s"></i></i></span></div><div id="r3-i1" class="r3-gbig" style="top:820px;font-size:190px;">1 MOIS</div><div id="r3-i2" class="r3-gbig" style="top:820px;font-size:190px;">15 JOURS</div><div id="r3-i3" class="r3-gbig" style="top:820px;font-size:140px;">36 VENTES / AN</div>
@@ -226,10 +227,9 @@
 
       var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }
       bgcut("g0", 0, (Math.max(0.02, at("citadine", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
-      bgcut("g1", Math.max(0.02, at("citadine", 1) + (-0.1)), (Math.max(0.02, at("suv", 2) + (-0.1))) - (Math.max(0.02, at("citadine", 1) + (-0.1))), 1.14, 1.0, 30);
-      bgcut("g2", Math.max(0.02, at("suv", 2) + (-0.1)), (Math.max(0.02, at("citadine", 2) + (-0.1))) - (Math.max(0.02, at("suv", 2) + (-0.1))), 1.0, 1.12, -30);
-      bgcut("g3", Math.max(0.02, at("citadine", 2) + (-0.1)), (Math.max(0.02, at("trente-six", 1) + (-0.1))) - (Math.max(0.02, at("citadine", 2) + (-0.1))), 1.14, 1.0, 30);
-      bgcut("g4", Math.max(0.02, at("trente-six", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("trente-six", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g1", Math.max(0.02, at("citadine", 1) + (-0.1)), (Math.max(0.02, at("part", 1) + (-0.1))) - (Math.max(0.02, at("citadine", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g2", Math.max(0.02, at("part", 1) + (-0.1)), (Math.max(0.02, at("trente-six", 1) + (-0.1))) - (Math.max(0.02, at("part", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g3", Math.max(0.02, at("trente-six", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("trente-six", 1) + (-0.1))), 1.14, 1.0, 30);
       slot("t", "i0", Math.max(0.02, at("option", 1) + (-0.12)));
       slam("i0-0", Math.max(0.02, at("option", 1) + (-0.12)) + 0.0);
       slam("i0-1", Math.max(0.02, at("option", 1) + (-0.12)) + 0.14);

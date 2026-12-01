@@ -72,6 +72,7 @@
     .r4-gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 "Fujecka Texte", sans-serif; color: #F8F6F3; opacity: 0;
       letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
     .r4-title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .r4-vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
   </style>
 
   <div id="root" data-composition-id="04-oui" data-width="1080" data-height="1920" data-duration="7.567">
@@ -80,7 +81,7 @@
       <div class="r4-grain"></div>
     </div>
     <div id="r4-push" class="r4-cam"><div id="r4-shk" class="r4-cam"><div id="r4-cran" class="r4-cam">
-      <div id="r4-g0" class="r4-bg"><img src="assets/img/x4.jpg" style="object-position:55% 50%"></div><div id="r4-g1" class="r4-bg"><img src="assets/img/ph-moteur22.jpg" style="object-position:50% 50%"></div><div id="r4-g2" class="r4-bg"><img src="assets/img/golf.jpg" style="object-position:45% 50%"></div><div class="r4-veil"></div>
+      <div id="r4-g0" class="r4-bg"><video id="r4-g0v" class="clip r4-vid" src="assets/vid/signature.mp4" muted playsinline data-start="0.0" data-duration="2.142" data-media-start="0" data-track-index="30"></video></div><div id="r4-g1" class="r4-bg"><img src="assets/img/turbo.jpg" style="object-position:50% 50%"></div><div id="r4-g2" class="r4-bg"><video id="r4-g2v" class="clip r4-vid" src="assets/vid/diagnostic.mp4" muted playsinline data-start="5.171" data-duration="1.838" data-media-start="4" data-track-index="32"></video></div><div id="r4-g3" class="r4-bg"><video id="r4-g3v" class="clip r4-vid" src="assets/vid/meca-cles.mp4" muted playsinline data-start="6.959" data-duration="0.658" data-media-start="0" data-track-index="33"></video></div><div class="r4-veil"></div>
     </div></div></div>
     <div id="r4-hud" class="r4-cam r4-hudcam">
       <div id="r4-i0" class="r4-gst" style="top:600px;"><span>OUI</span></div><div class="r4-title" id="r4-i1" style="top:330px;font-size:104px;"><span class="r4-tline" id="r4-i1-0">LE TURBO CASSE<i class="r4-stilt"><i class="r4-stk" id="r4-i1-s"></i></i></span></div><div id="r4-i2" class="r4-gbig" style="top:820px;font-size:190px;">2 500 €</div><div id="r4-i3" class="r4-gbig" style="top:820px;font-size:150px;">PAYÉ : 0 €</div><div id="r4-i4" class="r4-gkick" style="top:1040px;font-size:56px;">LA GARANTIE A RÉGLÉ LE GARAGE</div>
@@ -224,8 +225,9 @@
 
       var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }
       bgcut("g0", 0, (Math.max(0.02, at("turbo", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
-      bgcut("g1", Math.max(0.02, at("turbo", 1) + (-0.1)), (Math.max(0.02, at("lui", 1) + (-0.1))) - (Math.max(0.02, at("turbo", 1) + (-0.1))), 1.14, 1.0, 30);
-      bgcut("g2", Math.max(0.02, at("lui", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("lui", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g1", Math.max(0.02, at("turbo", 1) + (-0.1)), (Math.max(0.02, at("zéro", 1) + (-0.1))) - (Math.max(0.02, at("turbo", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g2", Math.max(0.02, at("zéro", 1) + (-0.1)), (Math.max(0.02, at("garage", 1) + (-0.1))) - (Math.max(0.02, at("zéro", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g3", Math.max(0.02, at("garage", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("garage", 1) + (-0.1))), 1.14, 1.0, 30);
       slot("b", "i0", Math.max(0.02, at("oui", 1) + (-0.12)));
       pre("i0", { opacity: 0, scale: 1.6 }); go("i0", { opacity: 1, scale: 1 }, Math.max(0.02, at("oui", 1) + (-0.12)), 0.16, "expo.in");
       shake("shk", Math.max(0.02, at("oui", 1) + (-0.12)) + 0.16, 10);

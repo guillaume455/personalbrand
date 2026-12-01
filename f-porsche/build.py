@@ -704,6 +704,7 @@ GEN_CSS = """
     .§gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 ⟦FU⟧, sans-serif; color: ⟦TEXT⟧; opacity: 0;
       letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
     .§title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .§vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
 """
 
 
@@ -717,7 +718,28 @@ def _cue(c, off=-0.12):
 def gen(sp):
     def mk():
         shots, items = sp["shots"], sp.get("items", [])
-        st = bgs([(f"g{k}", img, pos) for k, (img, c, pos) in enumerate(shots)])
+        # shot start times in scene seconds, from the voice (CUR_W / CUR_DUR set by build() just before mk())
+        def tcue(c):
+            if c is None:
+                return 0.0
+            w, n = (c, 1) if isinstance(c, str) else c
+            hits = [x[1] for x in CUR_W if x[0] == w]
+            if len(hits) < n:
+                raise SystemExit(f"gen: shot cue {w} #{n} not in the voice")
+            return max(0.02, hits[n - 1] - 0.1)
+        T = [tcue(c) for _, c, _ in shots] + [CUR_DUR + 0.1]
+        st = ""
+        for k, (img, c, pos) in enumerate(shots):
+            if "." not in img and os.path.exists(f"assets/vid/{img}.mp4"):
+                ms = pos if isinstance(pos, (int, float)) else 0
+                d = round(min(T[k + 1], CUR_DUR) - T[k] + 0.05, 3)
+                st += (f'<div id="§g{k}" class="§bg"><video id="§g{k}v" class="clip §vid" src="assets/vid/{img}.mp4" muted playsinline '
+                       f'data-start="{round(T[k], 3)}" data-duration="{d}" data-media-start="{ms}" data-track-index="{30 + k}"></video></div>')
+            else:
+                f = img if "." in img else img + ".jpg"
+                p_ = pos if isinstance(pos, str) else "50% 50%"
+                st += f'<div id="§g{k}" class="§bg"><img src="assets/img/{f}" style="object-position:{p_}"></div>'
+        st += '<div class="§veil"></div>'
         hud, js = "", MEDIA_JS + BG_JS + "\n      var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }\n"
         starts = [_cue(c, -0.1) for _, c, _ in shots]
         for k in range(len(shots)):
@@ -758,7 +780,7 @@ def gen(sp):
     return mk
 
 
-GEN_SPECS = [{'id': '01-hook', 'sfx': [('impact-bass-1', None, 0, 0.0, 0.26)], 'shots': [('20140606_174224.jpg', None, '50% 50%'), ('20140606_174216.jpg', 'personne', '50% 50%')], 'items': [('title', "L'ANNONCE|QUE PERSONNE|NE VOULAIT", None, 330, 112, 't')]}, {'id': '02-warnings', 'shots': [('20140606_174216.jpg', None, '50% 50%'), ('20140607_183242.jpg', 'vendeur', '50% 50%'), ('20140606_174128.jpg', 'téléphone', '50% 50%'), ('20140606_174224.jpg', 'cinq', '50% 50%')], 'items': [('stamp', 'PHOTOS RATÉES', 'ratées', 980, None, 'b'), ('stamp', 'VENDEUR PRESSÉ', 'pressé', 980, None, 'b'), ('stamp', 'INJOIGNABLE', 'téléphone', 980, None, 'b'), ('title', '5 RAISONS|DE PASSER', 'cinq', 330, 104, 't')]}, {'id': '03-sauf', 'shots': [('20140606_174128.jpg', None, '50% 50%'), ('20140606_174224.jpg', 'voiture', '50% 50%'), ('20140606_174140.jpg', 'encore', '50% 50%')], 'items': [('title', 'TOUS SUR|LE VENDEUR', 'vendeur', 330, 104, 't'), ('title', 'SUR LA VOITURE :|AUCUN', 'aucun', 330, 104, 't'), ('title', 'ENCORE FALLAIT-IL|VÉRIFIER', 'vérifier', 330, 96, 't')]}, {'id': '04-dossier', 'shots': [('20140606_174140.jpg', None, '50% 50%'), ('20140607_183242.jpg', 'contrôle', '50% 50%'), ('20140606_174216.jpg', 'rappel', '50% 50%'), ('20140606_174128.jpg', 'historique', '50% 50%')], 'items': [('kick', 'CARNET À JOUR', 'carnet', 700, 64, 'k'), ('kick', 'CONTRÔLE TECHNIQUE VIERGE', 'contrôle', 800, 64, 'k2'), ('kick', 'RAPPEL EFFECTUÉ', 'rappel', 900, 64, 'k3'), ('kick', 'HISTORIQUE COMPLET', 'historique', 1000, 64, 'k4')]}, {'id': '05-voiture', 'shots': [('20140606_174216.jpg', None, '50% 50%'), ('20140606_174224.jpg', 'celle', '50% 50%')], 'items': [('title', '911 TYPE 997|PHASE 2', '911', 330, 104, 't'), ('kick', "LE PROBLÈME DES PHASES 1 N'EXISTE PLUS", 'problème', 1040, 48, 'k')]}, {'id': '06-reve', 'shots': [('20140530_170820.jpg', None, '40% 50%'), ('20140606_174128.jpg', '44000', '50% 50%'), ('20140606_174216.jpg', 'revendue', '50% 50%')], 'items': [('kick', '25 ANS', '25', 700, 80, 'k'), ('stamp', 'UN RÊVE', 'rêve', 980, None, 'b'), ('big', '44 000 €', '44000', 820, 190, 'b'), ('kick', 'GARDÉE DEUX ANS', 'gardée', 1040, 56, 'k'), ('big', '52 000 €', '52000', 820, 190, 'b')]}, {'id': '07-lecon', 'shots': [('20140606_174224.jpg', None, '50% 50%'), ('20140607_183242.jpg', 'plupart', '50% 50%'), ('20140606_174140.jpg', 'moi', '50% 50%')], 'items': [('title', "MAUVAISE ANNONCE|N'EST PAS|MAUVAISE VOITURE", 'mauvaise', 300, 92, 't'), ('kick', 'LA PLUPART ÉLIMINENT SUR LA PRÉSENTATION', 'plupart', 1040, 46, 'k'), ('title', 'MOI, JE VÉRIFIE|LE DOSSIER', 'moi', 330, 104, 't')]}, {'id': '08-vendre', 'shots': [('20140606_174128.jpg', None, '50% 50%'), ('20140606_174216.jpg', 'photos', '50% 50%'), ('20140606_174224.jpg', 'vendre', '50% 50%')], 'items': [('title', "QUAND C'EST TOI|QUI VENDS", 'vends', 330, 104, 't'), ('title', 'TON ANNONCE|EST JUGÉE EN PREMIER', 'juge', 330, 96, 't'), ('kick', 'BONNES PHOTOS + DOSSIER COMPLET', 'photos', 1040, 56, 'k'), ('title', "C'EST CE QUI|FAIT VENDRE", 'vendre', 330, 104, 't')]}, {'id': '09-signature', 'kind': 'sig'}, {'id': '10-fin', 'kind': 'end'}]
+GEN_SPECS = [{'id': '01-hook', 'sfx': [('impact-bass-1', None, 0, 0.0, 0.26)], 'shots': [('annonces-tel', None, 0), ('20140606_174224.jpg', 'personne', '50% 50%')], 'items': [('title', "L'ANNONCE|QUE PERSONNE|NE VOULAIT", None, 330, 112, 't')]}, {'id': '02-warnings', 'shots': [('photo-rouge', None, 0), ('homme-tel', 'vendeur', 2), ('appel-refuse', 'téléphone', 0), ('20140606_174216.jpg', 'cinq', '50% 50%')], 'items': [('stamp', 'PHOTOS RATÉES', 'ratées', 980, None, 'b'), ('stamp', 'VENDEUR PRESSÉ', 'pressé', 980, None, 'b'), ('stamp', 'INJOIGNABLE', 'téléphone', 980, None, 'b'), ('title', '5 RAISONS|DE PASSER', 'cinq', 330, 104, 't')]}, {'id': '03-sauf', 'shots': [('20140606_174128.jpg', None, '50% 50%'), ('dessous', 'voiture', 0), ('epaisseur', 'encore', 0)], 'items': [('title', 'TOUS SUR|LE VENDEUR', 'vendeur', 330, 104, 't'), ('title', 'SUR LA VOITURE :|AUCUN', 'aucun', 330, 104, 't'), ('title', 'ENCORE FALLAIT-IL|VÉRIFIER', 'vérifier', 330, 96, 't')]}, {'id': '04-dossier', 'shots': [('tampon-doc', None, '50% 50%'), ('tampon', 'contrôle', 0), ('diagnostic', 'rappel', 0), ('dossiers', 'historique', 0)], 'items': [('kick', 'CARNET À JOUR', 'carnet', 700, 64, 'k'), ('kick', 'CONTRÔLE TECHNIQUE VIERGE', 'contrôle', 800, 64, 'k2'), ('kick', 'RAPPEL EFFECTUÉ', 'rappel', 900, 64, 'k3'), ('kick', 'HISTORIQUE COMPLET', 'historique', 1000, 64, 'k4')]}, {'id': '05-voiture', 'shots': [('20140606_174216.jpg', None, '50% 50%'), ('20140606_174140.jpg', 'celle', '50% 50%')], 'items': [('title', '911 TYPE 997|PHASE 2', '911', 330, 104, 't'), ('kick', "LE PROBLÈME DES PHASES 1 N'EXISTE PLUS", 'problème', 1040, 48, 'k')]}, {'id': '06-reve', 'shots': [('20140530_170820.jpg', None, '40% 50%'), ('20140606_174128.jpg', '44000', '50% 50%'), ('20140606_174224.jpg', 'revendue', '50% 50%')], 'items': [('kick', '25 ANS', '25', 700, 80, 'k'), ('stamp', 'UN RÊVE', 'rêve', 980, None, 'b'), ('big', '44 000 €', '44000', 820, 190, 'b'), ('kick', 'GARDÉE DEUX ANS', 'gardée', 1040, 56, 'k'), ('big', '52 000 €', '52000', 820, 190, 'b')]}, {'id': '07-lecon', 'shots': [('20140607_183242.jpg', None, '50% 50%'), ('annonces-tel', 'plupart', 3), ('dossiers', 'moi', 4)], 'items': [('title', "MAUVAISE ANNONCE|N'EST PAS|MAUVAISE VOITURE", 'mauvaise', 300, 92, 't'), ('kick', 'LA PLUPART ÉLIMINENT SUR LA PRÉSENTATION', 'plupart', 1040, 46, 'k'), ('title', 'MOI, JE VÉRIFIE|LE DOSSIER', 'moi', 330, 104, 't')]}, {'id': '08-vendre', 'shots': [('camera-toit', None, '50% 50%'), ('photo-tel', 'photos', 0), ('20140606_174224.jpg', 'vendre', '50% 50%')], 'items': [('title', "QUAND C'EST TOI|QUI VENDS", 'vends', 330, 104, 't'), ('title', 'TON ANNONCE|EST JUGÉE EN PREMIER', 'juge', 330, 96, 't'), ('kick', 'BONNES PHOTOS + DOSSIER COMPLET', 'photos', 1040, 56, 'k'), ('title', "C'EST CE QUI|FAIT VENDRE", 'vendre', 330, 104, 't')]}, {'id': '09-signature', 'kind': 'sig'}, {'id': '10-fin', 'kind': 'end'}]
 BUILDERS = [scene_07 if s.get('kind') == 'sig' else scene_08 if s.get('kind') == 'end' else gen(s) for s in GEN_SPECS]
 
 
@@ -801,6 +823,7 @@ def build():
         for ch in sc["chunks"]:
             tt = [t for t in ch.split(" ") if t]
             cw.append([(t, W[k + m][1], W[k + m][2]) for m, t in enumerate(tt)]); k += len(tt)
+        globals().update(CUR_W=W, CUR_DUR=dur)
         css, st, hud, js, halo, sfx = mk()
         # every cue used in the js must exist in this scene's words
         names = [w[0] for w in W]

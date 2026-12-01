@@ -702,6 +702,7 @@ GEN_CSS = """
     .§gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 ⟦FU⟧, sans-serif; color: ⟦TEXT⟧; opacity: 0;
       letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
     .§title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .§vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
 """
 
 
@@ -715,7 +716,28 @@ def _cue(c, off=-0.12):
 def gen(sp):
     def mk():
         shots, items = sp["shots"], sp.get("items", [])
-        st = bgs([(f"g{k}", img, pos) for k, (img, c, pos) in enumerate(shots)])
+        # shot start times in scene seconds, from the voice (CUR_W / CUR_DUR set by build() just before mk())
+        def tcue(c):
+            if c is None:
+                return 0.0
+            w, n = (c, 1) if isinstance(c, str) else c
+            hits = [x[1] for x in CUR_W if x[0] == w]
+            if len(hits) < n:
+                raise SystemExit(f"gen: shot cue {w} #{n} not in the voice")
+            return max(0.02, hits[n - 1] - 0.1)
+        T = [tcue(c) for _, c, _ in shots] + [CUR_DUR + 0.1]
+        st = ""
+        for k, (img, c, pos) in enumerate(shots):
+            if "." not in img and os.path.exists(f"assets/vid/{img}.mp4"):
+                ms = pos if isinstance(pos, (int, float)) else 0
+                d = round(min(T[k + 1], CUR_DUR) - T[k] + 0.05, 3)
+                st += (f'<div id="§g{k}" class="§bg"><video id="§g{k}v" class="clip §vid" src="assets/vid/{img}.mp4" muted playsinline '
+                       f'data-start="{round(T[k], 3)}" data-duration="{d}" data-media-start="{ms}" data-track-index="{30 + k}"></video></div>')
+            else:
+                f = img if "." in img else img + ".jpg"
+                p_ = pos if isinstance(pos, str) else "50% 50%"
+                st += f'<div id="§g{k}" class="§bg"><img src="assets/img/{f}" style="object-position:{p_}"></div>'
+        st += '<div class="§veil"></div>'
         hud, js = "", MEDIA_JS + BG_JS + "\n      var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }\n"
         starts = [_cue(c, -0.1) for _, c, _ in shots]
         for k in range(len(shots)):
@@ -756,7 +778,7 @@ def gen(sp):
     return mk
 
 
-GEN_SPECS = [{'id': '01-hook', 'sfx': [('impact-bass-1', None, 0, 0.0, 0.26)], 'shots': [('parc4.jpg', None, '50% 50%'), ('parc3.jpg', 'si', '60% 50%')], 'items': [('title', "LE MARCHÉ DE|L'OCCASION|EN 5 CHIFFRES", None, 330, 104, 't'), ('kick', 'À CONNAÎTRE POUR VENDRE', 'connaître', 1040, 56, 'k')]}, {'id': '02-volume', 'shots': [('parc1.jpg', None, '30% 50%'), ('parc2.jpg', 'plus', '35% 50%'), ('parc3.jpg', 'marché', '60% 50%')], 'items': [('big', '1', 'un', 260, 240, 'n'), ('big', '5,5 MILLIONS', '55millions', 760, 140, 'b'), ('kick', 'VENTES PAR AN', 'vendues', 920, 56, 'k'), ('src', 'SOURCE · SDES, 2025', 'vendues', 1000, None, 's'), ('big', '3 POUR 1 NEUVE', 'trois', 760, 120, 'b'), ('title', 'UN MARCHÉ ÉNORME', 'énorme', 560, 104, 't')], 'sfx': [('impact-bass-1', 'un', 1, -0.1, 0.2)]}, {'id': '03-particuliers', 'shots': [('golf.jpg', None, '45% 50%'), ('fiat.jpg', 'près', '50% 50%'), ('x4.jpg', 'marché', '55% 50%')], 'items': [('big', '2', 'deux', 260, 240, 'n'), ('big', '47 %', '47', 760, 200, 'b'), ('kick', 'ENTRE PARTICULIERS', 'particuliers', 960, 56, 'k'), ('src', 'SOURCE · NGC-DATA, 2025', 'particuliers', 1040, None, 's'), ('title', 'UN MARCHÉ À PRENDRE', 'marché', 1120, 72, 't')], 'sfx': [('impact-bass-1', 'deux', 1, -0.1, 0.2)]}, {'id': '04-age', 'shots': [('fiat.jpg', None, '50% 50%'), ('mini.jpg', 'près', '50% 50%'), ('golf.jpg', 'volume', '45% 50%')], 'items': [('big', '3', 'trois', 260, 240, 'n'), ('big', '11 ANS', '11ans', 760, 200, 'b'), ('kick', "D'ÂGE MOYEN", "d'âge", 960, 56, 'k'), ('src', 'SOURCE · SDES, 2025', "d'âge", 1040, None, 's'), ('kick', '1 SUR 3 A PLUS DE 15 ANS', '15ans', 960, 56, 'k'), ('title', 'LE VOLUME :|LES VOITURES ABORDABLES', 'volume', 1110, 60, 't')], 'sfx': [('impact-bass-1', 'trois', 1, -0.1, 0.2)]}, {'id': '05-prix', 'shots': [('x4.jpg', None, '55% 50%'), ('parc3.jpg', 'baisse', '60% 50%'), ('parc2.jpg', 'descendent', '35% 50%')], 'items': [('big', '4', 'quatre', 260, 240, 'n'), ('big', '20 200 €', '20200euros', 760, 200, 'b'), ('kick', 'PRIX MOYEN', 'prix', 960, 56, 'k'), ('src', 'SOURCE · LA CENTRALE, 2025', 'prix', 1040, None, 's'), ('kick', '- 4 % SUR UN AN', 'baisse', 960, 56, 'k'), ('title', 'LES PRIX DESCENDENT', 'descendent', 1120, 72, 't')], 'sfx': [('impact-bass-1', 'quatre', 1, -0.1, 0.2)]}, {'id': '06-delai', 'shots': [('parc4.jpg', None, '50% 50%'), ('parc1.jpg', 'marchand', '30% 50%'), ('golf.jpg', 'si', '45% 50%'), ('x4.jpg', 'rapide', '55% 50%')], 'items': [('big', '5', 'cinq', 260, 240, 'n'), ('big', '147 JOURS', '147jours', 760, 180, 'b'), ('kick', 'CHEZ UN MARCHAND', 'marchand', 960, 56, 'k'), ('src', 'SOURCE · MOBILIANS / AAA DATA, 2026', 'marchand', 1040, None, 's'), ('kick', '5 MOIS', 'mois', 960, 56, 'k'), ('big', '30 JOURS', '30jours', 760, 180, 'b'), ('title', '5 FOIS PLUS RAPIDE', 'rapide', 560, 104, 't')], 'sfx': [('impact-bass-1', 'cinq', 1, -0.1, 0.2)]}, {'id': '07-signature', 'kind': 'sig'}, {'id': '08-fin', 'kind': 'end'}]
+GEN_SPECS = [{'id': '01-hook', 'sfx': [('impact-bass-1', None, 0, 0.0, 0.26)], 'shots': [('aerien-parking', None, 0), ('parc-marche', 'si', 0), ('showroom', 'connaître', 3)], 'items': [('title', "LE MARCHÉ DE|L'OCCASION|EN 5 CHIFFRES", None, 330, 104, 't'), ('kick', 'À CONNAÎTRE POUR VENDRE', 'connaître', 1040, 56, 'k')]}, {'id': '02-volume', 'shots': [('aerien-rangees', None, 0), ('train-autos', 'trois', 0), ('parking-haut', 'marché', 0)], 'items': [('big', '1', 'un', 260, 240, 'n'), ('big', '5,5 MILLIONS', '55millions', 760, 140, 'b'), ('kick', 'VENTES PAR AN', 'vendues', 920, 56, 'k'), ('src', 'SOURCE · SDES, 2025', 'vendues', 1000, None, 's'), ('big', '3 POUR 1 NEUVE', 'trois', 760, 120, 'b'), ('title', 'UN MARCHÉ ÉNORME', 'énorme', 560, 104, 't')], 'sfx': [('impact-bass-1', 'un', 1, -0.1, 0.2)]}, {'id': '03-particuliers', 'shots': [('echange-cles', None, 0), ('rue-garees', 'près', 0), ('remise-cles', 'marché', 0)], 'items': [('big', '2', 'deux', 260, 240, 'n'), ('big', '47 %', '47', 760, 200, 'b'), ('kick', 'ENTRE PARTICULIERS', 'particuliers', 960, 56, 'k'), ('src', 'SOURCE · NGC-DATA, 2025', 'particuliers', 1040, None, 's'), ('title', 'UN MARCHÉ À PRENDRE', 'marché', 1120, 72, 't')], 'sfx': [('impact-bass-1', 'deux', 1, -0.1, 0.2)]}, {'id': '04-age', 'shots': [('compteur', None, '50% 50%'), ('rue-garees', 'près', 6), ('parking-haut', 'volume', 4)], 'items': [('big', '3', 'trois', 260, 240, 'n'), ('big', '11 ANS', '11ans', 760, 200, 'b'), ('kick', "D'ÂGE MOYEN", "d'âge", 960, 56, 'k'), ('src', 'SOURCE · SDES, 2025', "d'âge", 1040, None, 's'), ('kick', '1 SUR 3 A PLUS DE 15 ANS', '15ans', 960, 56, 'k'), ('title', 'LE VOLUME :|LES VOITURES ABORDABLES', 'volume', 1110, 60, 't')], 'sfx': [('impact-bass-1', 'trois', 1, -0.1, 0.2)]}, {'id': '05-prix', 'shots': [('etiquette', None, '50% 50%'), ('graphique', 'baisse', 0)], 'items': [('big', '4', 'quatre', 260, 240, 'n'), ('big', '20 200 €', '20200euros', 760, 200, 'b'), ('kick', 'PRIX MOYEN', 'prix', 960, 56, 'k'), ('src', 'SOURCE · LA CENTRALE, 2025', 'prix', 1040, None, 's'), ('kick', '- 4 % SUR UN AN', 'baisse', 960, 56, 'k'), ('title', 'LES PRIX DESCENDENT', 'descendent', 1120, 72, 't')], 'sfx': [('impact-bass-1', 'quatre', 1, -0.1, 0.2)]}, {'id': '06-delai', 'shots': [('jours', None, 0), ('showroom', 'marchand', 0), ('sablier', 'mois', 0), ('remise-cles', 'si', 4), ('tunnel', 'rapide', 0)], 'items': [('big', '5', 'cinq', 260, 240, 'n'), ('big', '147 JOURS', '147jours', 760, 180, 'b'), ('kick', 'CHEZ UN MARCHAND', 'marchand', 960, 56, 'k'), ('src', 'SOURCE · MOBILIANS / AAA DATA, 2026', 'marchand', 1040, None, 's'), ('kick', '5 MOIS', 'mois', 960, 56, 'k'), ('big', '30 JOURS', '30jours', 760, 180, 'b'), ('title', '5 FOIS PLUS RAPIDE', 'rapide', 560, 104, 't')], 'sfx': [('impact-bass-1', 'cinq', 1, -0.1, 0.2)]}, {'id': '07-signature', 'kind': 'sig'}, {'id': '08-fin', 'kind': 'end'}]
 BUILDERS = [scene_07 if s.get('kind') == 'sig' else scene_08 if s.get('kind') == 'end' else gen(s) for s in GEN_SPECS]
 
 
@@ -799,6 +821,7 @@ def build():
         for ch in sc["chunks"]:
             tt = [t for t in ch.split(" ") if t]
             cw.append([(t, W[k + m][1], W[k + m][2]) for m, t in enumerate(tt)]); k += len(tt)
+        globals().update(CUR_W=W, CUR_DUR=dur)
         css, st, hud, js, halo, sfx = mk()
         # every cue used in the js must exist in this scene's words
         names = [w[0] for w in W]
