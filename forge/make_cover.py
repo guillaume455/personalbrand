@@ -7,13 +7,13 @@ FONTS = os.path.join(ROOT, "charte/forge/fonts")
 LOGO = os.path.join(ROOT, "vendre-sans-acheter-forge/cover/forge-entete-fond-sombre.svg")
 C, PM, PO = "cycles/assets/img/", "pire-marge/assets/img/", "porsche997/assets/img/"
 COVERS = {  # project: (title lines, key word underlined in bronze, subtitle, photo, photo position)
-    "stock": (["PORTER", "LE STOCK", "OU PAS ?"], "STOCK", "DEUX MÉTIERS DIFFÉRENTS", C + "parc4.jpg", "50% 50%"),
-    "telephone": (["LE TÉLÉPHONE", "NE SUFFIT", "PLUS"], "TÉLÉPHONE", "3 CANAUX QUI T'APPARTIENNENT", C + "parc2.jpg", "70% 50%"),
-    "reprise": (["L'ACHETEUR", "AVEC UNE", "REPRISE"], "REPRISE", "MÊME CLIENT, DEUX VENTES", C + "golf.jpg", "45% 50%"),
-    "rotation": (["SPORTIVE", "OU SUV", "+ CITADINE ?"], "SPORTIVE", "LA ROTATION DÉCIDE", C + "parc2.jpg", "35% 50%"),
-    "garantie": (["EXTENSION", "DE GARANTIE :", "ARNAQUE ?"], "ARNAQUE", "LIS CES 4 LIGNES", PM + "moteur.jpg", "55% 50%"),
+    "stock": (["PORTER", "LE STOCK", "OU PAS ?"], "STOCK", "DEUX MÉTIERS DIFFÉRENTS", "banque/covers/bache.jpg", "50% 50%"),
+    "telephone": (["LE TÉLÉPHONE", "NE SUFFIT", "PLUS"], "TÉLÉPHONE", "3 CANAUX QUI T'APPARTIENNENT", "banque/covers/tel-bureau.jpg", "50% 50%"),
+    "reprise": (["L'ACHETEUR", "AVEC UNE", "REPRISE"], "REPRISE", "MÊME CLIENT, DEUX VENTES", "banque/covers/remise-cles.jpg", "50% 50%"),
+    "rotation": (["SPORTIVE", "OU SUV", "+ CITADINE ?"], "SPORTIVE", "LA ROTATION DÉCIDE", "banque/covers/jante.jpg", "50% 50%"),
+    "garantie": (["EXTENSION", "DE GARANTIE :", "ARNAQUE ?"], "ARNAQUE", "LIS CES 4 LIGNES", "banque/forge/turbo.jpg", "50% 50%"),
     "porsche": (["MAUVAISE", "ANNONCE,", "BONNE VOITURE"], "BONNE", "MA PREMIÈRE PORSCHE", PO + "20140606_174128.jpg", "50% 50%"),
-    "chiffres": (["LE MARCHÉ", "DE L'OCCASION", "EN 5 CHIFFRES"], "CHIFFRES", "SOURCES 2025", C + "x4.jpg", "55% 50%"),
+    "chiffres": (["LE MARCHÉ", "DE L'OCCASION", "EN 5 CHIFFRES"], "CHIFFRES", "SOURCES 2025", "banque/covers/aerien-parking.jpg", "50% 50%"),
 }
 CHROME = "/opt/pw-browsers/chromium_headless_shell"
 HTML = """<!doctype html><html><head><meta charset="utf-8"><style>
