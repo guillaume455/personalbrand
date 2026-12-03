@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """FORGE cover for a series reel: darkened photo, cream title, bronze rule, subtitle, logo.
 Usage: python3 forge/make_cover.py  (all reels of COVERS)"""
-import os, shutil, subprocess
+import os, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, "charte/forge/fonts")
 LOGO = os.path.join(ROOT, "vendre-sans-acheter-forge/cover/forge-entete-fond-sombre.svg")
@@ -13,6 +13,11 @@ COVERS = {  # project: (title lines, key word underlined in bronze, subtitle, ph
     "rotation": (["SPORTIVE", "OU SUV", "+ CITADINE ?"], "SPORTIVE", "LA ROTATION DÉCIDE", "banque/covers/jante.jpg", "50% 50%"),
     "garantie": (["EXTENSION", "DE GARANTIE :", "ARNAQUE ?"], "ARNAQUE", "LIS CES 4 LIGNES", "banque/forge/turbo.jpg", "50% 50%"),
     "porsche": (["MAUVAISE", "ANNONCE,", "BONNE VOITURE"], "BONNE", "MA PREMIÈRE PORSCHE", PO + "20140606_174128.jpg", "50% 50%"),
+    "f2-papiers": (["LES 5 PAPIERS", "D'UNE VENTE"], "PAPIERS", "SINON, ELLE SE RETOURNE CONTRE TOI", "banque/covers/tampon.jpg", "50% 50%"),
+    "f2-prix": (["0 APPEL ?", "C'EST", "TON PRIX"], "PRIX", "LE BON PRIX EN 3 ÉTAPES", "banque/forge/etiquette.jpg", "50% 50%"),
+    "f2-negocier": (["NÉGOCIER", "UN ACHAT"], "NÉGOCIER", "NE PARLE PAS DU PRIX EN PREMIER", "banque/covers/cles-poignee.jpg", "50% 50%"),
+    "f2-essai": (["6 POINTS", "AVANT", "D'ACHETER"], "6 POINTS", "15 MINUTES QUI T'ÉVITENT LE PIRE", "banque/covers/dessous.jpg", "50% 50%"),
+    "f2-frais": (["LES FRAIS", "QUE TU", "OUBLIES"], "OUBLIES", "AVANT D'ACHETER, FAIS LA LISTE", "banque/covers/calculatrice.jpg", "50% 50%"),
     "chiffres": (["LE MARCHÉ", "DE L'OCCASION", "EN 5 CHIFFRES"], "CHIFFRES", "SOURCES 2025", "banque/covers/aerien-parking.jpg", "50% 50%"),
 }
 CHROME = "/opt/pw-browsers/chromium_headless_shell"
@@ -31,7 +36,9 @@ html,body{{margin:0;background:#0A0A0A}} #c{{position:relative;width:1080px;heig
 <img class="logo" src="forge-entete-fond-sombre.svg"></div></body></html>"""
 
 for name, (lines, key, sub, img, pos) in COVERS.items():
-    d = os.path.join(ROOT, f"f-{name}", "cover")
+    if len(sys.argv) > 1 and name not in sys.argv[1:]:
+        continue
+    d = os.path.join(ROOT, name if "-" in name else f"f-{name}", "cover")
     os.makedirs(d, exist_ok=True)
     for f in ("FUJECKA-ExtraBold.ttf", "FUJECKA-Bold.ttf"):
         shutil.copy(os.path.join(FONTS, f), d)

@@ -1,0 +1,96 @@
+{
+ "provisional": false,
+ "total": 49.833,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Hook",
+   "start": 0.0,
+   "end": 4.8,
+   "dur": 4.8,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "Tu vends une voiture à un particulier ? Sans ces cinq papiers, la vente peut se retourner contre toi."
+  },
+  {
+   "n": 2,
+   "id": "02-carte-grise",
+   "name": "La carte grise",
+   "start": 4.8,
+   "end": 11.033,
+   "dur": 6.233,
+   "src": "compositions/frames/02-carte-grise.html",
+   "vo": "Un : la carte grise, barrée, avec la mention « vendu le », la date, l'heure, et ta signature."
+  },
+  {
+   "n": 3,
+   "id": "03-cession",
+   "name": "Le certificat de cession",
+   "start": 11.033,
+   "end": 16.233,
+   "dur": 5.2,
+   "src": "compositions/frames/03-cession.html",
+   "vo": "Deux : le certificat de cession, en deux exemplaires, un pour toi, un pour l'acheteur."
+  },
+  {
+   "n": 4,
+   "id": "04-ct",
+   "name": "Le contrôle technique",
+   "start": 16.233,
+   "end": 20.433,
+   "dur": 4.2,
+   "src": "compositions/frames/04-ct.html",
+   "vo": "Trois : le contrôle technique de moins de six mois, si la voiture a plus de quatre ans."
+  },
+  {
+   "n": 5,
+   "id": "05-histovec",
+   "name": "Le rapport Histovec",
+   "start": 20.433,
+   "end": 33.433,
+   "dur": 13.0,
+   "src": "compositions/frames/05-histovec.html",
+   "vo": "Quatre : le rapport Histovec, de moins de quinze jours, plutôt qu'un simple non-gage. C'est le rapport officiel de l'État : il prouve que la voiture n'est ni gagée ni bloquée, et il montre tout son historique. C'est plus sérieux, et plus complet."
+  },
+  {
+   "n": 6,
+   "id": "06-declaration",
+   "name": "La déclaration de cession",
+   "start": 33.433,
+   "end": 40.1,
+   "dur": 6.667,
+   "src": "compositions/frames/06-declaration.html",
+   "vo": "Cinq : la déclaration de cession en ligne, dans les quinze jours. Tant qu'elle n'est pas faite, les amendes de l'acheteur arrivent chez toi."
+  },
+  {
+   "n": 7,
+   "id": "07-bonus",
+   "name": "Carnet et factures",
+   "start": 40.1,
+   "end": 44.1,
+   "dur": 4.0,
+   "src": "compositions/frames/07-bonus.html",
+   "vo": "Et donne le carnet d'entretien et les factures : c'est ce qui fait la différence à la revente."
+  },
+  {
+   "n": 8,
+   "id": "08-signature",
+   "name": "Signature",
+   "start": 44.1,
+   "end": 46.933,
+   "dur": 2.833,
+   "src": "compositions/frames/08-signature.html",
+   "vo": "Moi, c'est Guillaume Herbin, fondateur du programme FORGE."
+  },
+  {
+   "n": 9,
+   "id": "09-fin",
+   "name": "Carton de fin",
+   "start": 46.933,
+   "end": 49.833,
+   "dur": 2.9,
+   "src": "compositions/frames/09-fin.html",
+   "vo": "Si tu veux apprendre ce métier, abonne-toi."
+  }
+ ]
+}

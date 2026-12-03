@@ -1,0 +1,106 @@
+{
+ "provisional": false,
+ "total": 52.867,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Hook",
+   "start": 0.0,
+   "end": 3.7,
+   "dur": 3.7,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "Tu veux acheter une voiture moins cher ? Ne parle jamais du prix dès le départ."
+  },
+  {
+   "n": 2,
+   "id": "02-regarde",
+   "name": "D'abord tu regardes",
+   "start": 3.7,
+   "end": 12.7,
+   "dur": 9.0,
+   "src": "compositions/frames/02-regarde.html",
+   "vo": "D'abord, tu regardes. Tu fais le tour de la voiture, tu ouvres le capot, tu testes les équipements, tu lis le carnet, tu fais l'essai. Et tu notes tout ce qui ne va pas."
+  },
+  {
+   "n": 3,
+   "id": "03-defauts",
+   "name": "La liste des défauts",
+   "start": 12.7,
+   "end": 17.6,
+   "dur": 4.9,
+   "src": "compositions/frames/03-defauts.html",
+   "vo": "Les pneus à changer. La révision en retard. La rayure sur la portière. Le bruit au freinage."
+  },
+  {
+   "n": 4,
+   "id": "04-chiffres",
+   "name": "Ensuite les chiffres",
+   "start": 17.6,
+   "end": 25.833,
+   "dur": 8.233,
+   "src": "compositions/frames/04-chiffres.html",
+   "vo": "Ensuite seulement, tu parles chiffres. Pas avec une impression, avec ce que tu as listé. Chaque défaut, c'est un argument que le vendeur ne peut pas contester."
+  },
+  {
+   "n": 5,
+   "id": "05-paiement",
+   "name": "Le mode de paiement",
+   "start": 25.833,
+   "end": 34.267,
+   "dur": 8.434,
+   "src": "compositions/frames/05-paiement.html",
+   "vo": "Et tu as un dernier argument : ton mode de paiement. Tu paies comptant, tu achètes vite, sans reprise et sans financement. Pour beaucoup de vendeurs, ça vaut une remise."
+  },
+  {
+   "n": 6,
+   "id": "06-silence",
+   "name": "Le silence",
+   "start": 34.267,
+   "end": 38.833,
+   "dur": 4.566,
+   "src": "compositions/frames/06-silence.html",
+   "vo": "Et après ton offre, tu te tais. Le premier qui reparle, c'est souvent celui qui cède."
+  },
+  {
+   "n": 7,
+   "id": "07-refus",
+   "name": "S'il refuse",
+   "start": 38.833,
+   "end": 44.033,
+   "dur": 5.2,
+   "src": "compositions/frames/07-refus.html",
+   "vo": "Si le vendeur refuse, tu remercies, et tu laisses ton numéro. Beaucoup rappellent quelques jours plus tard."
+  },
+  {
+   "n": 8,
+   "id": "08-regle",
+   "name": "La règle",
+   "start": 44.033,
+   "end": 46.933,
+   "dur": 2.9,
+   "src": "compositions/frames/08-regle.html",
+   "vo": "Une négociation se gagne avant la première phrase."
+  },
+  {
+   "n": 9,
+   "id": "09-signature",
+   "name": "Signature",
+   "start": 46.933,
+   "end": 49.867,
+   "dur": 2.934,
+   "src": "compositions/frames/09-signature.html",
+   "vo": "Moi, c'est Guillaume Herbin, fondateur du programme FORGE."
+  },
+  {
+   "n": 10,
+   "id": "10-fin",
+   "name": "Carton de fin",
+   "start": 49.867,
+   "end": 52.867,
+   "dur": 3.0,
+   "src": "compositions/frames/10-fin.html",
+   "vo": "Si tu veux apprendre ce métier, abonne-toi."
+  }
+ ]
+}

@@ -39,7 +39,7 @@ def gen(sp):
         T = [tcue(c) for _, c, _ in shots] + [CUR_DUR + 0.1]
         st = ""
         for k, (img, c, pos) in enumerate(shots):
-            if "." not in img and os.path.exists(f"assets/vid/{img}.mp4"):
+            if "." not in img and os.path.exists(f"assets/vid/{img}.mp4") and not os.environ.get("NOVID"):
                 ms = pos if isinstance(pos, (int, float)) else 0
                 d = round(min(T[k + 1], CUR_DUR) - T[k] + 0.05, 3)
                 st += (f'<div id="§g{k}" class="§bg"><video id="§g{k}v" class="clip §vid" src="assets/vid/{img}.mp4" muted playsinline '

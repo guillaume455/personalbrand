@@ -1,0 +1,106 @@
+{
+ "provisional": false,
+ "total": 51.467,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Hook",
+   "start": 0.0,
+   "end": 4.133,
+   "dur": 4.133,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "Avant d'acheter une voiture d'occasion, je vérifie toujours six points. Toujours."
+  },
+  {
+   "n": 2,
+   "id": "02-froid",
+   "name": "Démarrage à froid",
+   "start": 4.133,
+   "end": 10.4,
+   "dur": 6.267,
+   "src": "compositions/frames/02-froid.html",
+   "vo": "Un : je demande à la démarrer à froid. Une voiture qui a déjà tourné avant ma visite peut cacher un démarrage difficile."
+  },
+  {
+   "n": 3,
+   "id": "03-fumee",
+   "name": "L'échappement",
+   "start": 10.4,
+   "end": 15.3,
+   "dur": 4.9,
+   "src": "compositions/frames/03-fumee.html",
+   "vo": "Deux : je regarde l'échappement au démarrage. Une fumée bleue ou épaisse, je m'en vais."
+  },
+  {
+   "n": 4,
+   "id": "04-voyants",
+   "name": "Les voyants",
+   "start": 15.3,
+   "end": 25.3,
+   "dur": 10.0,
+   "src": "compositions/frames/04-voyants.html",
+   "vo": "Trois : les voyants. Au contact, ils s'allument tous, puis ils s'éteignent tous. Un voyant qui ne s'allume jamais, c'est parfois un voyant qu'on a débranché, ou un compteur qui a été modifié."
+  },
+  {
+   "n": 5,
+   "id": "05-pneus",
+   "name": "Les pneus",
+   "start": 25.3,
+   "end": 30.5,
+   "dur": 5.2,
+   "src": "compositions/frames/05-pneus.html",
+   "vo": "Quatre : les pneus. Une usure d'un seul côté, c'est un problème de géométrie, parfois un choc."
+  },
+  {
+   "n": 6,
+   "id": "06-embrayage",
+   "name": "L'embrayage",
+   "start": 30.5,
+   "end": 37.633,
+   "dur": 7.133,
+   "src": "compositions/frames/06-embrayage.html",
+   "vo": "Cinq : l'embrayage, sur les boîtes manuelles, pendant l'essai. S'il patine en côte, c'est un argument pour négocier fortement."
+  },
+  {
+   "n": 7,
+   "id": "07-papiers",
+   "name": "Les papiers",
+   "start": 37.633,
+   "end": 42.067,
+   "dur": 4.434,
+   "src": "compositions/frames/07-papiers.html",
+   "vo": "Six : les papiers. Le nom sur la carte grise, c'est bien celui du vendeur."
+  },
+  {
+   "n": 8,
+   "id": "08-regle",
+   "name": "Six points, quinze minutes",
+   "start": 42.067,
+   "end": 45.733,
+   "dur": 3.666,
+   "src": "compositions/frames/08-regle.html",
+   "vo": "Six points, quinze minutes. Ça évite de payer pour les problèmes des autres."
+  },
+  {
+   "n": 9,
+   "id": "09-signature",
+   "name": "Signature",
+   "start": 45.733,
+   "end": 48.567,
+   "dur": 2.834,
+   "src": "compositions/frames/09-signature.html",
+   "vo": "Moi, c'est Guillaume Herbin, fondateur du programme FORGE."
+  },
+  {
+   "n": 10,
+   "id": "10-fin",
+   "name": "Carton de fin",
+   "start": 48.567,
+   "end": 51.467,
+   "dur": 2.9,
+   "src": "compositions/frames/10-fin.html",
+   "vo": "Si tu veux apprendre ce métier, abonne-toi."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+exec(open("forge/specs/_tail.py").read())
+IMAGES = []
+SPOKEN_SYL = {}
+N = lambda c: ("impact-bass-1", c, 1, -.1, .2)
+SCENES = [
+ dict(id="01-hook", name="Hook", window=(0, 5), sfx=HOOK, chunks=["Avant d'acheter", "une voiture d'occasion,", "je vérifie toujours", "*six* points.", "*Toujours*."],
+      shots=[("dessous", None, 0), ("epaisseur", "six", 0)],
+      items=[T("AVANT D'ACHETER", None, 330, 110), B("6 POINTS", "six", 820, 170), ST("TOUJOURS", ("toujours", 2), 1170)]),
+ dict(id="02-froid", name="Démarrage à froid", window=(5, 12), chunks=["*Un*~:", "je demande", "à la démarrer *à~froid*.", "Une voiture", "qui a déjà tourné", "avant ma visite", "peut *cacher*", "un démarrage difficile."],
+      shots=[("demarrage", None, 0), ("start", "voiture", "50% 50%"), ("tableau-nuit", "cacher", 0)],
+      items=[B("1", "un", 260, 240, "n"), T("DÉMARRAGE À FROID", "àfroid", 560, 96), K("UN MOTEUR CHAUD PEUT CACHER UN PROBLÈME", "cacher", 1040, 48)],
+      sfx=[N("un")]),
+ dict(id="03-fumee", name="L'échappement", window=(12, 17), chunks=["*Deux*~:", "je regarde", "l'*échappement*", "au démarrage.", "Une fumée *bleue*", "ou épaisse,", "je m'en *vais*."],
+      shots=[("fumee", None, 6), ("depanneuse", "vais", 0)],
+      items=[B("2", "deux", 260, 240, "n"), T("L'ÉCHAPPEMENT", "l'échappement", 560), K("FUMÉE BLEUE OU ÉPAISSE", "bleue"), ST("JE M'EN VAIS", "vais", 1170)],
+      sfx=[N("deux")]),
+ dict(id="04-voyants", name="Les voyants", window=(17, 28), chunks=["*Trois*~:", "les *voyants*.", "Au contact,", "ils s'allument tous,", "puis ils s'éteignent tous.", "Un voyant", "qui ne s'allume *jamais*,", "c'est parfois un voyant", "qu'on a *débranché*,", "ou un compteur", "qui a été *modifié*."],
+      shots=[("compteurs", None, "50% 50%"), ("tableau-nuit", "contact", 3), ("reservoir", "jamais", "50% 50%"), ("compteur-nuit", "débranché", "50% 50%"), ("compteur", "compteur", "50% 50%")],
+      items=[B("3", "trois", 260, 240, "n"), T("LES VOYANTS", "voyants", 560), K("TOUS S'ALLUMENT, PUIS S'ÉTEIGNENT", "contact"), K("UN QUI NE S'ALLUME JAMAIS ?", "jamais"), ST("DÉBRANCHÉ ? COMPTEUR MODIFIÉ ?", "débranché", 1170)],
+      sfx=[N("trois"), ("impact-bass-2", "débranché", 1, -.1, .2)]),
+ dict(id="05-pneus", name="Les pneus", window=(28, 34), chunks=["*Quatre*~:", "les *pneus*.", "Une usure", "d'un seul *côté*,", "c'est un problème", "de *géométrie*,", "parfois un *choc*."],
+      shots=[("roue", None, "50% 50%"), ("jante-frein", "côté", "50% 50%"), ("jante", "géométrie", 0)],
+      items=[B("4", "quatre", 260, 240, "n"), T("LES PNEUS", "pneus", 560), K("USÉS D'UN SEUL CÔTÉ ?", "côté"), K("GÉOMÉTRIE · PARFOIS UN CHOC", "géométrie")],
+      sfx=[N("quatre")]),
+ dict(id="06-embrayage", name="L'embrayage", window=(34, 41), chunks=["*Cinq*~:", "l'*embrayage*,", "sur les boîtes manuelles,", "pendant l'essai.", "S'il *patine* en côte,", "c'est un argument", "pour négocier *fortement*."],
+      shots=[("levier", None, 0), ("console", "patine", "50% 50%"), ("calculatrice", "argument", 4)],
+      items=[B("5", "cinq", 260, 240, "n"), T("L'EMBRAYAGE", "l'embrayage", 560), K("IL PATINE EN CÔTE ?", "patine"), ST("NÉGOCIE FORT", "fortement", 1170)],
+      sfx=[N("cinq")]),
+ dict(id="07-papiers", name="Les papiers", window=(41, 46), chunks=["*Six*~:", "les *papiers*.", "Le nom", "sur la carte grise,", "c'est bien celui", "du *vendeur*."],
+      shots=[("tampon-doc", None, "50% 50%"), ("vendeur-feux", "vendeur", "50% 50%")],
+      items=[B("6", "six", 260, 240, "n"), T("LES PAPIERS", "papiers", 560), K("CARTE GRISE = NOM DU VENDEUR", "nom")],
+      sfx=[N("six")]),
+ dict(id="08-regle", name="Six points, quinze minutes", window=(46, 51), chunks=["*Six* points,", "*quinze* minutes.", "Ça évite de payer", "pour les problèmes", "des *autres*."],
+      shots=[("horloge", None, 0), ("remise-cles", "évite", 0)],
+      items=[B("6 POINTS", None, 560, 150), K("15 MINUTES", "quinze", 780, 80), T("NE PAIE PAS|POUR LES AUTRES", "évite", 330, 100, "b")]),
+] + tail(9)

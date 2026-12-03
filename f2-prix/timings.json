@@ -1,0 +1,96 @@
+{
+ "provisional": false,
+ "total": 50.967,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Hook",
+   "start": 0.0,
+   "end": 6.0,
+   "dur": 6.0,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "Ta voiture est en vente sur les sites d'annonces depuis un mois, et ton téléphone ne sonne pas ? Le problème, c'est le prix."
+  },
+  {
+   "n": 2,
+   "id": "02-construit",
+   "name": "Le bon prix se construit",
+   "start": 6.0,
+   "end": 9.7,
+   "dur": 3.7,
+   "src": "compositions/frames/02-construit.html",
+   "vo": "Le bon prix ne se devine pas. Il se construit en trois étapes."
+  },
+  {
+   "n": 3,
+   "id": "03-cote",
+   "name": "La cote",
+   "start": 9.7,
+   "end": 14.2,
+   "dur": 4.5,
+   "src": "compositions/frames/03-cote.html",
+   "vo": "Un : la cote, pour avoir un ordre de grandeur. Juste un ordre de grandeur."
+  },
+  {
+   "n": 4,
+   "id": "04-comparables",
+   "name": "Les annonces comparables",
+   "start": 14.2,
+   "end": 24.2,
+   "dur": 10.0,
+   "src": "compositions/frames/04-comparables.html",
+   "vo": "Deux : les annonces comparables. Même modèle, même motorisation, même kilométrage, à peu près le même âge. Et regarde surtout celles qui disparaissent vite : ce sont elles qui se vendent."
+  },
+  {
+   "n": 5,
+   "id": "05-ta-voiture",
+   "name": "Ta voiture à toi",
+   "start": 24.2,
+   "end": 34.533,
+   "dur": 10.333,
+   "src": "compositions/frames/05-ta-voiture.html",
+   "vo": "Trois : ta voiture à toi. Son historique, ses factures, ses défauts, mais surtout ses équipements et ses options. Chaque point se défend face à un acheteur, ou se paie en remise."
+  },
+  {
+   "n": 6,
+   "id": "06-vieillit",
+   "name": "L'annonce vieillit",
+   "start": 34.533,
+   "end": 40.067,
+   "dur": 5.534,
+   "src": "compositions/frames/06-vieillit.html",
+   "vo": "Une annonce trop chère ne fait pas que dormir. Elle vieillit. Et une annonce qui vieillit, tout le monde la négocie."
+  },
+  {
+   "n": 7,
+   "id": "07-bon-prix",
+   "name": "Le bon prix",
+   "start": 40.067,
+   "end": 45.133,
+   "dur": 5.066,
+   "src": "compositions/frames/07-bon-prix.html",
+   "vo": "Le bon prix, c'est celui qui fait sonner le téléphone dans la première semaine, et qui déclenche des discussions."
+  },
+  {
+   "n": 8,
+   "id": "08-signature",
+   "name": "Signature",
+   "start": 45.133,
+   "end": 48.067,
+   "dur": 2.934,
+   "src": "compositions/frames/08-signature.html",
+   "vo": "Moi, c'est Guillaume Herbin, fondateur du programme FORGE."
+  },
+  {
+   "n": 9,
+   "id": "09-fin",
+   "name": "Carton de fin",
+   "start": 48.067,
+   "end": 50.967,
+   "dur": 2.9,
+   "src": "compositions/frames/09-fin.html",
+   "vo": "Si tu veux apprendre ce métier, abonne-toi."
+  }
+ ]
+}

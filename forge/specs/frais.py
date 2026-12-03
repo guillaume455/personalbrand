@@ -1,0 +1,37 @@
+exec(open("forge/specs/_tail.py").read())
+IMAGES = []
+SPOKEN_SYL = {}
+N = lambda c: ("impact-bass-1", c, 1, -.1, .2)
+SCENES = [
+ dict(id="01-hook", name="Hook", window=(0, 5), sfx=HOOK, chunks=["Tu achètes une voiture", "pour la *revendre*~?", "Le prix d'achat,", "ce n'est que", "le *début*."],
+      shots=[("paiement", None, 0), ("etiquette", "prix", "50% 50%"), ("aerien-parking", "début", 0)],
+      items=[T("LE PRIX D'ACHAT ?", None, 330, 110), ST("CE N'EST QUE LE DÉBUT", "début", 1170)]),
+ dict(id="02-transport", name="Le transport", window=(5, 10), chunks=["Il y a le *transport*,", "pour aller la chercher.", "Le carburant,", "ou le *train*", "pour y aller."],
+      shots=[("route-nuit", None, 0), ("pont-nuit", "carburant", "50% 50%"), ("train-autos", "train", 0)],
+      items=[B("1", "transport", 260, 240, "n"), T("TRANSPORT", "transport", 560), K("CARBURANT OU TRAIN", "carburant")],
+      sfx=[N("transport")]),
+ dict(id="03-revision", name="La révision", window=(10, 14), chunks=["Il y a la *révision*.", "Une voiture qu'on revend,", "on la revend *révisée*."],
+      shots=[("aile", None, 0), ("disque", "revend", 0)],
+      items=[B("2", "révision", 260, 240, "n"), T("RÉVISION", "révision", 560), K("ON REVEND RÉVISÉ", "révisée")],
+      sfx=[N("révision")]),
+ dict(id="04-consommables", name="Les consommables", window=(14, 21), chunks=["Il y a les *consommables*~:", "les pneus,", "les freins.", "Des pneus usés,", "l'acheteur les *voit*,", "et il les *négocie*."],
+      shots=[("roue", None, "50% 50%"), ("jante-frein", "freins", "50% 50%"), ("dessous", "voit", 4)],
+      items=[B("3", "consommables", 260, 240, "n"), T("CONSOMMABLES", "consommables", 560), K("PNEUS · FREINS", "pneus"), K("L'ACHETEUR LES VOIT. ET NÉGOCIE.", "voit")],
+      sfx=[N("consommables")]),
+ dict(id="05-ct", name="Le contrôle technique", window=(21, 25), chunks=["Il y a le *contrôle~technique*,", "s'il n'a pas", "moins de *six* mois."],
+      shots=[("diagnostic", None, 0), ("compteur", "six", "50% 50%")],
+      items=[B("4", "contrôletechnique", 260, 240, "n"), T("CONTRÔLE TECHNIQUE", "contrôletechnique", 560, 96), K("S'IL A PLUS DE 6 MOIS", "six")],
+      sfx=[N("contrôletechnique")]),
+ dict(id="06-preparation", name="La préparation", window=(25, 30), chunks=["Il y a la *préparation*~:", "le *nettoyage*,", "les *photos*,", "l'*annonce*."],
+      shots=[("lavage", None, 0), ("photo-tel", "photos", 0), ("clavier", "l'annonce", 4)],
+      items=[B("5", "préparation", 260, 240, "n"), T("PRÉPARATION", "préparation", 560), K("NETTOYAGE · PHOTOS · ANNONCE", "nettoyage")],
+      sfx=[N("préparation")]),
+ dict(id="07-temps", name="Le temps", window=(30, 36), chunks=["Et il y a le *temps*.", "Chaque semaine", "où la voiture", "ne se vend pas,", "ton argent *dort*."],
+      shots=[("sablier", None, 0), ("bache", "semaine", 4), ("parking-sombre", "dort", "50% 50%")],
+      items=[B("6", "temps", 260, 240, "n"), T("LE TEMPS", "temps", 560), ST("TON ARGENT DORT", "dort", 1170)],
+      sfx=[N("temps"), ("impact-bass-2", "dort", 1, -.1, .2)]),
+ dict(id="08-liste", name="Fais la liste", window=(36, 43), chunks=["Avant d'acheter,", "fais la *liste*.", "Tous les frais,", "ligne par *ligne*.", "Si la marge", "ne tient plus après,", "*n'achète* pas."],
+      shots=[("stylo", None, "50% 50%"), ("calculatrice", "frais", 0), ("cadenas", "marge", "50% 50%")],
+      items=[T("AVANT D'ACHETER :|FAIS LA LISTE", "liste", 330, 100), K("TOUS LES FRAIS, LIGNE PAR LIGNE", "frais"), ST("SINON : N'ACHÈTE PAS", "n'achète", 1170)],
+      sfx=[("impact-bass-2", "n'achète", 1, -.1, .22)]),
+] + tail(9)

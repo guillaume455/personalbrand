@@ -1,0 +1,106 @@
+{
+ "provisional": false,
+ "total": 40.233,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Hook",
+   "start": 0.0,
+   "end": 3.833,
+   "dur": 3.833,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "Tu achètes une voiture pour la revendre ? Le prix d'achat, ce n'est que le début."
+  },
+  {
+   "n": 2,
+   "id": "02-transport",
+   "name": "Le transport",
+   "start": 3.833,
+   "end": 8.0,
+   "dur": 4.167,
+   "src": "compositions/frames/02-transport.html",
+   "vo": "Il y a le transport, pour aller la chercher. Le carburant, ou le train pour y aller."
+  },
+  {
+   "n": 3,
+   "id": "03-revision",
+   "name": "La révision",
+   "start": 8.0,
+   "end": 11.633,
+   "dur": 3.633,
+   "src": "compositions/frames/03-revision.html",
+   "vo": "Il y a la révision. Une voiture qu'on revend, on la revend révisée."
+  },
+  {
+   "n": 4,
+   "id": "04-consommables",
+   "name": "Les consommables",
+   "start": 11.633,
+   "end": 17.233,
+   "dur": 5.6,
+   "src": "compositions/frames/04-consommables.html",
+   "vo": "Il y a les consommables : les pneus, les freins. Des pneus usés, l'acheteur les voit, et il les négocie."
+  },
+  {
+   "n": 5,
+   "id": "05-ct",
+   "name": "Le contrôle technique",
+   "start": 17.233,
+   "end": 21.2,
+   "dur": 3.967,
+   "src": "compositions/frames/05-ct.html",
+   "vo": "Il y a le contrôle technique, s'il n'a pas moins de six mois."
+  },
+  {
+   "n": 6,
+   "id": "06-preparation",
+   "name": "La préparation",
+   "start": 21.2,
+   "end": 24.567,
+   "dur": 3.367,
+   "src": "compositions/frames/06-preparation.html",
+   "vo": "Il y a la préparation : le nettoyage, les photos, l'annonce."
+  },
+  {
+   "n": 7,
+   "id": "07-temps",
+   "name": "Le temps",
+   "start": 24.567,
+   "end": 29.033,
+   "dur": 4.466,
+   "src": "compositions/frames/07-temps.html",
+   "vo": "Et il y a le temps. Chaque semaine où la voiture ne se vend pas, ton argent dort."
+  },
+  {
+   "n": 8,
+   "id": "08-liste",
+   "name": "Fais la liste",
+   "start": 29.033,
+   "end": 34.033,
+   "dur": 5.0,
+   "src": "compositions/frames/08-liste.html",
+   "vo": "Avant d'acheter, fais la liste. Tous les frais, ligne par ligne. Si la marge ne tient plus après, n'achète pas."
+  },
+  {
+   "n": 9,
+   "id": "09-signature",
+   "name": "Signature",
+   "start": 34.033,
+   "end": 37.333,
+   "dur": 3.3,
+   "src": "compositions/frames/09-signature.html",
+   "vo": "Moi, c'est Guillaume Herbin, fondateur du programme FORGE."
+  },
+  {
+   "n": 10,
+   "id": "10-fin",
+   "name": "Carton de fin",
+   "start": 37.333,
+   "end": 40.233,
+   "dur": 2.9,
+   "src": "compositions/frames/10-fin.html",
+   "vo": "Si tu veux apprendre ce métier, abonne-toi."
+  }
+ ]
+}

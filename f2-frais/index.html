@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0A0A0A;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="40.24"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="el-01-hook"
+        class="scene"
+        data-composition-id="01-hook"
+        data-composition-src="compositions/frames/01-hook.html"
+        data-start="0"
+        data-duration="3.83"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-02-transport"
+        class="scene"
+        data-composition-id="02-transport"
+        data-composition-src="compositions/frames/02-transport.html"
+        data-start="3.83"
+        data-duration="4.17"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-03-revision"
+        class="scene"
+        data-composition-id="03-revision"
+        data-composition-src="compositions/frames/03-revision.html"
+        data-start="8"
+        data-duration="3.63"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-04-consommables"
+        class="scene"
+        data-composition-id="04-consommables"
+        data-composition-src="compositions/frames/04-consommables.html"
+        data-start="11.629999999999999"
+        data-duration="5.6"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-05-ct"
+        class="scene"
+        data-composition-id="05-ct"
+        data-composition-src="compositions/frames/05-ct.html"
+        data-start="17.229999999999997"
+        data-duration="3.97"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-06-preparation"
+        class="scene"
+        data-composition-id="06-preparation"
+        data-composition-src="compositions/frames/06-preparation.html"
+        data-start="21.199999999999996"
+        data-duration="3.37"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-07-temps"
+        class="scene"
+        data-composition-id="07-temps"
+        data-composition-src="compositions/frames/07-temps.html"
+        data-start="24.569999999999997"
+        data-duration="4.47"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-08-liste"
+        class="scene"
+        data-composition-id="08-liste"
+        data-composition-src="compositions/frames/08-liste.html"
+        data-start="29.039999999999996"
+        data-duration="5"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-09-signature"
+        class="scene"
+        data-composition-id="09-signature"
+        data-composition-src="compositions/frames/09-signature.html"
+        data-start="34.03999999999999"
+        data-duration="3.3"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-10-fin"
+        class="scene"
+        data-composition-id="10-fin"
+        data-composition-src="compositions/frames/10-fin.html"
+        data-start="37.33999999999999"
+        data-duration="2.9"
+        data-track-index="1"
+      ></div>
+      <audio id="mix" data-start="0" data-duration="40.233" data-track-index="11" src="assets/audio/mix.wav" data-volume="1"></audio>
+
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

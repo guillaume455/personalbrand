@@ -1,0 +1,33 @@
+exec(open("forge/specs/_tail.py").read())
+IMAGES = []
+SPOKEN_SYL = {}
+SCENES = [
+ dict(id="01-hook", name="Hook", window=(0, 5), sfx=HOOK, chunks=["Tu veux acheter", "une voiture", "moins *cher*~?", "Ne parle *jamais*", "du prix", "dès le départ."],
+      shots=[("achat-concession", None, 0), ("cles-poignee", "jamais", 0)],
+      items=[T("ACHETER|MOINS CHER ?", None, 330, 110), ST("NE PARLE PAS DU PRIX", "jamais", 1170)]),
+ dict(id="02-regarde", name="D'abord tu regardes", window=(5, 14), chunks=["D'abord,", "tu *regardes*.", "Tu fais le tour", "de la voiture,", "tu ouvres le *capot*,", "tu testes les équipements,", "tu lis le carnet,", "tu fais l'*essai*.", "Et tu *notes*", "tout ce qui ne va pas."],
+      shots=[("parc-marche", None, 0), ("moteur-rue", "capot", "50% 50%"), ("molette", "testes", "50% 50%"), ("tampon-doc", "lis", "50% 50%"), ("levier", "l'essai", 0), ("stylo", "notes", "50% 50%")],
+      items=[T("D'ABORD,|TU REGARDES", "regardes"), K("CAPOT · ÉQUIPEMENTS · CARNET · ESSAI", "capot", 1040, 50), T("ET TU NOTES TOUT", "notes")]),
+ dict(id="03-defauts", name="La liste des défauts", window=(14, 20), chunks=["Les *pneus* à changer.", "La *révision* en retard.", "La *rayure*", "sur la portière.", "Le *bruit*", "au freinage."],
+      shots=[("roue", None, "50% 50%"), ("aile", "révision", 0), ("carrosserie", "rayure", "50% 50%"), ("disque", "bruit", 0)],
+      items=[T("TA LISTE", None), K("PNEUS À CHANGER", "pneus", 820, 70), K("RÉVISION EN RETARD", "révision", 820, 70), K("RAYURE SUR LA PORTIÈRE", "rayure", 820, 70), K("BRUIT AU FREINAGE", "bruit", 820, 70)],
+      sfx=[("click", "pneus", 1, 0, .3), ("click", "révision", 1, 0, .3), ("click", "rayure", 1, 0, .3), ("click", "bruit", 1, 0, .3)]),
+ dict(id="04-chiffres", name="Ensuite les chiffres", window=(20, 28), chunks=["Ensuite *seulement*,", "tu parles chiffres.", "Pas avec une impression,", "avec ce que tu as *listé*.", "Chaque défaut,", "c'est un *argument*", "que le vendeur", "ne peut pas contester."],
+      shots=[("calculatrice", None, 0), ("surligneur", "listé", 0), ("vendeur-feux", "chaque", "50% 50%")],
+      items=[T("ENSUITE SEULEMENT,|LES CHIFFRES", "seulement", 330, 100), K("PAS UNE IMPRESSION : TA LISTE", "impression"), ST("1 DÉFAUT = 1 ARGUMENT", "argument", 1170)],
+      sfx=[("impact-bass-2", "argument", 1, -.1, .2)]),
+ dict(id="05-paiement", name="Le mode de paiement", window=(28, 38), chunks=["Et tu as", "un dernier argument~:", "ton mode de *paiement*.", "Tu paies *comptant*,", "tu achètes *vite*,", "sans reprise", "et sans financement.", "Pour beaucoup de vendeurs,", "ça vaut une *remise*."],
+      shots=[("paiement", None, 0), ("echange-cles", "vite", 0), ("remise-cles", "beaucoup", 0)],
+      items=[T("LE DERNIER ARGUMENT", "dernier", 330, 96), K("COMPTANT", "comptant", 820, 90), K("RAPIDE · SANS REPRISE · SANS FINANCEMENT", "vite", 820, 48), ST("ÇA VAUT UNE REMISE", "remise", 1170)],
+      sfx=[("impact-bass-1", "comptant", 1, -.1, .2)]),
+ dict(id="06-silence", name="Le silence", window=(38, 43), chunks=["Et après ton *offre*,", "tu te *tais*.", "Le premier qui reparle,", "c'est souvent", "celui qui *cède*."],
+      shots=[("sablier", None, 0), ("hesite", "premier", 0)],
+      items=[T("APRÈS TON OFFRE :", "offre"), B("SILENCE", "tais", 820, 160), K("LE PREMIER QUI PARLE CÈDE", "cède", 1040)],
+      sfx=[("impact-bass-2", "tais", 1, -.1, .24)]),
+ dict(id="07-refus", name="S'il refuse", window=(43, 49), chunks=["Si le vendeur *refuse*,", "tu remercies,", "et tu laisses", "ton *numéro*.", "Beaucoup *rappellent*", "quelques jours plus tard."],
+      shots=[("homme-tel", None, 0), ("tel-bureau", "numéro", 0), ("tel-noir", "rappellent", "50% 50%")],
+      items=[T("IL REFUSE ?", "refuse"), K("LAISSE TON NUMÉRO", "numéro"), K("BEAUCOUP RAPPELLENT", "rappellent")]),
+ dict(id="08-regle", name="La règle", window=(49, 53), chunks=["Une négociation", "se *gagne*", "avant la *première* phrase."],
+      shots=[("poignee-mains", None, 0), ("cles-poignee", "avant", 3)],
+      items=[T("UNE NÉGO SE GAGNE|AVANT DE PARLER", "gagne", 330, 100)]),
+] + tail(9)
