@@ -106,3 +106,41 @@ Abonne-toi pour apprendre le métier. Le kit pour démarrer est en bio.
 
 #achatrevente #voitureoccasion #venteautomobile #automobile #entrepreneur #commerceauto #conseilauto #forge
 ```
+
+## 6. Trouver ses premières voitures
+
+```
+Quand tu démarres, le plus dur ce n'est pas de vendre. C'est de trouver des voitures à vendre. 🔑
+
+Voici où chercher, avant tout le monde :
+1️⃣ Ton entourage : famille, amis, anciens collègues. Dis à tout le monde ce que tu fais. Chacun connaît quelqu'un qui veut vendre sa voiture.
+2️⃣ Les garages : beaucoup refusent les reprises, et beaucoup n'ont pas de force de vente. Laisse-leur ton numéro.
+3️⃣ Les annonces qui ne se vendent pas : un vendeur qui attend depuis deux mois est souvent prêt à confier sa vente à quelqu'un qui sait faire.
+4️⃣ Tes clients : chaque vente réussie, c'est une famille entière qui connaît maintenant ton nom.
+
+Les meilleures voitures ne restent jamais longtemps en ligne. Elles passent par ceux qu'on connaît.
+
+👉 Ta première voiture, tu l'as trouvée comment ? Raconte en commentaire.
+
+Abonne-toi pour apprendre le métier. Le kit pour démarrer est en bio.
+
+#vendresansacheter #venteautomobile #voitureoccasion #entrepreneur #reconversion #automobile #commerceauto #forge
+```
+
+## 7. Les arnaques au vendeur
+
+```
+Tu vends ta voiture ? Voici les 3 arnaques que je vois encore trop souvent. ⚠️
+
+1️⃣ Le faux virement : l'acheteur te montre une capture d'écran, le virement est « en cours ». Tu ne donnes jamais les clés tant que l'argent n'apparaît pas sur ton compte.
+2️⃣ Le faux chèque de banque : il ressemble parfaitement au vrai. Avant de remettre les clés, appelle la banque émettrice, avec le numéro que tu trouves toi-même. Jamais celui écrit sur le chèque.
+3️⃣ L'acheteur à l'étranger : il ne peut pas venir, il t'envoie un transporteur et te demande d'avancer les frais. C'est toujours non.
+
+La règle est simple : l'argent est vérifié, ensuite les clés. Jamais l'inverse.
+
+👉 Partage ce post à quelqu'un qui vend sa voiture en ce moment.
+
+Abonne-toi pour apprendre le métier. Le kit pour démarrer est en bio.
+
+#arnaque #venteautomobile #voitureoccasion #vendresavoiture #automobile #conseilauto #securite #forge
+```

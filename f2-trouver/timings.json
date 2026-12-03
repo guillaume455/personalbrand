@@ -1,0 +1,96 @@
+{
+ "provisional": false,
+ "total": 45.033,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Hook",
+   "start": 0.0,
+   "end": 5.867,
+   "dur": 5.867,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "Quand tu démarres une activité de vente automobile, le plus dur, ce n'est pas de vendre. C'est de trouver des voitures à vendre."
+  },
+  {
+   "n": 2,
+   "id": "02-ou",
+   "name": "Où chercher",
+   "start": 5.867,
+   "end": 8.167,
+   "dur": 2.3,
+   "src": "compositions/frames/02-ou.html",
+   "vo": "Voici où chercher, avant tout le monde."
+  },
+  {
+   "n": 3,
+   "id": "03-entourage",
+   "name": "Ton entourage",
+   "start": 8.167,
+   "end": 16.5,
+   "dur": 8.333,
+   "src": "compositions/frames/03-entourage.html",
+   "vo": "Un : ton entourage. Ta famille, tes amis, tes anciens collègues. Dis à tout le monde ce que tu fais. Chaque personne connaît quelqu'un qui veut vendre sa voiture."
+  },
+  {
+   "n": 4,
+   "id": "04-garages",
+   "name": "Les garages",
+   "start": 16.5,
+   "end": 23.567,
+   "dur": 7.067,
+   "src": "compositions/frames/04-garages.html",
+   "vo": "Deux : les garages. Beaucoup refusent les reprises, et beaucoup n'ont pas de force de vente. Laisse-leur ton numéro, et commissionne-les."
+  },
+  {
+   "n": 5,
+   "id": "05-annonces",
+   "name": "Les annonces qui dorment",
+   "start": 23.567,
+   "end": 30.267,
+   "dur": 6.7,
+   "src": "compositions/frames/05-annonces.html",
+   "vo": "Trois : les annonces qui ne se vendent pas. Un vendeur qui attend depuis deux mois est souvent prêt à confier sa vente à quelqu'un qui sait faire."
+  },
+  {
+   "n": 6,
+   "id": "06-clients",
+   "name": "Tes clients",
+   "start": 30.267,
+   "end": 35.2,
+   "dur": 4.933,
+   "src": "compositions/frames/06-clients.html",
+   "vo": "Quatre : tes clients. Chaque vente réussie, c'est une famille entière qui connaît maintenant ton nom."
+  },
+  {
+   "n": 7,
+   "id": "07-regle",
+   "name": "La règle",
+   "start": 35.2,
+   "end": 39.167,
+   "dur": 3.967,
+   "src": "compositions/frames/07-regle.html",
+   "vo": "Les meilleures voitures ne sont jamais en ligne très longtemps. Elles passent par ceux qu'on connaît."
+  },
+  {
+   "n": 8,
+   "id": "08-signature",
+   "name": "Signature",
+   "start": 39.167,
+   "end": 42.067,
+   "dur": 2.9,
+   "src": "compositions/frames/08-signature.html",
+   "vo": "Moi, c'est Guillaume Herbin, fondateur du programme FORGE."
+  },
+  {
+   "n": 9,
+   "id": "09-fin",
+   "name": "Carton de fin",
+   "start": 42.067,
+   "end": 45.033,
+   "dur": 2.966,
+   "src": "compositions/frames/09-fin.html",
+   "vo": "Si tu veux apprendre ce métier, abonne-toi."
+  }
+ ]
+}

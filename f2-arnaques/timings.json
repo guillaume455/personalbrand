@@ -1,0 +1,76 @@
+{
+ "provisional": false,
+ "total": 39.8,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Hook",
+   "start": 0.0,
+   "end": 3.733,
+   "dur": 3.733,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "Tu vends une voiture ? Voici les trois arnaques que je vois encore trop souvent."
+  },
+  {
+   "n": 2,
+   "id": "02-virement",
+   "name": "Le faux virement",
+   "start": 3.733,
+   "end": 12.1,
+   "dur": 8.367,
+   "src": "compositions/frames/02-virement.html",
+   "vo": "Un : le faux virement. L'acheteur te montre une capture d'écran, le virement est « en cours ». Tu ne donnes jamais les clés tant que l'argent n'apparaît pas sur ton compte."
+  },
+  {
+   "n": 3,
+   "id": "03-cheque",
+   "name": "Le faux chèque de banque",
+   "start": 12.1,
+   "end": 22.367,
+   "dur": 10.267,
+   "src": "compositions/frames/03-cheque.html",
+   "vo": "Deux : le faux chèque de banque. Il ressemble parfaitement au vrai. Avant la remise des clés, tu appelles la banque émettrice. Avec le numéro que tu trouves toi-même, jamais celui écrit sur le chèque."
+  },
+  {
+   "n": 4,
+   "id": "04-etranger",
+   "name": "L'acheteur à l'étranger",
+   "start": 22.367,
+   "end": 29.633,
+   "dur": 7.266,
+   "src": "compositions/frames/04-etranger.html",
+   "vo": "Trois : l'acheteur à l'étranger. Il ne peut pas venir, il t'envoie un transporteur, et il te demande d'avancer les frais. C'est toujours non."
+  },
+  {
+   "n": 5,
+   "id": "05-regle",
+   "name": "La règle",
+   "start": 29.633,
+   "end": 33.7,
+   "dur": 4.067,
+   "src": "compositions/frames/05-regle.html",
+   "vo": "La règle est simple : l'argent est vérifié, ensuite les clés. Jamais l'inverse."
+  },
+  {
+   "n": 6,
+   "id": "06-signature",
+   "name": "Signature",
+   "start": 33.7,
+   "end": 36.833,
+   "dur": 3.133,
+   "src": "compositions/frames/06-signature.html",
+   "vo": "Moi, c'est Guillaume Herbin, fondateur du programme FORGE."
+  },
+  {
+   "n": 7,
+   "id": "07-fin",
+   "name": "Carton de fin",
+   "start": 36.833,
+   "end": 39.8,
+   "dur": 2.967,
+   "src": "compositions/frames/07-fin.html",
+   "vo": "Si tu veux apprendre ce métier, abonne-toi."
+  }
+ ]
+}
