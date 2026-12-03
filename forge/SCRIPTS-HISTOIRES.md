@@ -18,25 +18,21 @@ Parce que dans ce métier, les meilleures voitures, on ne les trouve pas. On te 
 Moi, c'est Guillaume Herbin, fondateur du programme FORGE. Si tu veux apprendre ce métier, abonne-toi.
 ```
 
-## 2. voix-off-ranger-forge.mp3 (« Vendue avant d'être achetée »)
+## 2. voix-off-ranger-forge.mp3 (« 4 500 € en 5 jours, sans la voir »)
 
 Source : banque de sujets, idée n°5 (Ford Ranger Wildtrak V6, version utilitaire, février 2026, client régulier).
-Version **sans montant de gain** (règle FORGE) : le hook porte sur « vendue avant d'être achetée » et les 5 jours.
+Chiffres gardés à la demande de Guillaume (03/12), comme pour la Porsche : achat 43 000 € HT, revente 47 500 € HT,
+rapatriement 500 € HT et préparation 80 € HT. Le hook dit 4 500 € (écart achat / revente), la voix précise les frais.
 
 ```
-Cette voiture, je l'ai vendue avant même de l'acheter.
+Quatre mille cinq cents euros en cinq jours. Sans jamais avoir eu la voiture en stock.
 Un client m'appelle. Un client régulier. Il cherche un Ford Ranger Wildtrak V6, en version utilitaire, révisé, et encore sous garantie.
 Je ne l'ai pas en stock. Je n'ai rien en stock.
-Alors je cherche. Je trouve le bon. Je vérifie le dossier. Je l'achète, et je le fais rapatrier.
-Un passage en préparation, et en bonus, un pack pneus et jantes.
-Cinq jours après son appel, mon client repart avec son Ranger.
-Ce jour-là, je n'ai porté aucun stock. Je n'ai pas cherché d'acheteur : il était déjà là.
+Alors je cherche. Je trouve le bon. Je vérifie le dossier. Je l'achète quarante-trois mille euros hors taxes, et je le fais rapatrier.
+Rapatriement et préparation : moins de six cents euros. Et en bonus pour le client, un pack pneus et jantes.
+Cinq jours après son appel, il repart avec son Ranger, à quarante-sept mille cinq cents euros hors taxes.
+La voiture était vendue avant même que je l'achète.
 C'est ça, la recherche pour un client. Tu ne cherches pas un acheteur pour ta voiture. Tu cherches la voiture de ton acheteur.
 Et ce client m'appelle, parce qu'il sait que je trouve.
 Moi, c'est Guillaume Herbin, fondateur du programme FORGE. Si tu veux apprendre ce métier, abonne-toi.
 ```
-
-Variante avec les chiffres (à décider) : après « je le fais rapatrier », ajouter « Achat, quarante-trois mille euros
-hors taxes. Revente, quarante-sept mille cinq cents. » Le hook pourrait alors redevenir « Quatre mille cinq cents euros
-en cinq jours, sans jamais avoir eu la voiture en stock. » Ces deux options affichent un gain, ce que la règle FORGE
-exclut : à toi de trancher, comme pour la Porsche.
