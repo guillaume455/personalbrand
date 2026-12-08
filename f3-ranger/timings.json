@@ -1,0 +1,116 @@
+{
+ "provisional": false,
+ "total": 52.233,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Hook",
+   "start": 0.0,
+   "end": 4.6,
+   "dur": 4.6,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "4 500 euros dans ma poche, en cinq jours. Sans jamais avoir eu la voiture en stock."
+  },
+  {
+   "n": 2,
+   "id": "02-reste",
+   "name": "Reste jusqu'à la fin",
+   "start": 4.6,
+   "end": 7.9,
+   "dur": 3.3,
+   "src": "compositions/frames/02-reste.html",
+   "vo": "Reste jusqu'à la fin : je t'explique exactement comment j'ai fait."
+  },
+  {
+   "n": 3,
+   "id": "03-client",
+   "name": "Le client",
+   "start": 7.9,
+   "end": 15.933,
+   "dur": 8.033,
+   "src": "compositions/frames/03-client.html",
+   "vo": "Un client m'appelle. Un client régulier. Il cherche un Ford Ranger Wildtrak V6, en version utilitaire, révisé, et encore sous garantie."
+  },
+  {
+   "n": 4,
+   "id": "04-stock",
+   "name": "Rien en stock",
+   "start": 15.933,
+   "end": 18.367,
+   "dur": 2.434,
+   "src": "compositions/frames/04-stock.html",
+   "vo": "Je ne l'ai pas en stock. Je n'ai rien en stock."
+  },
+  {
+   "n": 5,
+   "id": "05-achat",
+   "name": "L'achat",
+   "start": 18.367,
+   "end": 25.167,
+   "dur": 6.8,
+   "src": "compositions/frames/05-achat.html",
+   "vo": "Alors je cherche. Je trouve le bon. Je vérifie le dossier. Je l'achète 43 000 euros hors taxes, et je le fais rapatrier."
+  },
+  {
+   "n": 6,
+   "id": "06-frais",
+   "name": "Frais et bonus",
+   "start": 25.167,
+   "end": 30.967,
+   "dur": 5.8,
+   "src": "compositions/frames/06-frais.html",
+   "vo": "Rapatriement et préparation : moins de 600 euros. Et en bonus pour le client, un pack pneus et jantes."
+  },
+  {
+   "n": 7,
+   "id": "07-vente",
+   "name": "La vente",
+   "start": 30.967,
+   "end": 36.067,
+   "dur": 5.1,
+   "src": "compositions/frames/07-vente.html",
+   "vo": "Cinq jours après son appel, il repart avec son Ranger, à 47 500 euros hors taxes."
+  },
+  {
+   "n": 8,
+   "id": "08-comment",
+   "name": "Comment j'ai fait",
+   "start": 36.067,
+   "end": 43.9,
+   "dur": 7.833,
+   "src": "compositions/frames/08-comment.html",
+   "vo": "Alors, comment j'ai fait ? Je n'ai pas cherché d'acheteur pour une voiture. J'ai cherché la voiture de mon acheteur. Elle était vendue avant même que je l'achète."
+  },
+  {
+   "n": 9,
+   "id": "09-confiance",
+   "name": "La confiance",
+   "start": 43.9,
+   "end": 46.3,
+   "dur": 2.4,
+   "src": "compositions/frames/09-confiance.html",
+   "vo": "Et ce client m'appelle, parce qu'il sait que je trouve."
+  },
+  {
+   "n": 10,
+   "id": "10-signature",
+   "name": "Signature",
+   "start": 46.3,
+   "end": 49.267,
+   "dur": 2.967,
+   "src": "compositions/frames/10-signature.html",
+   "vo": "Moi, c'est Guillaume Herbin, fondateur du programme FORGE."
+  },
+  {
+   "n": 11,
+   "id": "11-fin",
+   "name": "Carton de fin",
+   "start": 49.267,
+   "end": 52.233,
+   "dur": 2.966,
+   "src": "compositions/frames/11-fin.html",
+   "vo": "Si tu veux apprendre ce métier, abonne-toi."
+  }
+ ]
+}
