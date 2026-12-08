@@ -4,7 +4,7 @@ SPOKEN_SYL = {"4500": 5, "43000": 5, "47500": 7, "600": 2, "wildtrakv6": 4}
 SCENES = [
  dict(id="01-hook", name="Hook", window=(0, 5), sfx=HOOK, chunks=["*4~500* euros", "dans ma *poche*,", "en *cinq* jours.", "Sans jamais avoir eu", "la voiture en *stock*."],
       shots=[("paiement", None, 0), ("cles-poignee", "cinq", 0), ("aerien-rangees", "stock", 0)],
-      items=[B("4 500 €", None, 600, 210), K("DANS MA POCHE · EN 5 JOURS", "poche", 860, 64), ST("SANS JAMAIS L'AVOIR EN STOCK", "stock", 1170)]),
+      items=[B("4 500 €", None, 600, 210), K("DANS MA POCHE · EN 5 JOURS", "poche", 860, 64), ST("SANS JAMAIS L'AVOIR EN STOCK", "stock", 1170, "x")]),
  dict(id="02-reste", name="Reste jusqu'à la fin", window=(5, 9), chunks=["Reste jusqu'à la *fin*~:", "je t'explique exactement", "comment j'ai *fait*."],
       shots=[("sablier", None, 2), ("route-nuit", "t'explique", 0)],
       items=[T("RESTE JUSQU'À LA FIN", "fin", 330, 96), K("JE T'EXPLIQUE COMMENT", "t'explique")]),

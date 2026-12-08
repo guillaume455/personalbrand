@@ -20,6 +20,8 @@ COVERS = {  # project: (title lines, key word underlined in bronze, subtitle, ph
     "f2-frais": (["LES FRAIS", "QUE TU", "OUBLIES"], "OUBLIES", "AVANT D'ACHETER, FAIS LA LISTE", "banque/covers/calculatrice.jpg", "50% 50%"),
     "f2-trouver": (["TROUVER", "SES PREMIÈRES", "VOITURES"], "TROUVER", "4 ENDROITS, AVANT TOUT LE MONDE", "banque/covers/parc-marche.jpg", "50% 50%"),
     "f2-arnaques": (["3 ARNAQUES", "AU VENDEUR"], "ARNAQUES", "L'ARGENT D'ABORD, LES CLÉS ENSUITE", "banque/forge/cle-console.jpg", "50% 50%"),
+    "f3-xbow": (["NI TOIT,", "NI PARE-BRISE,", "NI PORTIÈRES"], "PORTIÈRES", "ET UNE DE MES PLUS BELLES OPÉRATIONS", "banque/forge/xb-w06.jpg", "45% 50%"),
+    "f3-ranger": (["4 500 €", "EN 5 JOURS"], "5 JOURS", "SANS JAMAIS L'AVOIR EN STOCK", "banque/covers/train-autos.jpg", "50% 50%"),
     "chiffres": (["LE MARCHÉ", "DE L'OCCASION", "EN 5 CHIFFRES"], "CHIFFRES", "SOURCES 2025", "banque/covers/aerien-parking.jpg", "50% 50%"),
 }
 CHROME = "/opt/pw-browsers/chromium_headless_shell"

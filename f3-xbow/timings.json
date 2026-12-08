@@ -1,0 +1,96 @@
+{
+ "provisional": false,
+ "total": 52.167,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Hook",
+   "start": 0.0,
+   "end": 7.267,
+   "dur": 7.267,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "Cette voiture n'a ni toit, ni pare-brise, ni portières. Je ne l'ai jamais cherchée. Et pourtant, c'est une de mes plus belles opérations."
+  },
+  {
+   "n": 2,
+   "id": "02-reste",
+   "name": "Reste jusqu'au bout",
+   "start": 7.267,
+   "end": 10.3,
+   "dur": 3.033,
+   "src": "compositions/frames/02-reste.html",
+   "vo": "Reste jusqu'au bout : la leçon vaut pour toutes les voitures."
+  },
+  {
+   "n": 3,
+   "id": "03-propose",
+   "name": "On me la propose",
+   "start": 10.3,
+   "end": 15.967,
+   "dur": 5.667,
+   "src": "compositions/frames/03-propose.html",
+   "vo": "On me la propose un jour. Une KTM X-Bow. Je n'en avais jamais conduit. 40 000 euros. J'ai dit oui."
+  },
+  {
+   "n": 4,
+   "id": "04-fiche",
+   "name": "La fiche",
+   "start": 15.967,
+   "end": 23.967,
+   "dur": 8.0,
+   "src": "compositions/frames/04-fiche.html",
+   "vo": "KTM fait des motos. Ça, c'est leur première voiture. Monocoque carbone, 790 kilos. Zéro à cent en 3,9 secondes."
+  },
+  {
+   "n": 5,
+   "id": "05-ete",
+   "name": "Un été entier",
+   "start": 23.967,
+   "end": 31.9,
+   "dur": 7.933,
+   "src": "compositions/frames/05-ete.html",
+   "vo": "Pendant un été entier, je m'en suis servi presque tous les jours. Le bureau quand il faisait beau, les bords de Loire, Chambord avec des copains qui suivaient en moto."
+  },
+  {
+   "n": 6,
+   "id": "06-revente",
+   "name": "La revente",
+   "start": 31.9,
+   "end": 35.9,
+   "dur": 4.0,
+   "src": "compositions/frames/06-revente.html",
+   "vo": "Et puis une société me la rachète 49 000 euros, pour la louer sur circuit."
+  },
+  {
+   "n": 7,
+   "id": "07-lecon",
+   "name": "La leçon",
+   "start": 35.9,
+   "end": 46.333,
+   "dur": 10.433,
+   "src": "compositions/frames/07-lecon.html",
+   "vo": "Je ne l'ai pas cherchée. Elle s'est présentée. Comme presque toutes mes bonnes opérations. Parce que dans ce métier, les meilleures voitures, on ne les trouve pas. On te les propose. Encore faut-il que les gens sachent que c'est ton métier."
+  },
+  {
+   "n": 8,
+   "id": "08-signature",
+   "name": "Signature",
+   "start": 46.333,
+   "end": 49.267,
+   "dur": 2.934,
+   "src": "compositions/frames/08-signature.html",
+   "vo": "Moi, c'est Guillaume Herbin, fondateur du programme FORGE."
+  },
+  {
+   "n": 9,
+   "id": "09-fin",
+   "name": "Carton de fin",
+   "start": 49.267,
+   "end": 52.167,
+   "dur": 2.9,
+   "src": "compositions/frames/09-fin.html",
+   "vo": "Si tu veux apprendre ce métier, abonne-toi."
+  }
+ ]
+}
