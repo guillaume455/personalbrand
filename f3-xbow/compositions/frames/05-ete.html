@@ -81,7 +81,7 @@
       <div class="r5-grain"></div>
     </div>
     <div id="r5-push" class="r5-cam"><div id="r5-shk" class="r5-cam"><div id="r5-cran" class="r5-cam">
-      <div id="r5-g0" class="r5-bg"><img src="assets/img/xb-freeze-end.jpg" style="object-position:50% 50%"></div><div id="r5-g1" class="r5-bg"><img src="assets/img/xb-w03.jpg" style="object-position:50% 50%"></div><div id="r5-g2" class="r5-bg"><img src="assets/img/xb-w07.jpg" style="object-position:50% 50%"></div><div id="r5-g3" class="r5-bg"><img src="assets/img/xb-p174019.jpg" style="object-position:40% 50%"></div><div id="r5-g4" class="r5-bg"><img src="assets/img/xb-w06.jpg" style="object-position:60% 50%"></div><div id="r5-g5" class="r5-bg"><img src="assets/img/xb-w10.jpg" style="object-position:40% 50%"></div><div class="r5-veil"></div>
+      <div id="r5-g0" class="r5-bg"><img src="assets/img/xb-freeze-end.jpg" style="object-position:50% 50%"></div><div id="r5-g1" class="r5-bg"><video id="r5-g1v" class="clip r5-vid" src="assets/vid/route-nuit.mp4" muted playsinline data-start="1.634" data-duration="0.707" data-media-start="3" data-track-index="31"></video></div><div id="r5-g2" class="r5-bg"><img src="assets/img/xb-w03.jpg" style="object-position:50% 50%"></div><div id="r5-g3" class="r5-bg"><img src="assets/img/xb-w07.jpg" style="object-position:50% 50%"></div><div id="r5-g4" class="r5-bg"><video id="r5-g4v" class="clip r5-vid" src="assets/vid/jante.mp4" muted playsinline data-start="4.246" data-duration="0.998" data-media-start="0" data-track-index="34"></video></div><div id="r5-g5" class="r5-bg"><img src="assets/img/xb-p174019.jpg" style="object-position:40% 50%"></div><div id="r5-g6" class="r5-bg"><img src="assets/img/xb-w06.jpg" style="object-position:60% 50%"></div><div id="r5-g7" class="r5-bg"><img src="assets/img/xb-w10.jpg" style="object-position:40% 50%"></div><div id="r5-g8" class="r5-bg"><img src="assets/img/xb-p174045.jpg" style="object-position:50% 50%"></div><div class="r5-veil"></div>
     </div></div></div>
     <div id="r5-hud" class="r5-cam r5-hudcam">
       <div class="r5-title" id="r5-i0" style="top:330px;font-size:104px;"><span class="r5-tline" id="r5-i0-0">UN ÉTÉ ENTIER<i class="r5-stilt"><i class="r5-stk" id="r5-i0-s"></i></i></span></div><div id="r5-i1" class="r5-gkick" style="top:1040px;font-size:56px;">PRESQUE TOUS LES JOURS</div><div id="r5-i2" class="r5-gkick" style="top:1040px;font-size:52px;">LE BUREAU · LA LOIRE · CHAMBORD</div>
@@ -225,12 +225,15 @@
       }
 
       var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }
-      bgcut("g0", 0, (Math.max(0.02, at("tous", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
-      bgcut("g1", Math.max(0.02, at("tous", 1) + (-0.1)), (Math.max(0.02, at("bureau", 1) + (-0.1))) - (Math.max(0.02, at("tous", 1) + (-0.1))), 1.14, 1.0, 30);
-      bgcut("g2", Math.max(0.02, at("bureau", 1) + (-0.1)), (Math.max(0.02, at("loire", 1) + (-0.1))) - (Math.max(0.02, at("bureau", 1) + (-0.1))), 1.0, 1.12, -30);
-      bgcut("g3", Math.max(0.02, at("loire", 1) + (-0.1)), (Math.max(0.02, at("chambord", 1) + (-0.1))) - (Math.max(0.02, at("loire", 1) + (-0.1))), 1.14, 1.0, 30);
-      bgcut("g4", Math.max(0.02, at("chambord", 1) + (-0.1)), (Math.max(0.02, at("copains", 1) + (-0.1))) - (Math.max(0.02, at("chambord", 1) + (-0.1))), 1.0, 1.12, -30);
-      bgcut("g5", Math.max(0.02, at("copains", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("copains", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g0", 0, (Math.max(0.02, at("servi", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
+      bgcut("g1", Math.max(0.02, at("servi", 1) + (-0.1)), (Math.max(0.02, at("tous", 1) + (-0.1))) - (Math.max(0.02, at("servi", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g2", Math.max(0.02, at("tous", 1) + (-0.1)), (Math.max(0.02, at("bureau", 1) + (-0.1))) - (Math.max(0.02, at("tous", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g3", Math.max(0.02, at("bureau", 1) + (-0.1)), (Math.max(0.02, at("beau", 1) + (-0.1))) - (Math.max(0.02, at("bureau", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g4", Math.max(0.02, at("beau", 1) + (-0.1)), (Math.max(0.02, at("loire", 1) + (-0.1))) - (Math.max(0.02, at("beau", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g5", Math.max(0.02, at("loire", 1) + (-0.1)), (Math.max(0.02, at("chambord", 1) + (-0.1))) - (Math.max(0.02, at("loire", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g6", Math.max(0.02, at("chambord", 1) + (-0.1)), (Math.max(0.02, at("copains", 1) + (-0.1))) - (Math.max(0.02, at("chambord", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g7", Math.max(0.02, at("copains", 1) + (-0.1)), (Math.max(0.02, at("moto", 1) + (-0.1))) - (Math.max(0.02, at("copains", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g8", Math.max(0.02, at("moto", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("moto", 1) + (-0.1))), 1.0, 1.12, -30);
       slot("t", "i0", Math.max(0.02, at("entier", 1) + (-0.12)));
       slam("i0-0", Math.max(0.02, at("entier", 1) + (-0.12)) + 0.0);
       stroke("i0", Math.max(0.02, at("entier", 1) + (-0.12)) + 0.34);

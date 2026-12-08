@@ -81,7 +81,7 @@
       <div class="r7-grain"></div>
     </div>
     <div id="r7-push" class="r7-cam"><div id="r7-shk" class="r7-cam"><div id="r7-cran" class="r7-cam">
-      <div id="r7-g0" class="r7-bg"><img src="assets/img/xb-w05.jpg" style="object-position:50% 50%"></div><div id="r7-g1" class="r7-bg"><video id="r7-g1v" class="clip r7-vid" src="assets/vid/cles-poignee.mp4" muted playsinline data-start="2.01" data-duration="5.632" data-media-start="0" data-track-index="31"></video></div><div id="r7-g2" class="r7-bg"><video id="r7-g2v" class="clip r7-vid" src="assets/vid/remise-cles.mp4" muted playsinline data-start="7.592" data-duration="0.638" data-media-start="0" data-track-index="32"></video></div><div id="r7-g3" class="r7-bg"><img src="assets/img/xb-w12.jpg" style="object-position:50% 50%"></div><div class="r7-veil"></div>
+      <div id="r7-g0" class="r7-bg"><img src="assets/img/xb-w05.jpg" style="object-position:50% 50%"></div><div id="r7-g1" class="r7-bg"><img src="assets/img/xb-w02.jpg" style="object-position:50% 50%"></div><div id="r7-g2" class="r7-bg"><video id="r7-g2v" class="clip r7-vid" src="assets/vid/cles-poignee.mp4" muted playsinline data-start="2.01" data-duration="2.04" data-media-start="0" data-track-index="32"></video></div><div id="r7-g3" class="r7-bg"><video id="r7-g3v" class="clip r7-vid" src="assets/vid/phares-reveal.mp4" muted playsinline data-start="4.0" data-duration="2.656" data-media-start="9" data-track-index="33"></video></div><div id="r7-g4" class="r7-bg"><video id="r7-g4v" class="clip r7-vid" src="assets/vid/jante.mp4" muted playsinline data-start="6.606" data-duration="1.036" data-media-start="4" data-track-index="34"></video></div><div id="r7-g5" class="r7-bg"><video id="r7-g5v" class="clip r7-vid" src="assets/vid/remise-cles.mp4" muted playsinline data-start="7.592" data-duration="0.638" data-media-start="0" data-track-index="35"></video></div><div id="r7-g6" class="r7-bg"><img src="assets/img/xb-w12.jpg" style="object-position:50% 50%"></div><div id="r7-g7" class="r7-bg"><img src="assets/img/xb-w06.jpg" style="object-position:50% 50%"></div><div class="r7-veil"></div>
     </div></div></div>
     <div id="r7-hud" class="r7-cam r7-hudcam">
       <div class="r7-title" id="r7-i0" style="top:330px;font-size:96px;"><span class="r7-tline" id="r7-i0-0">ELLE S'EST PRÉSENTÉE<i class="r7-stilt"><i class="r7-stk" id="r7-i0-s"></i></i></span></div><div class="r7-title" id="r7-i1" style="top:330px;font-size:88px;"><span class="r7-tline" id="r7-i1-0">LES MEILLEURES VOITURES</span><br><span class="r7-tline" id="r7-i1-1">NE SE TROUVENT PAS<i class="r7-stilt"><i class="r7-stk" id="r7-i1-s"></i></i></span></div><div id="r7-i2" class="r7-gst" style="top:1170px;"><span>ON TE LES PROPOSE</span></div><div class="r7-title" id="r7-i3" style="top:330px;font-size:80px;"><span class="r7-tline" id="r7-i3-0">ENCORE FAUT-IL QU'ON SACHE</span><br><span class="r7-tline" id="r7-i3-1">QUE C'EST TON MÉTIER<i class="r7-stilt"><i class="r7-stk" id="r7-i3-s"></i></i></span></div>
@@ -227,10 +227,14 @@
       }
 
       var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }
-      bgcut("g0", 0, (Math.max(0.02, at("comme", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
-      bgcut("g1", Math.max(0.02, at("comme", 1) + (-0.1)), (Math.max(0.02, at("propose", 1) + (-0.1))) - (Math.max(0.02, at("comme", 1) + (-0.1))), 1.14, 1.0, 30);
-      bgcut("g2", Math.max(0.02, at("propose", 1) + (-0.1)), (Math.max(0.02, at("encore", 1) + (-0.1))) - (Math.max(0.02, at("propose", 1) + (-0.1))), 1.0, 1.12, -30);
-      bgcut("g3", Math.max(0.02, at("encore", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("encore", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g0", 0, (Math.max(0.02, at("présentée", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
+      bgcut("g1", Math.max(0.02, at("présentée", 1) + (-0.1)), (Math.max(0.02, at("comme", 1) + (-0.1))) - (Math.max(0.02, at("présentée", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g2", Math.max(0.02, at("comme", 1) + (-0.1)), (Math.max(0.02, at("parce", 1) + (-0.1))) - (Math.max(0.02, at("comme", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g3", Math.max(0.02, at("parce", 1) + (-0.1)), (Math.max(0.02, at("trouve", 1) + (-0.1))) - (Math.max(0.02, at("parce", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g4", Math.max(0.02, at("trouve", 1) + (-0.1)), (Math.max(0.02, at("propose", 1) + (-0.1))) - (Math.max(0.02, at("trouve", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g5", Math.max(0.02, at("propose", 1) + (-0.1)), (Math.max(0.02, at("encore", 1) + (-0.1))) - (Math.max(0.02, at("propose", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g6", Math.max(0.02, at("encore", 1) + (-0.1)), (Math.max(0.02, at("sachent", 1) + (-0.1))) - (Math.max(0.02, at("encore", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g7", Math.max(0.02, at("sachent", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("sachent", 1) + (-0.1))), 1.14, 1.0, 30);
       slot("t", "i0", Math.max(0.02, at("présentée", 1) + (-0.12)));
       slam("i0-0", Math.max(0.02, at("présentée", 1) + (-0.12)) + 0.0);
       stroke("i0", Math.max(0.02, at("présentée", 1) + (-0.12)) + 0.34);

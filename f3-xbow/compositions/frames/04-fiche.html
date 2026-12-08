@@ -81,7 +81,7 @@
       <div class="r4-grain"></div>
     </div>
     <div id="r4-push" class="r4-cam"><div id="r4-shk" class="r4-cam"><div id="r4-cran" class="r4-cam">
-      <div id="r4-g0" class="r4-bg"><img src="assets/img/xb-w04.jpg" style="object-position:50% 50%"></div><div id="r4-g1" class="r4-bg"><img src="assets/img/xb-p173948.jpg" style="object-position:50% 50%"></div><div id="r4-g2" class="r4-bg"><img src="assets/img/xb-w01.jpg" style="object-position:50% 50%"></div><div id="r4-g3" class="r4-bg"><video id="r4-g3v" class="clip r4-vid" src="assets/vid/tunnel.mp4" muted playsinline data-start="5.663" data-duration="2.387" data-media-start="0" data-track-index="33"></video></div><div class="r4-veil"></div>
+      <div id="r4-g0" class="r4-bg"><img src="assets/img/xb-w04.jpg" style="object-position:50% 50%"></div><div id="r4-g1" class="r4-bg"><img src="assets/img/xb-w12.jpg" style="object-position:50% 40%"></div><div id="r4-g2" class="r4-bg"><img src="assets/img/xb-p173948.jpg" style="object-position:50% 50%"></div><div id="r4-g3" class="r4-bg"><img src="assets/img/xb-w01.jpg" style="object-position:50% 50%"></div><div id="r4-g4" class="r4-bg"><video id="r4-g4v" class="clip r4-vid" src="assets/vid/demarrage.mp4" muted playsinline data-start="5.663" data-duration="0.982" data-media-start="0" data-track-index="34"></video></div><div id="r4-g5" class="r4-bg"><video id="r4-g5v" class="clip r4-vid" src="assets/vid/tunnel.mp4" muted playsinline data-start="6.595" data-duration="1.455" data-media-start="0" data-track-index="35"></video></div><div class="r4-veil"></div>
     </div></div></div>
     <div id="r4-hud" class="r4-cam r4-hudcam">
       <div class="r4-title" id="r4-i0" style="top:330px;font-size:96px;"><span class="r4-tline" id="r4-i0-0">KTM FAIT DES MOTOS<i class="r4-stilt"><i class="r4-stk" id="r4-i0-s"></i></i></span></div><div class="r4-title" id="r4-i1" style="top:330px;font-size:92px;"><span class="r4-tline" id="r4-i1-0">LEUR PREMIÈRE VOITURE<i class="r4-stilt"><i class="r4-stk" id="r4-i1-s"></i></i></span></div><div id="r4-i2" class="r4-gkick" style="top:1040px;font-size:56px;">MONOCOQUE CARBONE</div><div id="r4-i3" class="r4-gbig" style="top:820px;font-size:180px;">790 KG</div><div id="r4-i4" class="r4-gbig" style="top:820px;font-size:150px;">0-100 : 3,9 S</div>
@@ -223,10 +223,12 @@
       }
 
       var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }
-      bgcut("g0", 0, (Math.max(0.02, at("carbone", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
-      bgcut("g1", Math.max(0.02, at("carbone", 1) + (-0.1)), (Math.max(0.02, at("790", 1) + (-0.1))) - (Math.max(0.02, at("carbone", 1) + (-0.1))), 1.14, 1.0, 30);
-      bgcut("g2", Math.max(0.02, at("790", 1) + (-0.1)), (Math.max(0.02, at("zéro", 1) + (-0.1))) - (Math.max(0.02, at("790", 1) + (-0.1))), 1.0, 1.12, -30);
-      bgcut("g3", Math.max(0.02, at("zéro", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("zéro", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g0", 0, (Math.max(0.02, at("première", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
+      bgcut("g1", Math.max(0.02, at("première", 1) + (-0.1)), (Math.max(0.02, at("carbone", 1) + (-0.1))) - (Math.max(0.02, at("première", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g2", Math.max(0.02, at("carbone", 1) + (-0.1)), (Math.max(0.02, at("790", 1) + (-0.1))) - (Math.max(0.02, at("carbone", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g3", Math.max(0.02, at("790", 1) + (-0.1)), (Math.max(0.02, at("zéro", 1) + (-0.1))) - (Math.max(0.02, at("790", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g4", Math.max(0.02, at("zéro", 1) + (-0.1)), (Math.max(0.02, at("39", 1) + (-0.1))) - (Math.max(0.02, at("zéro", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g5", Math.max(0.02, at("39", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("39", 1) + (-0.1))), 1.14, 1.0, 30);
       slot("t", "i0", Math.max(0.02, at("motos", 1) + (-0.12)));
       slam("i0-0", Math.max(0.02, at("motos", 1) + (-0.12)) + 0.0);
       stroke("i0", Math.max(0.02, at("motos", 1) + (-0.12)) + 0.34);
