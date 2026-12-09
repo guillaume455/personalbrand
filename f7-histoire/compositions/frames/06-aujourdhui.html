@@ -146,7 +146,7 @@
       <div class="r6-grain"></div>
     </div>
     <div id="r6-push" class="r6-cam"><div id="r6-shk" class="r6-cam"><div id="r6-cran" class="r6-cam">
-      <div id="r6-g0" class="r6-bg"><img src="assets/img/h-fauteuil.jpg" style="object-position:50% 50%"></div><div id="r6-g1" class="r6-bg"><img src="assets/img/h-couloir.jpg" style="object-position:50% 50%"></div><div id="r6-g2" class="r6-bg"><img src="assets/img/h-ibiza.jpg" style="object-position:50% 50%"></div><div id="r6-g3" class="r6-bg"><img src="assets/img/h-karting.jpg" style="object-position:50% 50%"></div><div id="r6-g4" class="r6-bg"><img src="assets/img/h-trophees.jpg" style="object-position:50% 50%"></div><div class="r6-veil"></div>
+      <div id="r6-g0" class="r6-bg"><img src="assets/img/h-fauteuil.jpg" style="object-position:50% 50%"></div><div id="r6-g1" class="r6-bg"><img src="assets/img/h-couloir.jpg" style="object-position:50% 50%"></div><div id="r6-g2" class="r6-bg"><img src="assets/img/h-karting.jpg" style="object-position:50% 50%"></div><div id="r6-g3" class="r6-bg"><video id="r6-g3v" class="clip r6-vid" src="assets/vid/aerien-parking.mp4" muted playsinline data-start="4.147" data-duration="2.003" data-media-start="0" data-track-index="33"></video></div><div class="r6-veil"></div>
     </div></div></div>
     <div id="r6-hud" class="r6-cam r6-hudcam">
       <div class="r6-title" id="r6-i0" style="top:200px;font-size:104px;"><span class="r6-tline" id="r6-i0-0">MÊME</span><br><span class="r6-tline" id="r6-i0-1">MÉTHODE<i class="r6-stilt"><i class="r6-stk" id="r6-i0-s"></i></i></span></div><i class="r6-fl" id="r6-fl"></i><div id="r6-yr"><span id="r6-yv">2010</span></div><div class="r6-num" id="r6-n1" style="top:190px">+<span id="r6-v1">0</span> <small>AGENCES</small></div><div class="r6-num" id="r6-n2" style="top:306px;font-size:78px"><span id="r6-v2">0</span> <small>VOITURES / AN</small></div>
@@ -292,9 +292,8 @@
       var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }
       bgcut("g0", 0, (Math.max(0.02, at("méthode", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
       bgcut("g1", Math.max(0.02, at("méthode", 1) + (-0.1)), (Math.max(0.02, at("maintenant", 1) + (-0.1))) - (Math.max(0.02, at("méthode", 1) + (-0.1))), 1.14, 1.0, 30);
-      bgcut("g2", Math.max(0.02, at("maintenant", 1) + (-0.1)), (Math.max(0.02, at("100", 1) + (-0.1))) - (Math.max(0.02, at("maintenant", 1) + (-0.1))), 1.0, 1.12, -30);
-      bgcut("g3", Math.max(0.02, at("100", 1) + (-0.1)), (Math.max(0.02, at("vendues", 1) + (-0.1))) - (Math.max(0.02, at("100", 1) + (-0.1))), 1.14, 1.0, 30);
-      bgcut("g4", Math.max(0.02, at("vendues", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("vendues", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g2", Math.max(0.02, at("maintenant", 1) + (-0.1)), (Math.max(0.02, at("10000", 1) + (-0.1))) - (Math.max(0.02, at("maintenant", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g3", Math.max(0.02, at("10000", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("10000", 1) + (-0.1))), 1.14, 1.0, 30);
       slot("t", "i0", Math.max(0.02, at("changé", 1) + (-0.12)));
       slam("i0-0", Math.max(0.02, at("changé", 1) + (-0.12)) + 0.0);
       slam("i0-1", Math.max(0.02, at("changé", 1) + (-0.12)) + 0.14);

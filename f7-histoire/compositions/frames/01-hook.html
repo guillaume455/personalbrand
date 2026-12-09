@@ -146,7 +146,7 @@
       <div class="r1-grain"></div>
     </div>
     <div id="r1-push" class="r1-cam"><div id="r1-shk" class="r1-cam"><div id="r1-cran" class="r1-cam">
-      <div id="r1-g0" class="r1-bg"><img src="assets/img/h-casquette.jpg" style="object-position:50% 50%"></div><div id="r1-g1" class="r1-bg"><img src="assets/img/h-ibiza.jpg" style="object-position:50% 50%"></div><div id="r1-g2" class="r1-bg"><img src="assets/img/h-karting.jpg" style="object-position:50% 50%"></div><div id="r1-g3" class="r1-bg"><img src="assets/img/h-trophees.jpg" style="object-position:50% 50%"></div><div id="r1-g4" class="r1-bg"><img src="assets/img/h-fauteuil.jpg" style="object-position:50% 50%"></div><div class="r1-veil"></div>
+      <div id="r1-g0" class="r1-bg"><img src="assets/img/h-casquette.jpg" style="object-position:50% 50%"></div><div id="r1-g1" class="r1-bg"><img src="assets/img/h-ibiza.jpg" style="object-position:50% 50%"></div><div id="r1-g2" class="r1-bg"><img src="assets/img/h-trophees.jpg" style="object-position:50% 50%"></div><div class="r1-veil"></div>
     </div></div></div>
     <div id="r1-hud" class="r1-cam r1-hudcam">
       <div class="r1-title" id="r1-i0" style="top:230px;font-size:92px;"><span class="r1-tline" id="r1-i0-0">PAS EN ACHETANT</span><br><span class="r1-tline" id="r1-i0-1">DES VOITURES<i class="r1-stilt"><i class="r1-stk" id="r1-i0-s"></i></i></span></div><div class="r1-title" id="r1-i1" style="top:230px;font-size:92px;"><span class="r1-tline" id="r1-i1-0">EN VENDANT</span><br><span class="r1-tline" id="r1-i1-1">CELLES DES AUTRES<i class="r1-stilt"><i class="r1-stk" id="r1-i1-s"></i></i></span></div><i class="r1-fl" id="r1-fl"></i>
@@ -286,11 +286,9 @@
       }
 
       var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }
-      bgcut("g0", 0, (Math.max(0.02, at("voitures", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
-      bgcut("g1", Math.max(0.02, at("voitures", 1) + (-0.1)), (Math.max(0.02, at("vivre", 1) + (-0.1))) - (Math.max(0.02, at("voitures", 1) + (-0.1))), 1.14, 1.0, 30);
-      bgcut("g2", Math.max(0.02, at("vivre", 1) + (-0.1)), (Math.max(0.02, at("vendant", 1) + (-0.1))) - (Math.max(0.02, at("vivre", 1) + (-0.1))), 1.0, 1.12, -30);
-      bgcut("g3", Math.max(0.02, at("vendant", 1) + (-0.1)), (Math.max(0.02, at("autres", 1) + (-0.1))) - (Math.max(0.02, at("vendant", 1) + (-0.1))), 1.14, 1.0, 30);
-      bgcut("g4", Math.max(0.02, at("autres", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("autres", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g0", 0, (Math.max(0.02, at("vivre", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
+      bgcut("g1", Math.max(0.02, at("vivre", 1) + (-0.1)), (Math.max(0.02, at("vendant", 1) + (-0.1))) - (Math.max(0.02, at("vivre", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g2", Math.max(0.02, at("vendant", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("vendant", 1) + (-0.1))), 1.0, 1.12, -30);
       slot("t", "i0", 0);
       tl.set($("i0-0"), { opacity: 1 }, 0); tl.fromTo($("i0-0"), { scale: 1.12 }, { scale: 1, duration: 0.45, ease: "expo.out", immediateRender: true }, 0);
       tl.set($("i0-1"), { opacity: 1 }, 0); tl.fromTo($("i0-1"), { scale: 1.12 }, { scale: 1, duration: 0.45, ease: "expo.out", immediateRender: true }, 0);
