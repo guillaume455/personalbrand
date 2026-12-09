@@ -1,0 +1,66 @@
+{
+ "provisional": false,
+ "total": 53.3,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Accroche",
+   "start": 0.0,
+   "end": 5.867,
+   "dur": 5.867,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "Il y a trois moteurs avec lesquels je ne prends aucun risque. Et pourtant, il y en a des milliers sur les sites d'annonces."
+  },
+  {
+   "n": 2,
+   "id": "02-puretech",
+   "name": "1 : PureTech",
+   "start": 5.867,
+   "end": 18.033,
+   "dur": 12.166,
+   "src": "compositions/frames/02-puretech.html",
+   "vo": "Numéro un : le 1.2 PureTech à courroie. Sa courroie de distribution baigne dans l'huile et peut se désagréger prématurément. Mes deux réflexes : vérifier l'état de la distribution et l'historique des vidanges."
+  },
+  {
+   "n": 3,
+   "id": "03-n47",
+   "name": "2 : BMW N47",
+   "start": 18.033,
+   "end": 29.967,
+   "dur": 11.934,
+   "src": "compositions/frames/03-n47.html",
+   "vo": "Numéro deux : le diesel BMW N47. Sa chaîne de distribution est située à l'arrière du moteur. En cas de casse, la facture peut atteindre plusieurs milliers d'euros. Je vérifie systématiquement son historique de distribution."
+  },
+  {
+   "n": 4,
+   "id": "04-tsi",
+   "name": "3 : TSI à chaîne",
+   "start": 29.967,
+   "end": 40.8,
+   "dur": 10.833,
+   "src": "compositions/frames/04-tsi.html",
+   "vo": "Numéro trois : les anciens 1.2 et 1.4 TSI à chaîne. Leur chaîne de distribution peut s'allonger. Mon réflexe ? Toujours démarrer le moteur à froid. Un bruit métallique pendant quelques secondes ? Méfiance."
+  },
+  {
+   "n": 5,
+   "id": "05-lecon",
+   "name": "La leçon",
+   "start": 40.8,
+   "end": 49.933,
+   "dur": 9.133,
+   "src": "compositions/frames/05-lecon.html",
+   "vo": "Le problème, ce n'est pas forcément de vendre ces voitures. C'est de les vendre sans connaître leurs faiblesses. Parce que dans l'automobile, c'est souvent ce que tu ne vérifies pas qui te coûte le plus cher."
+  },
+  {
+   "n": 6,
+   "id": "06-fin",
+   "name": "Commentaire",
+   "start": 49.933,
+   "end": 53.3,
+   "dur": 3.367,
+   "src": "compositions/frames/06-fin.html",
+   "vo": "Et toi, tu en as déjà eu un ? Dis-le en commentaire."
+  }
+ ]
+}
