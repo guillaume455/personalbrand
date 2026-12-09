@@ -84,6 +84,10 @@ def gen(sp):
                 else:
                     js += f'      pre("{iid}", {{ opacity: 0, y: 24 }}); go("{iid}", {{ opacity: 1, y: 0 }}, {t}, 0.22, "expo.out");\n'
         sfx = list(sp.get("sfx", []))
-        return BG_CSS + BIG_CSS + GEN_CSS, st, hud, js, (540, 900), sfx
+        xcss = ""
+        if "extra" in sp:   # custom drawn elements of this scene: (css, hud html, js), with § for the frame prefix
+            xcss, xhud, xjs = sp["extra"]
+            hud += xhud; js += xjs
+        return BG_CSS + BIG_CSS + GEN_CSS + xcss, st, hud, js, (540, 900), sfx
     mk.__name__ = "gen_" + sp["id"]
     return mk

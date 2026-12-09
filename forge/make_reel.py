@@ -41,7 +41,7 @@ sc = "SCENES = [\n" + "".join(f' dict(id="{s["id"]}", name="{s["name"]}", window
 b = b[:a] + sc + b[z:]
 b = re.sub(r"SPOKEN_SYL = \{[^}]*\}", lambda m: "SPOKEN_SYL = " + repr(dict(S.SPOKEN_SYL, guillaumeherbin=4)), b)
 gen = open("forge/gen_scene.py").read()
-specs = "GEN_SPECS = " + repr([{k: v for k, v in s.items() if k in ("id", "shots", "items", "sfx", "kind")} for s in S.SCENES]) + "\n"
+specs = "GEN_SPECS = " + repr([{k: v for k, v in s.items() if k in ("id", "shots", "items", "sfx", "kind", "extra")} for s in S.SCENES]) + "\n"
 builders = ("BUILDERS = [scene_07 if s.get('kind') == 'sig' else scene_08 if s.get('kind') == 'end' else gen(s) for s in GEN_SPECS]\n")
 b = re.sub(r"BUILDERS = \[[^\]]*\]\n", lambda m: gen + "\n\n" + specs + builders, b)
 open(f"{proj}/build.py", "w").write(b)
