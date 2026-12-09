@@ -78,3 +78,4 @@ f*-*/assets/img/moteur-rue.jpg
 # musiques des reels FORGE (licences Pixabay / Envato) : jamais versionnées, forge/remix.sh les pose
 f*-*/assets/music/
 f*-*/cover/*.jpg
+f*-*/cover/*.png
