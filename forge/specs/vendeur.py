@@ -178,7 +178,7 @@ S6_JS = """
 """
 
 FL = '<i class="§fl" id="§fl"></i>'
-END_W = ["Le kit est", "en *bio*."] if UP else ["Le kit est", "juste en *dessous*."]
+END_W = ["Le kit est", "disponible en *bio*."] if UP else ["Le kit est", "juste en *dessous*."]
 TYPE = ("typing", None, 0, 0.0, .18)
 SCENES = [
  dict(id="01-hook", name="Accroche", window=(0, 5), sfx=HOOK,
