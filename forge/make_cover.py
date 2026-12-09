@@ -25,13 +25,14 @@ COVERS = {  # project: (title lines, key word underlined in bronze, subtitle, ph
     "f4-vendeur": (["NE JAMAIS", "ÉCRIRE ÇA", "À UN VENDEUR"], "VENDEUR", "LES 3 ERREURS QUI TUENT L'APPEL", "banque/forge/tel-noir.jpg", "50% 50%"),
     "f5-questions": (["3 QUESTIONS", "AVANT DE VENDRE", "LA VOITURE", "D'UN AUTRE"], "AUTRE", "LA DERNIÈRE CHANGE TOUT", "banque/forge/deux-cles.jpg", "50% 50%"),
     "f6-moteurs": (["3 MOTEURS", "AVEC LESQUELS", "JE NE PRENDS", "AUCUN RISQUE"], "RISQUE", "TU EN AS DÉJÀ EU UN ?", "banque/covers/pt308-cc0.jpg", "40% 50%"),
+    "f7-histoire": (["21 ANS,", "3 000 €", "ET ZÉRO STOCK"], "STOCK", "16 ANS APRÈS : +100 AGENCES", "banque/covers/histoire-casquette.jpg", "50% 50%", "grayscale(.25) brightness(.82) contrast(1.05)"),
     "chiffres": (["LE MARCHÉ", "DE L'OCCASION", "EN 5 CHIFFRES"], "CHIFFRES", "SOURCES 2025", "banque/covers/aerien-parking.jpg", "50% 50%"),
 }
 CHROME = "/opt/pw-browsers/chromium_headless_shell"
 HTML = """<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face {{ font-family: "T"; src: url("FUJECKA-ExtraBold.ttf"); }} @font-face {{ font-family: "U"; src: url("FUJECKA-Bold.ttf"); }}
 html,body{{margin:0;background:#0A0A0A}} #c{{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0A0A0A}}
-#p{{position:absolute;inset:0;background:url("{img}") {pos}/cover no-repeat;filter:grayscale(.85) brightness(.55) contrast(1.05)}}
+#p{{position:absolute;inset:0;background:url("{img}") {pos}/cover no-repeat;filter:{flt}}}
 #g{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.25) 30%,rgba(10,10,10,.35) 55%,rgba(10,10,10,.92) 82%,#0A0A0A 100%)}}
 #t{{position:absolute;left:0;top:520px;width:1080px;text-align:center;color:#F8F6F3;font:{size}px/1.05 "T";text-shadow:0 6px 30px rgba(0,0,0,.6)}}
 #k{{position:relative;display:inline-block}} #k i{{position:absolute;left:-3%;right:-3%;bottom:-.06em;height:.09em;background:#8B7355;border-radius:99px}}
@@ -42,7 +43,7 @@ html,body{{margin:0;background:#0A0A0A}} #c{{position:relative;width:1080px;heig
 <div id="t">{title}</div><div id="rule"></div><div id="s">{sub}</div>
 <img class="logo" src="forge-entete-fond-sombre.svg"></div></body></html>"""
 
-for name, (lines, key, sub, img, pos) in COVERS.items():
+for name, (lines, key, sub, img, pos, *flt) in COVERS.items():
     if len(sys.argv) > 1 and name not in sys.argv[1:]:
         continue
     d = os.path.join(ROOT, name if "-" in name else f"f-{name}", "cover")
@@ -53,7 +54,7 @@ for name, (lines, key, sub, img, pos) in COVERS.items():
     shutil.copy(os.path.join(ROOT, img), os.path.join(d, "photo.jpg"))
     html_lines = [l.replace(key, f'<span id="k">{key}<i></i></span>', 1) for l in lines]
     size = 128 if max(len(l) for l in lines) <= 11 else 112
-    open(os.path.join(d, "cover.html"), "w").write(HTML.format(img="photo.jpg", pos=pos, size=size, title="<br>".join(html_lines), sub=sub))
+    open(os.path.join(d, "cover.html"), "w").write(HTML.format(img="photo.jpg", pos=pos, size=size, title="<br>".join(html_lines), sub=sub, flt=flt[0] if flt else "grayscale(.85) brightness(.55) contrast(1.05)"))
     out = os.path.join(d, f"cover-{name}-forge.png")
     subprocess.run([CHROME, "--no-sandbox", "--allow-file-access-from-files", "--hide-scrollbars", "--window-size=1080,1920",
                     "--virtual-time-budget=3000", f"--screenshot={out}", "file://" + os.path.join(d, "cover.html")],

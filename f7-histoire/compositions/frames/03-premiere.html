@@ -1,0 +1,328 @@
+<template>
+  <style>
+    @font-face { font-family: "Fujecka Titre"; src: url("assets/fonts/charte/FUJECKA-ExtraBold.ttf") format("truetype"); font-weight: 100 900; }
+    @font-face { font-family: "Fujecka Texte"; src: url("assets/fonts/charte/FUJECKA-Bold.ttf") format("truetype"); font-weight: 100 900; }
+    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #F8F6F3;
+      font-family: "Fujecka Texte", sans-serif; -webkit-font-smoothing: antialiased; }
+    .r3-ground { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #0A0A0A; overflow: hidden; }
+    .r3-halo { position: absolute; width: 1200px; height: 1200px; margin: -600px 0 0 -600px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(139,115,85,0.15) 0%, rgba(139,115,85,0.09) 38%, rgba(139,115,85,0.03) 70%, rgba(139,115,85,0) 100%); }
+    .r3-grain { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0.04; mix-blend-mode: screen; pointer-events: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
+      background-size: 240px 240px; }
+    .r3-cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 900px; }
+    .r3-hudcam { transform-origin: 540px 600px; }
+    .r3-abs { position: absolute; }
+
+    /* title: Anton caps, white, centred (title zone y 260-640), orange stroke drawn under the last line */
+    .r3-title { position: absolute; left: 60px; width: 960px; text-align: center; font-family: "Fujecka Titre", sans-serif; line-height: 1.2;
+      text-transform: uppercase; color: #F8F6F3; white-space: nowrap; }
+    .r3-tline { position: relative; display: inline-block; opacity: 0; }
+    .r3-stilt { position: absolute; left: -0.078em; right: -0.078em; bottom: -0.02em; height: 0.11em; display: block;
+      transform: rotate(-1.5deg); transform-origin: 0 50%; }
+    .r3-stk { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; background: #8B7355;
+      border-radius: 999px; clip-path: polygon(0 0, 100% 32%, 100% 68%, 0 100%); transform-origin: 0 50%; transform: scaleX(0); }
+
+    /* cash-register counter: one rolling column per digit */
+    .r3-odo { display: inline-block; white-space: nowrap; line-height: 1.15em; height: 1.15em; vertical-align: top; }
+    .r3-oc { display: inline-block; height: 1.15em; overflow: hidden; vertical-align: top; }
+    .r3-ocol { display: block; }
+    .r3-ocol span { display: block; height: 1.15em; line-height: 1.15em; text-align: center; }
+    .r3-os { display: inline-block; height: 1.15em; line-height: 1.15em; vertical-align: top; }
+
+    /* the stage: two buyers, the car between them */
+    .r3-floor { position: absolute; left: 40px; top: 1081px; width: 960px; height: 3px;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.14) 20%, rgba(255,255,255,0.14) 80%, rgba(255,255,255,0)); }
+    .r3-person { position: absolute; transform-origin: 50% 100%; }
+    .r3-pl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+    .r3-pgrey { fill: #2b2b2b; }
+    .r3-pwhite { fill: #F8F6F3; opacity: 0; }
+    .r3-porange { fill: #8B7355; opacity: 0; }
+    .r3-glow { position: absolute; width: 420px; height: 420px; border-radius: 50%; opacity: 0;
+      background: radial-gradient(closest-side, rgba(139,115,85,0.55), rgba(139,115,85,0.18) 55%, rgba(139,115,85,0)); }
+    .r3-car { position: absolute; transform-origin: 50% 100%; }
+    .r3-car svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; fill: none;
+      stroke-linecap: round; stroke-linejoin: round; }
+
+    /* subtitles: the voice word by word in the band y 1260-1440, the key word turns orange */
+    .r3-sub { position: absolute; left: 0; top: 1260px; width: 1080px; height: 180px; pointer-events: none; }
+    .r3-chunk { position: absolute; left: 40px; top: 55px; width: 1000px; text-align: center; white-space: nowrap;
+      font: 700 76px/90px "Fujecka Texte", sans-serif; color: #F8F6F3; text-shadow: 0 3px 18px rgba(0,0,0,0.7); }
+    .r3-w { display: inline-block; opacity: 0; }
+
+    .r3-bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; opacity: 0; }
+    .r3-bg img, .r3-bg .r3-spr { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) brightness(0.62) contrast(1.06); }
+    .r3-spr { background-repeat: no-repeat; background-size: 800% 600%; }
+    .r3-veil { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none;
+      background: linear-gradient(rgba(10,10,10,0.82) 0%, rgba(10,10,10,0.35) 30%, rgba(10,10,10,0.1) 48%, rgba(10,10,10,0.55) 64%, rgba(10,10,10,0.9) 82%, #0A0A0A 100%); }
+
+    .r3-big { position: absolute; left: 40px; width: 1000px; text-align: center; font: 150px/1.02 "Fujecka Titre", sans-serif; color: #F8F6F3;
+      text-shadow: 0 6px 30px rgba(0,0,0,0.6); }
+    .r3-strk { position: relative; display: inline-block; }
+    .r3-strk i { position: absolute; left: -4%; right: -4%; top: 46%; height: 0.11em; background: #8B7355; border-radius: 999px;
+      transform-origin: 0 50%; transform: scaleX(0); display: block; }
+
+    .r3-gbig { position: absolute; left: 30px; width: 1020px; text-align: center; font: 170px/1.02 "Fujecka Titre", sans-serif; color: #F8F6F3;
+      text-shadow: 0 8px 40px rgba(0,0,0,0.7); opacity: 0; white-space: nowrap; }
+    .r3-gkick { position: absolute; left: 40px; width: 1000px; text-align: center; font: 58px/1.1 "Fujecka Titre", sans-serif; color: #F8F6F3;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.8); opacity: 0; }
+    .r3-gst { position: absolute; left: 0; width: 1080px; text-align: center; opacity: 0; }
+    .r3-gst span { display: inline-block; padding: 14px 32px; border: 6px solid #8B7355; border-radius: 10px; background: rgba(10,10,10,0.88);
+      font: 70px/1.05 "Fujecka Titre", sans-serif; color: #F8F6F3; transform: rotate(-5deg); }
+    .r3-gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 "Fujecka Texte", sans-serif; color: #F8F6F3; opacity: 0;
+      letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
+    .r3-title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .r3-vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
+
+    #r3-ground { background: radial-gradient(ellipse 130% 75% at 50% 40%, #3b3229 0%, #221d18 48%, #100e0d 100%) !important; }
+    .r3-num { position: absolute; left: 0; width: 1080px; text-align: center; font: 220px/1 "Fujecka Titre", sans-serif; color: #F8F6F3; opacity: 0; }
+    .r3-bw { position: absolute; left: 100px; width: 880px; opacity: 0; }
+    .r3-bh { display: flex; align-items: center; gap: 18px; margin: 0 0 16px 8px; font: 36px/1 "Fujecka Texte", sans-serif; color: #F8F6F3; }
+    .r3-bh i { display: inline-block; width: 58px; height: 58px; border-radius: 50%; border: 3px solid #F8F6F3; }
+    .r3-bh b { font-weight: inherit; padding: 2px 8px; border-radius: 8px; }
+    .r3-bub { position: relative; background: #F8F6F3; color: #0A0A0A; border-radius: 34px 34px 34px 8px; padding: 30px 38px;
+      font: 56px/1.28 "Fujecka Texte", sans-serif; box-shadow: 0 24px 70px rgba(0,0,0,0.5); overflow: hidden; }
+    .r3-ch { opacity: 0; }
+    .r3-hl { border-radius: 8px; padding: 0 4px; }
+    .r3-sk { position: absolute; left: -20px; right: -20px; top: 50%; height: 12px; margin-top: -6px; background: #8B7355;
+      border-radius: 8px; transform-origin: 0 50%; transform: rotate(-3deg) scaleX(0); }
+    .r3-xt { position: absolute; left: 30px; width: 1020px; text-align: center; font: 92px/1.06 "Fujecka Titre", sans-serif; color: #F8F6F3;
+      opacity: 0; text-shadow: 0 6px 30px rgba(0,0,0,0.6); }
+    .r3-fl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #F8F6F3; opacity: 0; pointer-events: none; }
+    .r3-vu { margin: 14px 12px 0 0; text-align: right; font: 34px/1 "Fujecka Texte", sans-serif; color: #F8F6F3; opacity: 0; letter-spacing: 0.04em; }
+    .r3-bg img, .r3-vid { filter: saturate(0.9) brightness(0.86) contrast(1.05) !important; }
+    .r3-veil { background: linear-gradient(rgba(10,10,10,0.6) 0%, rgba(10,10,10,0.22) 28%, rgba(10,10,10,0.18) 55%, rgba(10,10,10,0.5) 74%, rgba(10,10,10,0.82) 100%) !important; }
+    .r3-ico { position: absolute; left: 470px; width: 140px; height: 140px; overflow: visible; fill: none; stroke-linecap: round;
+      stroke-linejoin: round; stroke-width: 11; opacity: 0; }
+
+    .r3-cnt { position: absolute; left: 0; top: 236px; width: 1080px; text-align: center; font: 60px/1 "Fujecka Titre", sans-serif; color: #F8F6F3;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.7); }
+    .r3-trk { position: absolute; left: 290px; top: 316px; width: 500px; height: 10px; border-radius: 6px; background: rgba(248,246,243,0.22); overflow: hidden; }
+    .r3-trk i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #8B7355; transform-origin: 0 50%; }
+    .r3-card { position: absolute; left: 80px; width: 920px; box-sizing: border-box; background: #F8F6F3; color: #0A0A0A; border-radius: 36px;
+      padding: 38px 40px 38px 190px; font: 66px/1.04 "Fujecka Titre", sans-serif; box-shadow: 0 26px 80px rgba(0,0,0,0.55); opacity: 0; }
+    .r3-card svg { position: absolute; left: 40px; top: 50%; width: 120px; height: 120px; margin-top: -60px; fill: none; stroke: #0A0A0A;
+      stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+    .r3-big { padding: 50px 46px 50px 200px; font-size: 76px; border: 8px solid #8B7355; }
+    .r3-li { position: absolute; width: 120px; height: 120px; overflow: visible; fill: none; stroke: #F8F6F3; stroke-width: 8;
+      stroke-linecap: round; stroke-linejoin: round; opacity: 0; filter: drop-shadow(0 4px 14px rgba(0,0,0,0.7)); }
+    .r3-qm { position: absolute; left: 0; top: 990px; width: 1080px; text-align: center; font: 210px/1 "Fujecka Titre", sans-serif; color: #8B7355; opacity: 0;
+      text-shadow: 0 6px 30px rgba(0,0,0,0.6); }
+    .r3-row { position: absolute; left: 90px; width: 900px; height: 110px; border-radius: 24px; background: rgba(10,10,10,0.72);
+      border: 2px solid rgba(248,246,243,0.18); opacity: 0; }
+    .r3-row svg.r3-ri { position: absolute; left: 26px; top: 15px; width: 80px; height: 80px; fill: none; stroke: #F8F6F3; stroke-width: 9;
+      stroke-linecap: round; stroke-linejoin: round; }
+    .r3-row b { position: absolute; left: 136px; top: 0; line-height: 110px; font: 50px/110px "Fujecka Titre", sans-serif; color: #F8F6F3; font-weight: inherit; }
+    .r3-row .r3-bx { position: absolute; right: 24px; top: 20px; width: 70px; height: 70px; border: 5px solid #F8F6F3; border-radius: 14px; box-sizing: border-box; }
+    .r3-row .r3-bx i { position: absolute; inset: -5px; border-radius: 14px; background: #8B7355; opacity: 0; }
+    .r3-row .r3-bx svg { position: absolute; left: 4px; top: 4px; width: 52px; height: 52px; fill: none; stroke: #F8F6F3; stroke-width: 9;
+      stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+    .r3-tag { position: absolute; top: 880px; width: 440px; box-sizing: border-box; padding: 26px 20px; text-align: center; border: 5px solid #8B7355;
+      border-radius: 22px; background: rgba(10,10,10,0.84); font: 50px/1.08 "Fujecka Titre", sans-serif; color: #F8F6F3; opacity: 0; }
+
+    .r3-bg img, .r3-vid { filter: saturate(1.0) brightness(1.0) contrast(1.03) !important; }
+
+    #r3-yr { position: absolute; left: 0; top: 214px; width: 1080px; text-align: center; opacity: 0; }
+    #r3-yr span { display: inline-block; padding: 6px 40px 2px; border: 8px solid #8B7355; border-radius: 14px; background: rgba(10,10,10,0.86);
+      font: 150px/1.02 "Fujecka Titre", sans-serif; color: #F8F6F3; transform: rotate(-4deg); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .r3-chip { position: absolute; top: 440px; width: 300px; box-sizing: border-box; padding: 18px 10px; text-align: center; border-radius: 20px;
+      background: #F8F6F3; color: #0A0A0A; font: 58px/1 "Fujecka Titre", sans-serif; box-shadow: 0 16px 50px rgba(0,0,0,0.55); opacity: 0; }
+    .r3-chip.r3-hot { background: #0A0A0A; color: #F8F6F3; border: 6px solid #8B7355; }
+    .r3-num { position: absolute; left: 0; width: 1080px; text-align: center; font: 96px/1 "Fujecka Titre", sans-serif; color: #F8F6F3; opacity: 0;
+      text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .r3-num small { font-size: 0.62em; color: #8B7355; }
+    #r3-dim { position: absolute; inset: 0; background: #0A0A0A; opacity: 0; }
+    #r3-logo { position: absolute; left: 290px; top: 420px; width: 500px; opacity: 0; }
+    #r3-vsa { position: absolute; left: 0; top: 640px; width: 1080px; text-align: center; font: 84px/1.08 "Fujecka Titre", sans-serif; color: #F8F6F3; opacity: 0; }
+    #r3-rl { position: absolute; left: 340px; top: 850px; width: 400px; height: 6px; background: #8B7355; transform: scaleX(0); }
+    #r3-abo { position: absolute; left: 0; top: 900px; width: 1080px; text-align: center; font: 130px/1 "Fujecka Titre", sans-serif; color: #8B7355; opacity: 0; }
+    #r3-arr { position: absolute; left: 490px; top: 1060px; width: 100px; height: 120px; overflow: visible; fill: none; stroke: #F8F6F3; stroke-width: 10;
+      stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="03-premiere" data-width="1080" data-height="1920" data-duration="7.533">
+    <div id="r3-ground" class="clip r3-ground" data-start="0" data-duration="7.533" data-track-index="0">
+      <div id="r3-halo" class="r3-halo" style="left:540px;top:900px"></div>
+      <div class="r3-grain"></div>
+    </div>
+    <div id="r3-push" class="r3-cam"><div id="r3-shk" class="r3-cam"><div id="r3-cran" class="r3-cam">
+      <div id="r3-g0" class="r3-bg"><img src="assets/img/h-vide.jpg" style="object-position:50% 50%"></div><div id="r3-g1" class="r3-bg"><img src="assets/img/h-parking.jpg" style="object-position:50% 50%"></div><div id="r3-g2" class="r3-bg"><img src="assets/img/h-mathieu.jpg" style="object-position:50% 50%"></div><div id="r3-g3" class="r3-bg"><img src="assets/img/h-bureau.jpg" style="object-position:50% 50%"></div><div id="r3-g4" class="r3-bg"><img src="assets/img/h-selfie.jpg" style="object-position:50% 50%"></div><div class="r3-veil"></div>
+    </div></div></div>
+    <div id="r3-hud" class="r3-cam r3-hudcam">
+      <div class="r3-title" id="r3-i0" style="top:220px;font-size:80px;"><span class="r3-tline" id="r3-i0-0">3 000 €</span><br><span class="r3-tline" id="r3-i0-1">= PAS BEAUCOUP</span><br><span class="r3-tline" id="r3-i0-2">DE VOITURES<i class="r3-stilt"><i class="r3-stk" id="r3-i0-s"></i></i></span></div><div class="r3-title" id="r3-i1" style="top:230px;font-size:92px;"><span class="r3-tline" id="r3-i1-0">PAS VENDUE ?</span><br><span class="r3-tline" id="r3-i1-1">PAS DE DEUXIÈME<i class="r3-stilt"><i class="r3-stk" id="r3-i1-s"></i></i></span></div><i class="r3-fl" id="r3-fl"></i>
+    </div>
+    <div id="r3-sub" class="r3-sub">
+      <div class="r3-chunk sub-chunk" data-out="0.701"><span class="r3-w sub-w" data-cue="0.093">Autant</span> <span class="r3-w sub-w" data-cue="0.365">te</span> <span class="r3-w sub-w" data-cue="0.501">dire</span></div>
+      <div class="r3-chunk sub-chunk" data-out="1.666"><span class="r3-w sub-w" data-cue="0.637">qu'avec</span> <span class="r3-w sub-w sub-key" data-cue="1.046">3 000</span> <span class="r3-w sub-w" data-cue="1.454">euros,</span></div>
+      <div class="r3-chunk sub-chunk" data-out="2.483"><span class="r3-w sub-w" data-cue="1.726">tu</span> <span class="r3-w sub-w" data-cue="1.862">vas</span> <span class="r3-w sub-w" data-cue="1.998">pas</span> <span class="r3-w sub-w" data-cue="2.134">acheter</span></div>
+      <div class="r3-chunk sub-chunk" data-out="3.443"><span class="r3-w sub-w sub-key" data-cue="2.543">beaucoup</span> <span class="r3-w sub-w" data-cue="2.815">de</span> <span class="r3-w sub-w" data-cue="2.951">voitures.</span></div>
+      <div class="r3-chunk sub-chunk" data-out="4.133"><span class="r3-w sub-w" data-cue="3.503">Et</span> <span class="r3-w sub-w sub-key" data-cue="3.686">surtout,</span></div>
+      <div class="r3-chunk sub-chunk" data-out="5.088"><span class="r3-w sub-w" data-cue="4.193">tant</span> <span class="r3-w sub-w" data-cue="4.352">que</span> <span class="r3-w sub-w" data-cue="4.511">t'as</span> <span class="r3-w sub-w" data-cue="4.670">pas</span> <span class="r3-w sub-w" data-cue="4.829">vendu</span></div>
+      <div class="r3-chunk sub-chunk" data-out="6.063"><span class="r3-w sub-w" data-cue="5.148">ta</span> <span class="r3-w sub-w sub-key" data-cue="5.307">première</span> <span class="r3-w sub-w" data-cue="5.625">voiture,</span></div>
+      <div class="r3-chunk sub-chunk" data-out="6.571"><span class="r3-w sub-w" data-cue="6.123">tu</span> <span class="r3-w sub-w" data-cue="6.247">peux</span> <span class="r3-w sub-w" data-cue="6.371">pas</span></div>
+      <div class="r3-chunk sub-chunk" data-out="6.931"><span class="r3-w sub-w" data-cue="6.495">en</span> <span class="r3-w sub-w" data-cue="6.619">acheter</span></div>
+      <div class="r3-chunk sub-chunk"><span class="r3-w sub-w" data-cue="6.991">une</span> <span class="r3-w sub-w sub-key" data-cue="7.115">deuxième.</span></div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script>
+    (function () {
+      var FID = "03-premiere", P = "r3-", DUR = 7.533;
+      // word cues of this scene (local seconds), written by build.py from the voice timings
+      var W = [["autant", 0.093, 0.365], ["te", 0.365, 0.501], ["dire", 0.501, 0.637], ["qu'avec", 0.637, 1.046], ["3000", 1.046, 1.454], ["euros", 1.454, 1.726], ["tu", 1.726, 1.862], ["vas", 1.862, 1.998], ["pas", 1.998, 2.134], ["acheter", 2.134, 2.543], ["beaucoup", 2.543, 2.815], ["de", 2.815, 2.951], ["voitures", 2.951, 3.223], ["et", 3.503, 3.686], ["surtout", 3.686, 4.053], ["tant", 4.193, 4.352], ["que", 4.352, 4.511], ["t'as", 4.511, 4.67], ["pas", 4.67, 4.829], ["vendu", 4.829, 5.148], ["ta", 5.148, 5.307], ["première", 5.307, 5.625], ["voiture", 5.625, 5.943], ["tu", 6.123, 6.247], ["peux", 6.247, 6.371], ["pas", 6.371, 6.495], ["en", 6.495, 6.619], ["acheter", 6.619, 6.991], ["une", 6.991, 7.115], ["deuxième", 7.115, 7.363]];
+
+      var root = document.querySelector('[data-composition-id="' + FID + '"]');
+      function $(id) { var e = root.querySelector("#" + P + id); if (!e) throw new Error(FID + ": #" + P + id + " missing"); return e; }
+      var tl = gsap.timeline({ paused: true });
+      // word cues: at("virement") = local start of that word in this scene, at("même", 2) = its 2nd occurrence
+      function at(w, n) { n = n || 1; var k = 0; for (var i = 0; i < W.length; i++) { if (W[i][0] === w && ++k === n) return W[i][1]; } throw new Error(FID + ": cue " + w + " #" + n); }
+      function atEnd(w, n) { n = n || 1; var k = 0; for (var i = 0; i < W.length; i++) { if (W[i][0] === w && ++k === n) return W[i][2]; } throw new Error(FID + ": cue " + w + " #" + n); }
+      // state-tracked tweens: every tween is a fromTo from the last known value (seek-safe)
+      var S = {};
+      function cur(id) { return S[id] || (S[id] = { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 }); }
+      function init(id, p) { var c = cur(id); for (var k in p) c[k] = p[k]; }
+      function pre(id, p) { init(id, p); tl.set($(id), p, 0); }
+      function go(id, p, t, d, ease) {
+        var c = cur(id), from = {}, to = { duration: d == null ? 0.3 : d, ease: ease || "power3.out", immediateRender: false };
+        for (var k in p) { from[k] = (k in c) ? c[k] : 0; to[k] = p[k]; c[k] = p[k]; }
+        tl.fromTo($(id), from, to, Math.max(0, t));
+      }
+      function slam(id, t, o) {
+        o = o || {}; var c = cur(id);
+        tl.fromTo($(id), { opacity: 0, scale: o.s || 1.25, filter: "blur(10px)" },
+          { opacity: 1, scale: 1, filter: "blur(0px)", duration: o.d || 0.18, ease: "expo.out", immediateRender: false }, Math.max(0, t));
+        c.opacity = 1; c.scale = 1;
+      }
+      function stroke(tid, t) {
+        tl.fromTo($(tid + "-s"), { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, Math.max(0, t));
+      }
+      function draw(id, t, d, ease) {
+        var el = $(id), len = 1000;
+        try { len = Math.ceil(el.getTotalLength()) + 2; } catch (e) {}
+        el.style.strokeDasharray = len; el.style.strokeDashoffset = len;
+        tl.fromTo(el, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: d || 0.3, ease: ease || "power3.out", immediateRender: false }, Math.max(0, t));
+      }
+      function cam(x, y, s, t, d, ease) { go("cran", { x: x, y: y, scale: s }, t, d || 0.45, ease || "power3.inOut"); }
+      function shake(id, t, amp) {
+        var e = $(id), a = amp || 14, k = [a, -a * 0.8, a * 0.55, -a * 0.3, 0];
+        for (var i = 0; i < k.length; i++) tl.fromTo(e, { x: i ? k[i - 1] : 0 }, { x: k[i], duration: 0.045, ease: "sine.inOut", immediateRender: false }, t + i * 0.045);
+      }
+      function wobble(id, t, deg) {
+        var e = $(id), a = deg || 4, k = [a, -a, a * 0.6, -a * 0.4, 0];
+        for (var i = 0; i < k.length; i++) tl.fromTo(e, { rotation: i ? k[i - 1] : 0 }, { rotation: k[i], duration: 0.06, ease: "sine.inOut", immediateRender: false }, t + i * 0.06);
+      }
+      // a buyer's light: grey | white | orange | dim
+      function lit(p, m, t, d) {
+        d = d || 0.3;
+        go(p + "-w", { opacity: m === "white" ? 1 : 0 }, t, d);
+        go(p + "-o", { opacity: m === "orange" ? 1 : 0 }, t, d);
+        go(p + "-glow", { opacity: m === "orange" ? 1 : 0 }, t, d);
+        go(p, { opacity: m === "dim" ? 0.3 : 1 }, t, d);
+      }
+      // cash-register counter: every digit column rolls to its target, the two last spin twice
+      var O = {};
+      function odo(id, t, d, o) {
+        o = o || {}; var el = $(id);
+        var to = (o.to || el.getAttribute("data-to")).replace(/\D/g, "");
+        var cols = el.querySelectorAll(".odo-col"), n = cols.length, st = O[id], i;
+        if (to.length !== n) throw new Error(FID + ": odo " + id + " digits " + to);
+        if (!st) {
+          var fr = (o.from || "").replace(/\D/g, ""); while (fr.length < n) fr = "0" + fr;
+          st = O[id] = { pos: [], op: [] };
+          for (i = 0; i < n; i++) { st.pos[i] = +fr[i]; st.op[i] = 1; tl.set(cols[i], { yPercent: -100 * st.pos[i] / 30 }, 0); }
+        }
+        var lead = true;
+        for (i = 0; i < n; i++) {
+          var a = st.pos[i] % 10, b = +to[i], low = n - i <= 2;
+          var spin = a !== b || (low && o.spinLow !== false);
+          var ib = spin ? b + 10 * (low ? 2 : 1) : a;
+          if (b !== 0) lead = false;
+          if (ib !== a) tl.fromTo(cols[i], { yPercent: -100 * a / 30 }, { yPercent: -100 * ib / 30,
+            duration: d * (0.5 + 0.5 * (i + 1) / n), ease: "power3.out", immediateRender: false }, Math.max(0, t));
+          st.pos[i] = ib;
+          if (o.dimLead) {
+            var op = lead && i < n - 1 ? 0.12 : 1;
+            if (op !== st.op[i]) { tl.fromTo(cols[i].parentNode, { opacity: st.op[i] }, { opacity: op, duration: 0.2, immediateRender: false }, op < 1 ? t + d * 0.7 : t); st.op[i] = op; }
+          }
+        }
+      }
+      // subtitles: each word 1 frame before its cue, the chunk leaves at data-out
+      function subs() {
+        Array.prototype.forEach.call($("sub").querySelectorAll(".sub-chunk"), function (ch) {
+          Array.prototype.forEach.call(ch.querySelectorAll(".sub-w"), function (w) {
+            var t = Math.max(0, parseFloat(w.getAttribute("data-cue")) - 1 / 30);
+            tl.fromTo(w, { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power3.out", immediateRender: false }, t);
+            if (w.classList.contains("sub-key")) tl.fromTo(w, { color: "#F8F6F3" }, { color: "#8B7355", duration: 0.12, ease: "power3.out", immediateRender: false }, t);
+          });
+          var out = ch.getAttribute("data-out");
+          if (out) tl.fromTo(ch, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(6px)", duration: 0.1, ease: "power3.out", immediateRender: false }, parseFloat(out));
+        });
+      }
+
+      tl.fromTo($("push"), { scale: 1 }, { scale: 1 + Math.min(0.012 * DUR, 0.05), duration: DUR, ease: "none" }, 0);
+      tl.fromTo($("hud"), { scale: 1 }, { scale: 1 + 0.005 * DUR, duration: DUR, ease: "none" }, 0);
+
+      // photo burst: hard cuts from one photo to the next (each shown from times[k])
+      function burst(id, times, fade) {
+        var imgs = $(id).querySelectorAll("img");
+        for (var k = 0; k < imgs.length && k < times.length; k++) {
+          tl.set(imgs[k], { opacity: 1 }, Math.max(0, times[k]));
+          if (k > 0) tl.set(imgs[k - 1], { opacity: 0 }, Math.max(0, times[k]) + 0.001);
+        }
+      }
+      // video as a sprite sheet (cols x rows frames, 12 fps), played from t for dur seconds, holding its last frame
+      function sprite(id, t, dur, n, cols, fps) {
+        var el = $(id), rows = Math.ceil(n / cols), step = 1 / (fps || 12), f = 0;
+        for (var x = 0; x * step < dur; x++) {
+          var k = Math.min(f, n - 1), cx = k % cols, cy = Math.floor(k / cols);
+          tl.set(el, { backgroundPosition: (cx * 100 / (cols - 1)) + "% " + (cy * 100 / (rows - 1)) + "%" }, t + x * step);
+          f++;
+        }
+      }
+
+      // cut to a full-frame photo at t (hard cut), with a slow push-in until the next cut
+      var BGS = [];
+      function bgcut(id, t, dur, z0, z1, ox) {
+        tl.set($(id), { opacity: 1 }, Math.max(0, t));
+        BGS.forEach(function (b) { if (b[0] !== id && b[1] < t) tl.set($(b[0]), { opacity: 0 }, Math.max(0, t) + 0.001); });
+        BGS.push([id, t]);
+        tl.fromTo($(id), { scale: z0 || 1.0, x: 0 }, { scale: z1 || 1.12, x: ox || 0, duration: dur, ease: "none", immediateRender: t <= 0 }, Math.max(0, t));
+      }
+
+      var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }
+      bgcut("g0", 0, (Math.max(0.02, at("beaucoup", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
+      bgcut("g1", Math.max(0.02, at("beaucoup", 1) + (-0.1)), (Math.max(0.02, at("surtout", 1) + (-0.1))) - (Math.max(0.02, at("beaucoup", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g2", Math.max(0.02, at("surtout", 1) + (-0.1)), (Math.max(0.02, at("première", 1) + (-0.1))) - (Math.max(0.02, at("surtout", 1) + (-0.1))), 1.0, 1.12, -30);
+      bgcut("g3", Math.max(0.02, at("première", 1) + (-0.1)), (Math.max(0.02, at("deuxième", 1) + (-0.1))) - (Math.max(0.02, at("première", 1) + (-0.1))), 1.14, 1.0, 30);
+      bgcut("g4", Math.max(0.02, at("deuxième", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("deuxième", 1) + (-0.1))), 1.0, 1.12, -30);
+      slot("t", "i0", Math.max(0.02, at("qu'avec", 1) + (-0.12)));
+      slam("i0-0", Math.max(0.02, at("qu'avec", 1) + (-0.12)) + 0.0);
+      slam("i0-1", Math.max(0.02, at("qu'avec", 1) + (-0.12)) + 0.14);
+      slam("i0-2", Math.max(0.02, at("qu'avec", 1) + (-0.12)) + 0.28);
+      stroke("i0", Math.max(0.02, at("qu'avec", 1) + (-0.12)) + 0.6200000000000001);
+      slot("t", "i1", Math.max(0.02, at("surtout", 1) + (-0.12)));
+      slam("i1-0", Math.max(0.02, at("surtout", 1) + (-0.12)) + 0.0);
+      slam("i1-1", Math.max(0.02, at("surtout", 1) + (-0.12)) + 0.14);
+      stroke("i1", Math.max(0.02, at("surtout", 1) + (-0.12)) + 0.48000000000000004);
+
+      function typeIn(id, t0, t1) {
+        var cs = $(id).querySelectorAll(".r3-ch"), n = cs.length;
+        for (var i = 0; i < n; i++) tl.set(cs[i], { opacity: 1 }, Math.max(0, t0 + (t1 - t0) * i / n));
+      }
+      function strikeIn(id, t) {
+        tl.fromTo($(id), { scaleX: 0, rotation: -3 }, { scaleX: 1, rotation: -3, duration: 0.28, ease: "power3.out", immediateRender: false }, Math.max(0, t));
+      }
+      function popIn(id, t, s) { pre(id, { opacity: 0, scale: s || 0.9, y: 30 }); go(id, { opacity: 1, scale: 1, y: 0 }, t, 0.3, "back.out(1.6)"); }
+      function hideAt(id, t) { go(id, { opacity: 0 }, t, 0.15); }
+      function shake(id, t) { tl.fromTo($(id), { x: 0 }, { x: 16, duration: 0.045, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, Math.max(0, t)); }
+      function flash(t) { tl.fromTo($("fl"), { opacity: 0.55 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, Math.max(0, t)); }
+      flash(at("deuxième") - 0.05);
+
+      subs();
+      tl.set({}, {}, DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[FID] = tl;
+    })();
+  </script>
+</template>
