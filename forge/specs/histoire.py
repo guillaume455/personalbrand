@@ -66,7 +66,7 @@ S6_JS = JS + """
       tl.set($("yr"), { opacity: 1 }, 0); tl.fromTo($("yr"), { scale: 1.3 }, { scale: 1, duration: 0.4, ease: "expo.out", immediateRender: true }, 0);
       roll("yv", 2010, 2026, 0.15, 0.9, function (n) { return n; });
       flash(1.05); tl.fromTo($("yr"), { scale: 1 }, { scale: 1.15, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, 1.05);
-      hideAt("yr", at("maintenant") - 0.1);
+      hideAt("yr", at("changé") - 0.2);
       pre("n1", { opacity: 0, y: 30 }); go("n1", { opacity: 1, y: 0 }, at("100") - 0.35, 0.25, "expo.out");
       roll("v1", 0, 100, at("100") - 0.35, 0.5, function (n) { return n; });
       pre("n2", { opacity: 0, y: 30 }); go("n2", { opacity: 1, y: 0 }, at("10000") - 0.35, 0.25, "expo.out");
