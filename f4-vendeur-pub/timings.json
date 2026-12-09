@@ -1,0 +1,66 @@
+{
+ "provisional": true,
+ "total": 38,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Accroche",
+   "start": 0,
+   "end": 5,
+   "dur": 5,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "Ce que tu ne dois surtout pas écrire à un vendeur, si tu veux vendre sa voiture à sa place."
+  },
+  {
+   "n": 2,
+   "id": "02-prix",
+   "name": "Erreur 1 : le prix",
+   "start": 5,
+   "end": 12,
+   "dur": 7,
+   "src": "compositions/frames/02-prix.html",
+   "vo": "Un : un prix. « Elle vaut 9 000 », « je vous en propose 8 500 ». Tu viens de lui donner un chiffre contre lequel négocier, et tu ne verras jamais la voiture."
+  },
+  {
+   "n": 3,
+   "id": "03-prenom",
+   "name": "Erreur 2 : le prénom",
+   "start": 12,
+   "end": 18,
+   "dur": 6,
+   "src": "compositions/frames/03-prenom.html",
+   "vo": "Deux : son prénom, alors que tu ne vois qu'un pseudo. Ça sent le message copié-collé, il ne répond pas."
+  },
+  {
+   "n": 4,
+   "id": "04-pave",
+   "name": "Erreur 3 : le pavé, puis la règle",
+   "start": 18,
+   "end": 26,
+   "dur": 8,
+   "src": "compositions/frames/04-pave.html",
+   "vo": "Trois : un pavé qui explique tout ton service. Ton message a un seul but : obtenir un appel. Le reste se dit au téléphone."
+  },
+  {
+   "n": 5,
+   "id": "05-kit",
+   "name": "Le kit",
+   "start": 26,
+   "end": 33,
+   "dur": 7,
+   "src": "compositions/frames/05-kit.html",
+   "vo": "Si tu veux vendre des voitures sans les acheter, j'ai mis les messages qui obtiennent des appels dans un kit gratuit."
+  },
+  {
+   "n": 6,
+   "id": "06-fin",
+   "name": "Confiance et appel à l'action",
+   "start": 33,
+   "end": 38,
+   "dur": 5,
+   "src": "compositions/frames/06-fin.html",
+   "vo": "Je fais ce métier depuis 2010. Le kit est juste en dessous."
+  }
+ ]
+}
