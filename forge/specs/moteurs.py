@@ -68,7 +68,7 @@ SCENES = [
       items=[T("ANCIENS 1.2 ET 1.4|TSI À CHAÎNE", "tsi", 370, 84), T("LA CHAÎNE|PEUT S'ALLONGER", "s'allonger", 370, 84),
              T("DÉMARRAGE|À FROID", "froid", 600, 120), T("BRUIT MÉTALLIQUE ?", "métallique", 600, 100), T("MÉFIANCE", "méfiance", 370, 120)],
       extra=engine(3),
-      sfx=[("whoosh-short", "trois", 1, -.15, .3), ("click", "froid", 1, 0, .35), ("glitch-1", "métallique", 1, 0, .22), ("impact-bass-2", "méfiance", 1, -.03, .24)]),
+      sfx=[("whoosh-short", "trois", 1, -.15, .3), ("click", "froid", 1, 0, .35), ("impact-bass-2", "méfiance", 1, -.03, .24)]),
  dict(id="05-lecon", name="La leçon", window=(37, 47),
       chunks=["Le *problème*,", "ce n'est pas forcément", "de vendre ces voitures.", "C'est de les vendre", "sans connaître", "leurs *faiblesses*.",
               "Parce que dans l'automobile,", "c'est souvent", "ce que tu ne *vérifies* pas", "qui te coûte", "le plus *cher*."],
