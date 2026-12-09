@@ -1,0 +1,76 @@
+{
+ "provisional": false,
+ "total": 43.833,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Accroche",
+   "start": 0.0,
+   "end": 6.3,
+   "dur": 6.3,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "Pose ces 3 questions avant d'accepter de vendre la voiture de quelqu'un. Reste bien jusqu'à la dernière, c'est la plus importante !"
+  },
+  {
+   "n": 2,
+   "id": "02-q1",
+   "name": "Question 1 : propriétaires",
+   "start": 6.3,
+   "end": 12.0,
+   "dur": 5.7,
+   "src": "compositions/frames/02-q1.html",
+   "vo": "Un : combien de propriétaires ? Une voiture qui a changé de main tous les ans, c'est une voiture qui cache quelque chose."
+  },
+  {
+   "n": 3,
+   "id": "03-q2",
+   "name": "Question 2 : état réel",
+   "start": 12.0,
+   "end": 20.167,
+   "dur": 8.167,
+   "src": "compositions/frames/03-q2.html",
+   "vo": "Deux : quel est son état réel ? Voyant allumé, bruit, contrôle technique, factures d'entretien : tu veux tout savoir avant de prendre le mandat."
+  },
+  {
+   "n": 4,
+   "id": "04-q3",
+   "name": "Question 3 : l'estimation",
+   "start": 20.167,
+   "end": 31.733,
+   "dur": 11.566,
+   "src": "compositions/frames/04-q3.html",
+   "vo": "Trois, la plus importante : comment avez-vous estimé votre voiture avant de la mettre en ligne ? Sa réponse te dit tout : s'il a regardé le marché, ou s'il a mis le prix qu'il espère. Et c'est elle qui ouvre la vraie discussion."
+  },
+  {
+   "n": 5,
+   "id": "05-kit",
+   "name": "Le kit, confiance, bio",
+   "start": 31.733,
+   "end": 38.067,
+   "dur": 6.334,
+   "src": "compositions/frames/05-kit.html",
+   "vo": "Si tu veux vendre des voitures sans les acheter, la grille complète est dans mon kit gratuit. Seize ans de métier, le kit est en bio."
+  },
+  {
+   "n": 6,
+   "id": "06-signature",
+   "name": "Signature",
+   "start": 38.067,
+   "end": 40.867,
+   "dur": 2.8,
+   "src": "compositions/frames/06-signature.html",
+   "vo": "Moi, c'est Guillaume Herbin, fondateur du programme FORGE."
+  },
+  {
+   "n": 7,
+   "id": "07-fin",
+   "name": "Carton de fin",
+   "start": 40.867,
+   "end": 43.833,
+   "dur": 2.966,
+   "src": "compositions/frames/07-fin.html",
+   "vo": "Si tu veux apprendre ce métier, abonne-toi."
+  }
+ ]
+}
