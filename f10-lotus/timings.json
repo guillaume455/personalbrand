@@ -1,0 +1,116 @@
+{
+ "provisional": false,
+ "total": 51.2,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "Un chèque pour une voiture qui n'est pas à moi",
+   "start": 0.0,
+   "end": 4.667,
+   "dur": 4.667,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "Un inconnu m'envoie un chèque de 5 000 euros pour une Lotus Elise qui ne m'appartient même pas."
+  },
+  {
+   "n": 2,
+   "id": "02-2010",
+   "name": "2010, 21 ans, 3 000 €",
+   "start": 4.667,
+   "end": 8.2,
+   "dur": 3.533,
+   "src": "compositions/frames/02-2010.html",
+   "vo": "2010. J'ai 21 ans et 3 000 euros en poche."
+  },
+  {
+   "n": 3,
+   "id": "03-confie",
+   "name": "Il me confie sa voiture, un acheteur la réserve",
+   "start": 8.2,
+   "end": 15.0,
+   "dur": 6.8,
+   "src": "compositions/frames/03-confie.html",
+   "vo": "Le propriétaire de cette Lotus part vivre à l'étranger. Il me confie sa voiture. Je trouve un acheteur qui la réserve sans même l'avoir vue."
+  },
+  {
+   "n": 4,
+   "id": "04-dur",
+   "name": "Le plus dur est fait ?",
+   "start": 15.0,
+   "end": 17.3,
+   "dur": 2.3,
+   "src": "compositions/frames/04-dur.html",
+   "vo": "À ce moment-là, je pense avoir fait le plus dur."
+  },
+  {
+   "n": 5,
+   "id": "05-garage",
+   "name": "La mécanique",
+   "start": 17.3,
+   "end": 23.2,
+   "dur": 5.9,
+   "src": "compositions/frames/05-garage.html",
+   "vo": "Sauf que la voiture doit passer par la mécanique avant la livraison. Et moi, à l'époque, je n'y connais absolument rien."
+  },
+  {
+   "n": 6,
+   "id": "06-question",
+   "name": "Comment savoir ?",
+   "start": 23.2,
+   "end": 25.133,
+   "dur": 1.933,
+   "src": "compositions/frames/06-question.html",
+   "vo": "Comment savoir si le travail est bien fait ?"
+  },
+  {
+   "n": 7,
+   "id": "07-converge",
+   "name": "Tout repose sur moi",
+   "start": 25.133,
+   "end": 30.033,
+   "dur": 4.9,
+   "src": "compositions/frames/07-converge.html",
+   "vo": "Le vendeur est à l'étranger. L'acheteur a versé son acompte. Et moi, je dois tenir parole."
+  },
+  {
+   "n": 8,
+   "id": "08-debrouille",
+   "name": "Je me débrouille",
+   "start": 30.033,
+   "end": 33.833,
+   "dur": 3.8,
+   "src": "compositions/frames/08-debrouille.html",
+   "vo": "Alors je me débrouille. Je pose des questions. Je trouve des solutions."
+  },
+  {
+   "n": 9,
+   "id": "09-vendue",
+   "name": "Vendue sans l'acheter",
+   "start": 33.833,
+   "end": 37.433,
+   "dur": 3.6,
+   "src": "compositions/frames/09-vendue.html",
+   "vo": "Et finalement, je vends cette Lotus sans jamais avoir eu à l'acheter."
+  },
+  {
+   "n": 10,
+   "id": "10-attendre",
+   "name": "Si j'avais attendu",
+   "start": 37.433,
+   "end": 43.433,
+   "dur": 6.0,
+   "src": "compositions/frames/10-attendre.html",
+   "vo": "Si j'avais attendu d'avoir l'argent, l'expérience et les compétences pour me lancer, je serais peut-être encore en train d'attendre."
+  },
+  {
+   "n": 11,
+   "id": "11-transmets",
+   "name": "Aujourd'hui, je le transmets",
+   "start": 43.433,
+   "end": 51.2,
+   "dur": 7.767,
+   "src": "compositions/frames/11-transmets.html",
+   "vo": "J'ai tout appris en commençant. Seul, ça m'a pris des années. Aujourd'hui, je le transmets."
+  }
+ ]
+}

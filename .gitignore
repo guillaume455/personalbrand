@@ -86,3 +86,9 @@ f*-*/assets/img/el-*.jpg
 reel - voiture guitare/*.mp4
 reel - voiture guitare/*.jpg
 reel - voiture guitare/*.mp3
+f*-*/assets/img/lo-*
+f*-*/cover/photo.jpg
+f*-*/cover/cover.png
+reel - lotus elise/*.mp4
+reel - lotus elise/*.jpg
+reel - lotus elise/*.mp3

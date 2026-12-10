@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0A0A0A;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="51.2"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="el-01-hook"
+        class="scene"
+        data-composition-id="01-hook"
+        data-composition-src="compositions/frames/01-hook.html"
+        data-start="0"
+        data-duration="4.67"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-02-2010"
+        class="scene"
+        data-composition-id="02-2010"
+        data-composition-src="compositions/frames/02-2010.html"
+        data-start="4.67"
+        data-duration="3.53"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-03-confie"
+        class="scene"
+        data-composition-id="03-confie"
+        data-composition-src="compositions/frames/03-confie.html"
+        data-start="8.2"
+        data-duration="6.8"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-04-dur"
+        class="scene"
+        data-composition-id="04-dur"
+        data-composition-src="compositions/frames/04-dur.html"
+        data-start="15"
+        data-duration="2.3"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-05-garage"
+        class="scene"
+        data-composition-id="05-garage"
+        data-composition-src="compositions/frames/05-garage.html"
+        data-start="17.3"
+        data-duration="5.9"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-06-question"
+        class="scene"
+        data-composition-id="06-question"
+        data-composition-src="compositions/frames/06-question.html"
+        data-start="23.200000000000003"
+        data-duration="1.93"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-07-converge"
+        class="scene"
+        data-composition-id="07-converge"
+        data-composition-src="compositions/frames/07-converge.html"
+        data-start="25.130000000000003"
+        data-duration="4.9"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-08-debrouille"
+        class="scene"
+        data-composition-id="08-debrouille"
+        data-composition-src="compositions/frames/08-debrouille.html"
+        data-start="30.03"
+        data-duration="3.8"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-09-vendue"
+        class="scene"
+        data-composition-id="09-vendue"
+        data-composition-src="compositions/frames/09-vendue.html"
+        data-start="33.83"
+        data-duration="3.6"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-10-attendre"
+        class="scene"
+        data-composition-id="10-attendre"
+        data-composition-src="compositions/frames/10-attendre.html"
+        data-start="37.43"
+        data-duration="6"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-11-transmets"
+        class="scene"
+        data-composition-id="11-transmets"
+        data-composition-src="compositions/frames/11-transmets.html"
+        data-start="43.43"
+        data-duration="7.77"
+        data-track-index="1"
+      ></div>
+      <audio id="mix" data-start="0" data-duration="51.2" data-track-index="11" src="assets/audio/mix.wav" data-volume="1"></audio>
+
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
