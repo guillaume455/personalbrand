@@ -122,8 +122,9 @@
 
     #r2-ground { background: radial-gradient(ellipse 130% 80% at 50% 38%, #5a4a39 0%, #2c241d 55%, #15110e 100%) !important; }
     .r2-bg img, .r2-vid { filter: saturate(1.18) brightness(1.06) contrast(1.05) !important; }
-    .r2-veil { background: linear-gradient(rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.0) 24%, rgba(10,10,10,0.0) 56%, rgba(10,10,10,0.5) 72%,
-      rgba(10,10,10,0.72) 100%) !important; }
+    .r2-veil { background: linear-gradient(rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.0) 24%, rgba(10,10,10,0.0) 52%, rgba(10,10,10,0.62) 63%,
+      rgba(10,10,10,0.7) 76%, rgba(10,10,10,0.75) 100%) !important; }
+    .r2-chunk { text-shadow: 0 0 3px rgba(0,0,0,0.95), 0 2px 10px rgba(0,0,0,0.9), 0 0 36px rgba(0,0,0,0.7); }
     #r2-cream { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0;
       background: radial-gradient(ellipse 120% 80% at 50% 36%, #FFFFFF 0%, #F8F6F3 50%, #E9E0D2 100%); }
     #r2-cream i { position: absolute; border-radius: 50%; background: rgba(139,115,85,0.16); }
@@ -317,7 +318,7 @@
       function creamOn(t, d) { tl.fromTo($("cream"), { opacity: 0 }, { opacity: 1, duration: d === undefined ? 0.16 : d, immediateRender: t <= 0 }, Math.max(0, t));
         tl.set(root.querySelectorAll(".sub-chunk"), { color: "#0A0A0A", textShadow: "none" }, Math.max(0, t)); }
       function creamOff(t) { tl.fromTo($("cream"), { opacity: 1 }, { opacity: 0, duration: 0.14, immediateRender: false }, t);
-        tl.set(root.querySelectorAll(".sub-chunk"), { color: "#F8F6F3", textShadow: "0 3px 18px rgba(0,0,0,0.7)" }, t); }
+        tl.set(root.querySelectorAll(".sub-chunk"), { color: "#F8F6F3", textShadow: "0 0 3px rgba(0,0,0,0.95), 0 2px 10px rgba(0,0,0,0.9), 0 0 36px rgba(0,0,0,0.7)" }, t); }
       function punch(id, t, s) { tl.fromTo($(id), { scale: 1 }, { scale: s || 1.12, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, Math.max(0, t)); }
       function roll(id, a, b, t, d, fmt) { var o = { v: a };
         tl.fromTo(o, { v: a }, { v: b, duration: d, ease: "power2.out", immediateRender: false,
