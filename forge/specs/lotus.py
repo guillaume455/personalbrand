@@ -1,18 +1,42 @@
 # Reel « la Lotus Elise orange » (FORGE), une de mes premières ventes, en dépôt-vente, en 2010.
-# Matière : une seule photo de la Lotus (2009) et son détourage, découpés par forge/make_lotus.py en plans différents
+# Matière : deux photos de la Lotus (2009), découpés par forge/make_lotus.py en plans différents
 # (banque/forge/lo-*.jpg) pour qu'aucun cadre ne revienne deux fois ; trois photos de Guillaume (2010 et aujourd'hui).
 # L'histoire se comprend sans le son : schéma crème « l'Hexagone » (vendeur, moi, acheteur, garage), chèque dessiné,
 # mots clés en grand. L'orange ne vient que de la voiture ; tout l'habillage reste crème et bronze.
 # Logo seulement sur le carton final (2 s sans voix). Aucun nom de vendeur ni d'acheteur, aucune mention de BH.
 import os, re, math
 exec(open("forge/specs/elvis.py").read())
-IMAGES = ["banque/forge/lo-mini.png"]
+IMAGES = []
+
+# ---- la Lotus Elise dessinée (profil, orange : la seule touche d'orange du reel), viewBox 0 0 600 240
+OR = "#F07D1E"
+def wheel(wid, cx, cy, r):
+    spokes = "".join(f'<path d="M0 0 L0 {-r*0.6:.0f}" transform="rotate({a})" stroke="#4a4a4a" stroke-width="{r*0.17:.0f}" stroke-linecap="round"/>' for a in range(0, 360, 72))
+    return (f'<g transform="translate({cx} {cy})"><g id="{wid}"><circle r="{r}" fill="#0A0A0A"/><circle r="{r*0.66:.0f}" fill="#1c1c1c" stroke="#5a5a5a" stroke-width="3"/>'
+            f'{spokes}<circle r="{r*0.15:.0f}" fill="#8B7355"/></g></g>')
+def lotus(wf="wf", wr="wr"):
+    body = ("M40 160 C32 140 38 118 64 110 C90 102 120 90 160 90 C200 89 225 100 252 100 L300 98 L335 62 C360 56 395 56 415 64 "
+            "C430 72 438 84 448 90 C480 80 522 82 548 100 C565 112 568 135 562 160 L505 162 A50 50 0 0 0 405 162 L200 162 "
+            "A50 50 0 0 0 100 162 L50 164 C42 164 40 162 40 160 Z")
+    return ('<ellipse cx="300" cy="216" rx="280" ry="12" fill="rgba(10,10,10,0.22)"/>'
+            '<circle cx="150" cy="163" r="52" fill="#111"/><circle cx="455" cy="163" r="52" fill="#111"/>'
+            f'<path d="{body}" fill="{OR}"/>'
+            '<path d="M334 63 C360 56 395 56 415 64 C430 72 438 84 448 90 L352 96 Z" fill="#141414"/>'
+            '<path d="M298 99 L334 63 L344 66 L314 99 Z" fill="#9FB4BE"/>'
+            '<path d="M346 69 L354 94 L428 90 C416 76 388 66 346 69 Z" fill="#2c2c2c"/>'
+            '<ellipse cx="380" cy="118" rx="26" ry="9" fill="#0A0A0A"/>'
+            '<ellipse cx="96" cy="103" rx="22" ry="9" transform="rotate(-10 96 103)" fill="#DDE6EA" stroke="#2a2a2a" stroke-width="2.5"/>'
+            '<path d="M318 100 C326 92 340 92 342 100 L322 104 Z" fill="#D9690F"/>'
+            '<path d="M206 124 C280 120 340 119 398 121" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="5" stroke-linecap="round"/>'
+            '<path d="M208 154 L398 154" stroke="#0A0A0A" stroke-width="8" stroke-linecap="round"/>'
+            + wheel(wf, 150, 170, 45) + wheel(wr, 455, 170, 47))
+
 SPOKEN_SYL = {"5000": 3, "2010": 3, "21": 3, "3000": 2, "lotuselise": 4}
 
 # ---- le schéma : un hexagone (la France), des points, des flèches vers « MOI »
 HX, HY, HR = 460, 470, 330
 HEX = " ".join(f"{HX + HR * math.cos(math.radians(a)):.0f},{HY + HR * math.sin(math.radians(a)):.0f}" for a in range(0, 360, 60))
-POS = dict(moi=(460, 470), v0=(620, 330), v1=(930, 140), c0=(620, 215), c1=(330, 360), ach=(290, 660), gar=(650, 650))
+POS = dict(moi=(460, 470), v0=(620, 330), v1=(930, 140), c0=(720, 245), c1=(330, 360), ach=(290, 660), gar=(650, 650))
 WRENCH = ('<path d="M-14 22 L10 -2 A18 18 0 0 0 30 -26 L20 -16 L10 -18 L8 -28 L18 -38 A18 18 0 0 0 -6 -18 L-30 6 A11 11 0 0 0 -14 22 Z" '
           'fill="#F8F6F3"/>')
 
@@ -38,7 +62,7 @@ SCHEMA = ('<svg id="§sch" viewBox="0 0 1080 900" style="position:absolute;left:
           f'<polygon id="§hx" points="{HEX}" fill="rgba(139,115,85,0.10)" stroke="#8B7355" stroke-width="6" stroke-dasharray="18 14"/>'
           f'<text x="{HX}" y="{HY - HR + 90}" text-anchor="middle" font-size="34" style="fill:rgba(10,10,10,0.55);letter-spacing:0.3em">FRANCE</text>'
           + AV + AA + AG
-          + '<image id="§car" href="assets/img/lo-mini.png" x="-120" y="-79" width="240" height="157"/>'
+          + '<g id="§car"><g transform="translate(-129,-60) scale(0.43)">' + lotus("§cw1", "§cw2") + '</g></g>'
           + node("nv", "VENDEUR", "À L'ÉTRANGER") + node("na", "ACHETEUR", "ACOMPTE VERSÉ")
           + node("ng", "GARAGE", "", 44, "#0A0A0A", WRENCH + '<text id="§gq" x="46" y="-34" font-size="90" style="fill:#8B7355">?</text>')
           + '<circle id="§mr" cx="460" cy="470" r="44" fill="none" stroke="#8B7355" stroke-width="8" opacity="0"/>'
@@ -92,42 +116,63 @@ LO = ELC + SCH_CSS + """
     .§chq .§cq2 { position: absolute; right: 50px; top: 110px; padding: 20px 34px 12px; border: 5px solid #0A0A0A; border-radius: 12px; font-size: 120px; line-height: 1; }
     .§chq .§cq3 { position: absolute; left: 50px; top: 150px; font-size: 64px; }
     .§chq i { position: absolute; left: 50px; right: 50px; height: 3px; background: rgba(10,10,10,0.25); }
+    .§mq { position: absolute; left: 150px; top: 300px; width: 780px; box-sizing: border-box; padding: 26px 40px 30px; border-radius: 20px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F8F6F3 60%, #EFE7DA 100%); border: 4px solid ⟦LINE⟧; box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      opacity: 0; color: #0A0A0A; }
+    .§mq b { display: block; font: 30px/1 ⟦FU⟧, sans-serif; letter-spacing: 0.3em; color: ⟦LINE⟧; }
+    .§mq div { margin-top: 16px; font: 150px/1 ⟦FT⟧, sans-serif; text-align: right; }
+    .§mq i { display: block; height: 3px; margin-top: 14px; background: rgba(10,10,10,0.2); }
+    .§chip { position: absolute; top: 1040px; padding: 14px 26px 10px; border-radius: 999px; background: #0A0A0A; color: #F8F6F3;
+      font: 38px/1 ⟦FT⟧, sans-serif; letter-spacing: 0.04em; border: 3px solid ⟦LINE⟧; opacity: 0; white-space: nowrap; }
+    .§sl { position: absolute; height: 10px; border-radius: 6px; background: ⟦LINE⟧; opacity: 0; }
+    .§pb { position: absolute; left: 140px; top: 640px; width: 800px; box-sizing: border-box; padding: 24px 34px 30px; border-radius: 22px;
+      background: rgba(248,246,243,0.95); box-shadow: 0 24px 70px rgba(0,0,0,0.45); opacity: 0; color: #0A0A0A; }
+    .§pb b { font: 46px/1 ⟦FT⟧, sans-serif; letter-spacing: 0.06em; }
+    .§pb span { float: right; font: 46px/1 ⟦FT⟧, sans-serif; color: ⟦LINE⟧; }
+    .§pb u { display: block; margin-top: 22px; height: 26px; border-radius: 14px; background: rgba(139,115,85,0.22); overflow: hidden; text-decoration: none; }
+    .§pb u i { display: block; height: 100%; width: 100%; background: ⟦LINE⟧; transform: scaleX(0); transform-origin: 0 50%; }
     .§chq svg { position: absolute; right: 70px; bottom: 40px; width: 330px; height: 110px; overflow: visible; }
 """
 
 # ---- 1 : la vraie photo, zoom lent vers le visage dès la première image ; 5 000 € puis « PAS À MOI »
 S1_CSS = "    #§g0 { transform-origin: 50% 39%; }\n"
-S1_HUD = FL + ('<div class="§etq" id="§m5" style="top:330px"><span>5 000 €</span></div>'
-               '<div class="§stp" id="§pam" style="top:330px"><span>PAS À MOI</span></div>')
+S1_HUD = FL + ('<div class="§mq" id="§m5"><b>CHÈQUE D\'ACOMPTE</b><div><span id="§m5v">0</span> €</div><i></i></div>'
+               '<div class="§stp" id="§pam" style="top:400px"><span>PAS À MOI</span></div>')
 S1_JS = VJS + """
-      pre("m5", { opacity: 0, scale: 1.5 }); go("m5", { opacity: 1, scale: 1 }, at("5000") - 0.08, 0.16, "expo.in"); punch("m5", at("euros") + 0.05, 1.08);
-      hideAt("m5", at("m'appartient") - 0.12);
+      pre("m5", { opacity: 0, x: 700, rotation: 14 }); go("m5", { opacity: 1, x: 0, rotation: -3 }, at("chèque") - 0.15, 0.35, "expo.out");
+      roll("m5v", 0, 5000, at("chèque") + 0.1, Math.max(0.4, at("euros") - at("chèque") - 0.1), function (v) { return v >= 1000 ? Math.floor(v / 1000) + "\u202f" + ("00" + (v % 1000)).slice(-3) : "" + v; });
+      punch("m5", at("euros") + 0.05, 1.06);
       pre("pam", { opacity: 0, scale: 2 }); go("pam", { opacity: 1, scale: 1 }, at("pas") - 0.06, 0.16, "expo.in"); shake("pam", at("pas") + 0.1);
       flash(at("pas") + 0.08);
 """
 
 # ---- 2 : 2010, 21 ans, 3 000 € sur la photo
-S2_HUD = FL + ('<div class="§etq" id="§y" style="top:380px"><span style="font-size:150px">2010</span></div>'
+S2_HUD = FL + ('<div class="§etq" id="§y" style="top:380px"><span style="font-size:150px" id="§yv">2026</span></div>'
                '<div class="§etq" id="§ag" style="top:620px"><span>21 ANS</span></div>'
-               '<div class="§etq" id="§eu" style="top:810px"><span>3 000 €<small>EN POCHE</small></span></div>')
+               '<div class="§etq" id="§eu" style="top:810px"><span><b id="§euv" style="font-weight:inherit">0</b> €<small>EN POCHE</small></span></div>')
 S2_JS = VJS + """
-      pre("y", { opacity: 0, scale: 1.6, rotation: -6 }); go("y", { opacity: 1, scale: 1, rotation: -3 }, at("2010") - 0.08, 0.18, "expo.in"); flash(at("2010") + 0.05);
+      pre("y", { opacity: 0, scale: 1.6, rotation: -6 }); go("y", { opacity: 1, scale: 1, rotation: -3 }, 0, 0.18, "expo.in");
+      roll("yv", 2026, 2010, 0.05, Math.max(0.4, atEnd("2010") - 0.1), null); flash(atEnd("2010"));
       pre("ag", { opacity: 0, x: -160 }); go("ag", { opacity: 1, x: 0 }, at("21") - 0.08, 0.22, "expo.out");
-      pre("eu", { opacity: 0, x: 160 }); go("eu", { opacity: 1, x: 0 }, at("3000") - 0.08, 0.22, "expo.out"); punch("eu", at("poche"), 1.08);
+      pre("eu", { opacity: 0, x: 160 }); go("eu", { opacity: 1, x: 0 }, at("3000") - 0.08, 0.22, "expo.out");
+      roll("euv", 0, 3000, at("3000") - 0.05, 0.5, function (v) { return v >= 1000 ? Math.floor(v / 1000) + "\u202f" + ("00" + (v % 1000)).slice(-3) : "" + v; });
+      punch("eu", at("poche"), 1.08);
 """
 
-# ---- 3 : la Lotus détourée, puis le schéma : le vendeur part hors de France, la voiture reste et vient vers moi ;
+# ---- 3 : la Lotus entière (2e photo), puis le schéma : le vendeur part hors de France, la voiture reste et vient vers moi ;
 #          l'acheteur arrive, son chèque d'acompte (dessiné) glisse, « SANS L'AVOIR VUE »
 SIGN = '<path id="§sg" d="M10 80 C 40 10, 60 10, 70 60 S 110 100, 130 40 S 170 0, 190 60 S 240 90, 270 30 L 320 50" fill="none" stroke="#0A0A0A" stroke-width="6" stroke-linecap="round" stroke-dasharray="620" stroke-dashoffset="620"/>'
 CHQ = ('<div class="§chq" id="§chq"><div class="§cq1">CHÈQUE D\'ACOMPTE</div><div class="§cq3">ACOMPTE</div><div class="§cq2">5 000 €</div>'
        '<i style="top:290px"></i><i style="top:350px;right:420px"></i><svg viewBox="0 0 330 110">' + SIGN + '</svg></div>')
-S3_HUD = (FL + CREAM + '<div class="§dk" id="§le" style="top:330px;font-size:120px">LOTUS ELISE</div><i class="§ul" id="§leu" style="left:300px;top:470px;width:480px"></i>'
+CHIPS = [("ROADSTER ANGLAIS", 60), ("MOTEUR CENTRAL", 430), ("CHÂSSIS ALU", 770)]
+S3_HUD = (FL + CREAM + '<div class="§etq" id="§le" style="top:300px"><span style="font-size:150px">LOTUS ELISE</span></div>'
+          + "".join(f'<div class="§chip" id="§cp{i}" style="left:{x}px;top:560px">{t}</div>' for i, (t, x) in enumerate(CHIPS))
           + SCHEMA + CHQ + '<div class="§stp" id="§vue" style="top:1010px"><span style="font-size:76px">SANS L\'AVOIR VUE</span></div>')
 S3_JS = (VJS + """
-      tl.set(root.querySelectorAll(".sub-chunk"), { color: "#0A0A0A", textShadow: "none" }, 0);
-      pre("le", { opacity: 0, y: 40 }); go("le", { opacity: 1, y: 0 }, 0.05, 0.35, "expo.out"); ulIn("leu", 0.3);
+      pre("le", { opacity: 0, scale: 1.5 }); go("le", { opacity: 1, scale: 1 }, 0.08, 0.18, "expo.in"); flash(0.26);
+      for (var i = 0; i < 3; i++) popIn("cp" + i, 0.4 + i * 0.14, 0.5);
       var s0 = at("part") - 0.15;
-      ["le", "leu"].forEach(function (id) { tl.to($(id), { opacity: 0, duration: 0.12 }, s0); });
+      ["le", "cp0", "cp1", "cp2"].forEach(function (id) { tl.to($(id), { opacity: 0, duration: 0.12 }, s0); });
       creamOn(s0, 0.15); tl.set($("sch"), { opacity: 1 }, s0);
       tl.fromTo($("hx"), { opacity: 0, scale: 0.85, svgOrigin: "460 470" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, s0);
 """ + place(nm=None, nv=None, na=None, ng=None, car=None, mr=None) + pop("nv", "v0", "s0 + 0.05") + pop("car", "c0", "s0 + 0.1") + pop("nm", "moi", "s0 + 0.15")
@@ -181,7 +226,7 @@ S8_JS = VJS + "".join(f"""      pre("vb{i}", {{ opacity: 0, x: {-220 if i % 2 ==
 
 # ---- 9 : retour sur la Lotus. VENDUE, puis SANS JAMAIS L'ACHETER
 S9_HUD = FL + ('<div class="§stp" id="§vd" style="top:780px"><span>VENDUE</span></div>'
-               '<div class="§etq" id="§sj" style="top:760px"><span style="font-size:92px;line-height:1.05">SANS JAMAIS<br>L\'ACHETER</span></div>')
+               '<div class="§etq" id="§sj" style="top:760px"><span style="font-size:92px;line-height:1.05">SANS JAMAIS<br>L\'ACHETER<small>ACHAT DE LA VOITURE : 0 €</small></span></div>')
 S9_JS = VJS + """
       pre("vd", { opacity: 0, scale: 2 }); go("vd", { opacity: 1, scale: 1 }, at("vends") - 0.08, 0.16, "expo.in"); shake("vd", at("vends") + 0.08);
       hideAt("vd", at("jamais") - 0.15);
@@ -241,14 +286,19 @@ SCENES = [
            ("whoosh-short", "réserve", 1, -.15, .28), ("impact-bass-2", "vue", 1, -.08, .24)],
       chunks=["Le propriétaire", "de cette *Lotus*", "part vivre à *l'étranger*.", "Il me *confie*", "sa voiture.", "Je trouve un *acheteur*",
               "qui la *réserve*", "sans même l'avoir *vue*."],
-      shots=[("lo-cut", None, "50% 50%")],
-      items=[], extra=(LO + '    .§veil { opacity: 0 !important; }\n', S3_HUD, S3_JS)),
+      shots=[("lo-avant", None, "50% 50%")],
+      items=[], extra=(LO, S3_HUD, S3_JS)),
  dict(id="04-dur", name="Le plus dur est fait ?", window=(15, 17.5),
       sfx=[("whoosh-short", None, 0, 0.0, .25), ("impact-bass-1", "dur", 1, -.05, .2)],
       chunks=["À ce moment-là,", "je pense avoir fait", "le plus *dur*."],
       shots=[("lo-roue", None, "50% 50%")],
       items=[K("À CE MOMENT-LÀ…", None, 330, 64, "t"), T("LE PLUS DUR|EST FAIT ?", "pense", 300, 110)],
-      extra=(LO, FL, VJS + '      flash(at("dur") - 0.05);\n')),
+      extra=(LO, FL + '<div class="§pb" id="§pb"><b>LA VENTE</b><span><b id="§pv" style="color:inherit">0</b> %</span><u><i id="§pf"></i></u></div>',
+             VJS + '''      pre("pb", { opacity: 0, y: 40 }); go("pb", { opacity: 1, y: 0 }, 0.05, 0.3, "expo.out");
+      tl.fromTo($("pf"), { scaleX: 0 }, { scaleX: 0.9, duration: Math.max(0.6, at("dur") - 0.3), ease: "power2.out", immediateRender: true }, 0.3);
+      roll("pv", 0, 90, 0.3, Math.max(0.6, at("dur") - 0.3), null);
+      flash(at("dur") - 0.05); punch("pb", at("dur"), 1.05);
+''')),
  dict(id="05-garage", name="La mécanique", window=(17.5, 22.5),
       sfx=[("glitch-2", "sauf", 1, -.05, .1), ("click", "mécanique", 1, -.05, .4), ("pop", "livraison", 1, -.05, .25), ("impact-bass-2", "rien", 1, -.05, .26)],
       chunks=["*Sauf* que la voiture", "doit passer", "par la *mécanique*", "avant la livraison.", "Et moi, à l'époque,", "je n'y connais", "absolument *rien*."],
@@ -268,7 +318,7 @@ SCENES = [
  dict(id="09-vendue", name="Vendue sans l'acheter", window=(32.5, 36),
       sfx=[("whoosh-short", None, 0, 0.0, .25), ("impact-bass-2", "vends", 1, -.05, .24), ("sparkle", "jamais", 1, -.1, .25)],
       chunks=["Et finalement,", "je *vends* cette Lotus", "sans *jamais*", "avoir eu à *l'acheter*."],
-      shots=[("lo-retro", None, "50% 50%")],
+      shots=[("lo-retro", None, "50% 50%"), ("lo-phare", "jamais", "50% 50%")],
       items=[], extra=(LO, S9_HUD, S9_JS)),
  dict(id="10-attendre", name="Si j'avais attendu", window=(36, 42),
       sfx=[("pop", "l'argent", 1, -.1, .28), ("pop", "l'expérience", 1, -.1, .28), ("pop", "compétences", 1, -.1, .28), ("glitch-2", "lancer", 1, -.3, .1),
@@ -283,3 +333,20 @@ SCENES = [
       chunks=C11, shots=[("lo-casquette", None, "50% 50%")],
       items=[], extra=(LO, S11_HUD, S11_JS)),
 ]
+
+# ---- sons : peu nombreux et discrets (retour du 10/12) ; plus de glitch, de clic ni d'effet cinématique
+SFX = {
+    "01-hook": [("whoosh-short", "chèque", 1, -.15, .14), ("pop", "5000", 1, -.05, .16), ("impact-bass-1", "pas", 1, -.05, .14)],
+    "02-2010": [("pop", "21", 1, -.05, .13), ("pop", "3000", 1, -.05, .13)],
+    "03-confie": [("whoosh-short", "part", 1, -.2, .12), ("pop", "acheteur", 1, -.05, .13), ("whoosh-short", "réserve", 1, -.15, .13)],
+    "04-dur": [("pop", "dur", 1, -.05, .12)],
+    "05-garage": [("pop", "mécanique", 1, -.05, .13), ("impact-bass-2", "rien", 1, -.05, .13)],
+    "06-question": [],
+    "07-converge": [("pop", "moi", 1, -.05, .13)],
+    "08-debrouille": [("pop", "débrouille", 1, -.25, .12), ("pop", "questions", 1, -.25, .12), ("pop", "solutions", 1, -.25, .12)],
+    "09-vendue": [("impact-bass-1", "vends", 1, -.05, .14), ("sparkle", "jamais", 1, -.1, .12)],
+    "10-attendre": [("whoosh-short", "serais", 1, -.15, .12)],
+    "11-transmets": [("pop", "transmets", 1, -.05, .13)],
+}
+for _sc in SCENES:
+    _sc["sfx"] = SFX[_sc["id"]]

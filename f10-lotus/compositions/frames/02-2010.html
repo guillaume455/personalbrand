@@ -146,6 +146,21 @@
     .r2-chq .r2-cq2 { position: absolute; right: 50px; top: 110px; padding: 20px 34px 12px; border: 5px solid #0A0A0A; border-radius: 12px; font-size: 120px; line-height: 1; }
     .r2-chq .r2-cq3 { position: absolute; left: 50px; top: 150px; font-size: 64px; }
     .r2-chq i { position: absolute; left: 50px; right: 50px; height: 3px; background: rgba(10,10,10,0.25); }
+    .r2-mq { position: absolute; left: 150px; top: 300px; width: 780px; box-sizing: border-box; padding: 26px 40px 30px; border-radius: 20px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F8F6F3 60%, #EFE7DA 100%); border: 4px solid #8B7355; box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      opacity: 0; color: #0A0A0A; }
+    .r2-mq b { display: block; font: 30px/1 "Fujecka Texte", sans-serif; letter-spacing: 0.3em; color: #8B7355; }
+    .r2-mq div { margin-top: 16px; font: 150px/1 "Fujecka Titre", sans-serif; text-align: right; }
+    .r2-mq i { display: block; height: 3px; margin-top: 14px; background: rgba(10,10,10,0.2); }
+    .r2-chip { position: absolute; top: 1040px; padding: 14px 26px 10px; border-radius: 999px; background: #0A0A0A; color: #F8F6F3;
+      font: 38px/1 "Fujecka Titre", sans-serif; letter-spacing: 0.04em; border: 3px solid #8B7355; opacity: 0; white-space: nowrap; }
+    .r2-sl { position: absolute; height: 10px; border-radius: 6px; background: #8B7355; opacity: 0; }
+    .r2-pb { position: absolute; left: 140px; top: 640px; width: 800px; box-sizing: border-box; padding: 24px 34px 30px; border-radius: 22px;
+      background: rgba(248,246,243,0.95); box-shadow: 0 24px 70px rgba(0,0,0,0.45); opacity: 0; color: #0A0A0A; }
+    .r2-pb b { font: 46px/1 "Fujecka Titre", sans-serif; letter-spacing: 0.06em; }
+    .r2-pb span { float: right; font: 46px/1 "Fujecka Titre", sans-serif; color: #8B7355; }
+    .r2-pb u { display: block; margin-top: 22px; height: 26px; border-radius: 14px; background: rgba(139,115,85,0.22); overflow: hidden; text-decoration: none; }
+    .r2-pb u i { display: block; height: 100%; width: 100%; background: #8B7355; transform: scaleX(0); transform-origin: 0 50%; }
     .r2-chq svg { position: absolute; right: 70px; bottom: 40px; width: 330px; height: 110px; overflow: visible; }
   </style>
 
@@ -158,7 +173,7 @@
       <div id="r2-g0" class="r2-bg"><img src="assets/img/lo-pluie.jpg" style="object-position:50% 50%"></div><div id="r2-g1" class="r2-bg"><img src="assets/img/lo-aile.jpg" style="object-position:50% 50%"></div><div class="r2-veil"></div>
     </div></div></div>
     <div id="r2-hud" class="r2-cam r2-hudcam">
-      <i class="r2-fl" id="r2-fl"></i><div class="r2-etq" id="r2-y" style="top:380px"><span style="font-size:150px">2010</span></div><div class="r2-etq" id="r2-ag" style="top:620px"><span>21 ANS</span></div><div class="r2-etq" id="r2-eu" style="top:810px"><span>3 000 €<small>EN POCHE</small></span></div>
+      <i class="r2-fl" id="r2-fl"></i><div class="r2-etq" id="r2-y" style="top:380px"><span style="font-size:150px" id="r2-yv">2026</span></div><div class="r2-etq" id="r2-ag" style="top:620px"><span>21 ANS</span></div><div class="r2-etq" id="r2-eu" style="top:810px"><span><b id="r2-euv" style="font-weight:inherit">0</b> €<small>EN POCHE</small></span></div>
     </div>
     <div id="r2-sub" class="r2-sub">
       <div class="r2-chunk sub-chunk" data-out="1.053"><span class="r2-w sub-w sub-key" data-cue="0.113">2010.</span></div>
@@ -322,9 +337,12 @@
           onUpdate: function () { $(id).textContent = fmt ? fmt(Math.round(o.v)) : Math.round(o.v); } }, Math.max(0, t)); }
       function ulIn(id, t) { tl.fromTo($(id), { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, Math.max(0, t)); }
 
-      pre("y", { opacity: 0, scale: 1.6, rotation: -6 }); go("y", { opacity: 1, scale: 1, rotation: -3 }, at("2010") - 0.08, 0.18, "expo.in"); flash(at("2010") + 0.05);
+      pre("y", { opacity: 0, scale: 1.6, rotation: -6 }); go("y", { opacity: 1, scale: 1, rotation: -3 }, 0, 0.18, "expo.in");
+      roll("yv", 2026, 2010, 0.05, Math.max(0.4, atEnd("2010") - 0.1), null); flash(atEnd("2010"));
       pre("ag", { opacity: 0, x: -160 }); go("ag", { opacity: 1, x: 0 }, at("21") - 0.08, 0.22, "expo.out");
-      pre("eu", { opacity: 0, x: 160 }); go("eu", { opacity: 1, x: 0 }, at("3000") - 0.08, 0.22, "expo.out"); punch("eu", at("poche"), 1.08);
+      pre("eu", { opacity: 0, x: 160 }); go("eu", { opacity: 1, x: 0 }, at("3000") - 0.08, 0.22, "expo.out");
+      roll("euv", 0, 3000, at("3000") - 0.05, 0.5, function (v) { return v >= 1000 ? Math.floor(v / 1000) + " " + ("00" + (v % 1000)).slice(-3) : "" + v; });
+      punch("eu", at("poche"), 1.08);
 
       subs();
       tl.set({}, {}, DUR);

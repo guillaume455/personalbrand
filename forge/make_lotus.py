@@ -59,3 +59,15 @@ print(f"{OUT}/lo-cut.jpg")
 # la petite Lotus détourée du schéma (png transparent)
 run("convert", "banque/lotus/lotus detoure.png", "-trim", "+repage", "-resize", "300x", "-modulate", "100,106", f"{OUT}/lo-mini.png")
 print(f"{OUT}/lo-mini.png")
+# 2e photo de la Lotus (de face, entière) : plaque floutée ; « avant » = voiture entière en largeur sur la même photo floutée,
+# « phare » = gros plan sur le phare et l'aile avant
+F = "banque/lotus/lotus-face.jpg"
+FP = "/tmp/lo-face.png"
+run("convert", F, "(", "+clone", "-crop", "230x110+298+742", "-scale", "6%", "-scale", "1667%", "-blur", "0x5", ")", "-geometry", "+298+742", "-composite", FP)
+W, Hh = size(FP)
+run("convert", FP, "-resize", "1080x1920^", "-gravity", "center", "-extent", "1080x1920", "-blur", "0x28", "-modulate", "70,110", "/tmp/lo-bgf.png")
+run("convert", FP, "-crop", "1180x660+200+240", "+repage", "-resize", "1160x", "-modulate", "102,112", "/tmp/lo-fg.png")
+run("convert", "/tmp/lo-bgf.png", "/tmp/lo-fg.png", "-gravity", "center", "-geometry", "+0+130", "-composite", "-quality", "92", f"{OUT}/lo-avant.jpg")
+print(f"{OUT}/lo-avant.jpg")
+crop(FP, f"{OUT}/lo-phare.jpg", .47, .55, 1.9)
+print(f"{OUT}/lo-phare.jpg")

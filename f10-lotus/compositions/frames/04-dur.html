@@ -146,6 +146,21 @@
     .r4-chq .r4-cq2 { position: absolute; right: 50px; top: 110px; padding: 20px 34px 12px; border: 5px solid #0A0A0A; border-radius: 12px; font-size: 120px; line-height: 1; }
     .r4-chq .r4-cq3 { position: absolute; left: 50px; top: 150px; font-size: 64px; }
     .r4-chq i { position: absolute; left: 50px; right: 50px; height: 3px; background: rgba(10,10,10,0.25); }
+    .r4-mq { position: absolute; left: 150px; top: 300px; width: 780px; box-sizing: border-box; padding: 26px 40px 30px; border-radius: 20px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F8F6F3 60%, #EFE7DA 100%); border: 4px solid #8B7355; box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      opacity: 0; color: #0A0A0A; }
+    .r4-mq b { display: block; font: 30px/1 "Fujecka Texte", sans-serif; letter-spacing: 0.3em; color: #8B7355; }
+    .r4-mq div { margin-top: 16px; font: 150px/1 "Fujecka Titre", sans-serif; text-align: right; }
+    .r4-mq i { display: block; height: 3px; margin-top: 14px; background: rgba(10,10,10,0.2); }
+    .r4-chip { position: absolute; top: 1040px; padding: 14px 26px 10px; border-radius: 999px; background: #0A0A0A; color: #F8F6F3;
+      font: 38px/1 "Fujecka Titre", sans-serif; letter-spacing: 0.04em; border: 3px solid #8B7355; opacity: 0; white-space: nowrap; }
+    .r4-sl { position: absolute; height: 10px; border-radius: 6px; background: #8B7355; opacity: 0; }
+    .r4-pb { position: absolute; left: 140px; top: 640px; width: 800px; box-sizing: border-box; padding: 24px 34px 30px; border-radius: 22px;
+      background: rgba(248,246,243,0.95); box-shadow: 0 24px 70px rgba(0,0,0,0.45); opacity: 0; color: #0A0A0A; }
+    .r4-pb b { font: 46px/1 "Fujecka Titre", sans-serif; letter-spacing: 0.06em; }
+    .r4-pb span { float: right; font: 46px/1 "Fujecka Titre", sans-serif; color: #8B7355; }
+    .r4-pb u { display: block; margin-top: 22px; height: 26px; border-radius: 14px; background: rgba(139,115,85,0.22); overflow: hidden; text-decoration: none; }
+    .r4-pb u i { display: block; height: 100%; width: 100%; background: #8B7355; transform: scaleX(0); transform-origin: 0 50%; }
     .r4-chq svg { position: absolute; right: 70px; bottom: 40px; width: 330px; height: 110px; overflow: visible; }
   </style>
 
@@ -158,7 +173,7 @@
       <div id="r4-g0" class="r4-bg"><img src="assets/img/lo-roue.jpg" style="object-position:50% 50%"></div><div class="r4-veil"></div>
     </div></div></div>
     <div id="r4-hud" class="r4-cam r4-hudcam">
-      <div id="r4-i0" class="r4-gkick" style="top:330px;font-size:64px;">À CE MOMENT-LÀ…</div><div class="r4-title" id="r4-i1" style="top:300px;font-size:110px;"><span class="r4-tline" id="r4-i1-0">LE PLUS DUR</span><br><span class="r4-tline" id="r4-i1-1">EST FAIT ?<i class="r4-stilt"><i class="r4-stk" id="r4-i1-s"></i></i></span></div><i class="r4-fl" id="r4-fl"></i>
+      <div id="r4-i0" class="r4-gkick" style="top:330px;font-size:64px;">À CE MOMENT-LÀ…</div><div class="r4-title" id="r4-i1" style="top:300px;font-size:110px;"><span class="r4-tline" id="r4-i1-0">LE PLUS DUR</span><br><span class="r4-tline" id="r4-i1-1">EST FAIT ?<i class="r4-stilt"><i class="r4-stk" id="r4-i1-s"></i></i></span></div><i class="r4-fl" id="r4-fl"></i><div class="r4-pb" id="r4-pb"><b>LA VENTE</b><span><b id="r4-pv" style="color:inherit">0</b> %</span><u><i id="r4-pf"></i></u></div>
     </div>
     <div id="r4-sub" class="r4-sub">
       <div class="r4-chunk sub-chunk" data-out="0.790"><span class="r4-w sub-w" data-cue="0.100">À</span> <span class="r4-w sub-w" data-cue="0.250">ce</span> <span class="r4-w sub-w" data-cue="0.400">moment-là,</span></div>
@@ -325,7 +340,10 @@
         tl.fromTo(o, { v: a }, { v: b, duration: d, ease: "power2.out", immediateRender: false,
           onUpdate: function () { $(id).textContent = fmt ? fmt(Math.round(o.v)) : Math.round(o.v); } }, Math.max(0, t)); }
       function ulIn(id, t) { tl.fromTo($(id), { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, Math.max(0, t)); }
-      flash(at("dur") - 0.05);
+      pre("pb", { opacity: 0, y: 40 }); go("pb", { opacity: 1, y: 0 }, 0.05, 0.3, "expo.out");
+      tl.fromTo($("pf"), { scaleX: 0 }, { scaleX: 0.9, duration: Math.max(0.6, at("dur") - 0.3), ease: "power2.out", immediateRender: true }, 0.3);
+      roll("pv", 0, 90, 0.3, Math.max(0.6, at("dur") - 0.3), null);
+      flash(at("dur") - 0.05); punch("pb", at("dur"), 1.05);
 
       subs();
       tl.set({}, {}, DUR);
