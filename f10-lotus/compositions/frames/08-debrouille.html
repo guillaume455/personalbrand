@@ -170,10 +170,10 @@
       <div class="r8-grain"></div>
     </div>
     <div id="r8-push" class="r8-cam"><div id="r8-shk" class="r8-cam"><div id="r8-cran" class="r8-cam">
-      <div id="r8-g0" class="r8-bg"><img src="assets/img/lo-bureau.jpg" style="object-position:50% 50%"></div><div class="r8-veil"></div>
+      <div id="r8-g0" class="r8-bg"><img src="assets/img/lo-flanc.jpg" style="object-position:50% 50%"></div><div class="r8-veil"></div>
     </div></div></div>
     <div id="r8-hud" class="r8-cam r8-hudcam">
-      <div id="r8-i0" class="r8-gsrc" style="top:1180px;">MOI, EN 2010</div><i class="r8-fl" id="r8-fl"></i><div class="r8-etq" id="r8-vb0" style="top:760px"><span style="font-size:66px">JE ME DÉBROUILLE</span></div><div class="r8-etq" id="r8-vb1" style="top:910px"><span style="font-size:66px">JE POSE DES QUESTIONS</span></div><div class="r8-etq" id="r8-vb2" style="top:1060px"><span style="font-size:66px">JE TROUVE DES SOLUTIONS</span></div>
+      <i class="r8-fl" id="r8-fl"></i><div class="r8-etq" id="r8-vb0" style="top:760px"><span style="font-size:66px">JE ME DÉBROUILLE</span></div><div class="r8-etq" id="r8-vb1" style="top:910px"><span style="font-size:66px">JE POSE DES QUESTIONS</span></div><div class="r8-etq" id="r8-vb2" style="top:1060px"><span style="font-size:66px">JE TROUVE DES SOLUTIONS</span></div>
     </div>
     <div id="r8-sub" class="r8-sub">
       <div class="r8-chunk sub-chunk" data-out="1.467"><span class="r8-w sub-w" data-cue="0.107">Alors</span> <span class="r8-w sub-w" data-cue="0.484">je</span> <span class="r8-w sub-w" data-cue="0.672">me</span> <span class="r8-w sub-w sub-key" data-cue="0.860">débrouille.</span></div>
@@ -309,8 +309,6 @@
 
       var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }
       bgcut("g0", 0, (DUR + 0.1) - (0), 1.0, 1.12, -30);
-      slot("s", "i0", 0);
-      tl.set($("i0"), { opacity: 1 }, 0); tl.fromTo($("i0"), { scale: 1.15 }, { scale: 1, duration: 0.45, ease: "expo.out", immediateRender: true }, 0);
 
       function typeIn(id, t0, t1) {
         var cs = $(id).querySelectorAll(".r8-ch"), n = cs.length;

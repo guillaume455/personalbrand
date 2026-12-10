@@ -148,15 +148,11 @@ S1_JS = VJS + """
 
 # ---- 2 : 2010, 21 ans, 3 000 € sur la photo
 S2_HUD = FL + ('<div class="§etq" id="§y" style="top:380px"><span style="font-size:150px" id="§yv">2026</span></div>'
-               '<div class="§etq" id="§ag" style="top:620px"><span>21 ANS</span></div>'
-               '<div class="§etq" id="§eu" style="top:810px"><span><b id="§euv" style="font-weight:inherit">0</b> €<small>EN POCHE</small></span></div>')
+               '<div class="§etq" id="§ag" style="top:620px"><span>21 ANS</span></div>')
 S2_JS = VJS + """
       pre("y", { opacity: 0, scale: 1.6, rotation: -6 }); go("y", { opacity: 1, scale: 1, rotation: -3 }, 0, 0.18, "expo.in");
       roll("yv", 2026, 2010, 0.05, Math.max(0.4, atEnd("2010") - 0.1), null); flash(atEnd("2010"));
       pre("ag", { opacity: 0, x: -160 }); go("ag", { opacity: 1, x: 0 }, at("21") - 0.08, 0.22, "expo.out");
-      pre("eu", { opacity: 0, x: 160 }); go("eu", { opacity: 1, x: 0 }, at("3000") - 0.08, 0.22, "expo.out");
-      roll("euv", 0, 3000, at("3000") - 0.05, 0.5, function (v) { return v >= 1000 ? Math.floor(v / 1000) + "\u202f" + ("00" + (v % 1000)).slice(-3) : "" + v; });
-      punch("eu", at("poche"), 1.08);
 """
 
 # ---- 3 : la Lotus entière (2e photo), puis le schéma : le vendeur part hors de France, la voiture reste et vient vers moi ;
@@ -313,8 +309,8 @@ SCENES = [
  dict(id="08-debrouille", name="Je me débrouille", window=(29, 32.5),
       sfx=[("whoosh-short", None, 0, 0.0, .25), ("pop", "débrouille", 1, -.25, .3), ("pop", "questions", 1, -.25, .3), ("sparkle", "solutions", 1, -.25, .25)],
       chunks=["Alors je me *débrouille*.", "Je pose des *questions*.", "Je trouve des *solutions*."],
-      shots=[("lo-bureau", None, "50% 50%")],
-      items=[SRC("MOI, EN 2010", None, 1180)], extra=(LO, S8_HUD, S8_JS)),
+      shots=[("lo-flanc", None, "50% 50%")],
+      items=[], extra=(LO, S8_HUD, S8_JS)),
  dict(id="09-vendue", name="Vendue sans l'acheter", window=(32.5, 36),
       sfx=[("whoosh-short", None, 0, 0.0, .25), ("impact-bass-2", "vends", 1, -.05, .24), ("sparkle", "jamais", 1, -.1, .25)],
       chunks=["Et finalement,", "je *vends* cette Lotus", "sans *jamais*", "avoir eu à *l'acheter*."],
@@ -337,7 +333,7 @@ SCENES = [
 # ---- sons : peu nombreux et discrets (retour du 10/12) ; plus de glitch, de clic ni d'effet cinématique
 SFX = {
     "01-hook": [("whoosh-short", "chèque", 1, -.15, .14), ("pop", "5000", 1, -.05, .16), ("impact-bass-1", "pas", 1, -.05, .14)],
-    "02-2010": [("pop", "21", 1, -.05, .13), ("pop", "3000", 1, -.05, .13)],
+    "02-2010": [("pop", "21", 1, -.05, .13)],
     "03-confie": [("whoosh-short", "part", 1, -.2, .12), ("pop", "acheteur", 1, -.05, .13), ("whoosh-short", "réserve", 1, -.15, .13)],
     "04-dur": [("pop", "dur", 1, -.05, .12)],
     "05-garage": [("pop", "mécanique", 1, -.05, .13), ("impact-bass-2", "rien", 1, -.05, .13)],

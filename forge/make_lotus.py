@@ -15,7 +15,6 @@ P = {  # clé: (source, cx, cy, zoom)
     "aile": (L, .3, .74, 1.6),         # aile avant, clignotant
     "visage": (L, .565, .42, 2.1),     # visage derrière la vitre
     "casquette": (f"{H}/casquette.png", .44, .5, 1.0),
-    "bureau": (f"{H}/bureau-jeune.jpg", .38, .5, 1.0),
     "couloir": (f"{H}/couloir.jpg", .5, .5, 1.0),
 }
 
@@ -71,3 +70,4 @@ run("convert", "/tmp/lo-bgf.png", "/tmp/lo-fg.png", "-gravity", "center", "-geom
 print(f"{OUT}/lo-avant.jpg")
 crop(FP, f"{OUT}/lo-phare.jpg", .47, .55, 1.9)
 print(f"{OUT}/lo-phare.jpg")
+crop(FP, f"{OUT}/lo-flanc.jpg", .74, .5, 1.7)
