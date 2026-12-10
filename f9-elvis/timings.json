@@ -1,0 +1,106 @@
+{
+ "provisional": false,
+ "total": 54.067,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "12 mètres, une guitare",
+   "start": 0.0,
+   "end": 4.4,
+   "dur": 4.4,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "12 mètres de long. En forme de guitare. Disparue depuis des décennies."
+  },
+  {
+   "n": 2,
+   "id": "02-improbable",
+   "name": "La plus improbable",
+   "start": 4.4,
+   "end": 8.233,
+   "dur": 3.833,
+   "src": "compositions/frames/02-improbable.html",
+   "vo": "De toutes les voitures que j'ai vendues depuis 2010, c'est la plus improbable."
+  },
+  {
+   "n": 3,
+   "id": "03-origine",
+   "name": "Cadillac 1970, Jay Ohrberg",
+   "start": 8.233,
+   "end": 14.433,
+   "dur": 6.2,
+   "src": "compositions/frames/03-origine.html",
+   "vo": "À l'origine, une Cadillac de 1970, transformée par Jay Ohrberg en hommage à Elvis Presley."
+  },
+  {
+   "n": 4,
+   "id": "04-retrouve",
+   "name": "Devine où",
+   "start": 14.433,
+   "end": 18.2,
+   "dur": 3.767,
+   "src": "compositions/frames/04-retrouve.html",
+   "vo": "Et devine où je la retrouve ? En France, chez un collectionneur."
+  },
+  {
+   "n": 5,
+   "id": "05-epave",
+   "name": "L'épave",
+   "start": 18.2,
+   "end": 22.2,
+   "dur": 4.0,
+   "src": "compositions/frames/05-epave.html",
+   "vo": "Elle ne roule plus, la peinture tombe en lambeaux… mais je décide de l'acheter."
+  },
+  {
+   "n": 6,
+   "id": "06-medias",
+   "name": "Tout s'emballe",
+   "start": 22.2,
+   "end": 28.5,
+   "dur": 6.3,
+   "src": "compositions/frames/06-medias.html",
+   "vo": "Et là, tout s'emballe. Radio, télé, presse… Plus de 50 journalistes du monde entier me contactent."
+  },
+  {
+   "n": 7,
+   "id": "07-appel",
+   "name": "L'appel des États-Unis",
+   "start": 28.5,
+   "end": 35.133,
+   "dur": 6.633,
+   "src": "compositions/frames/07-appel.html",
+   "vo": "Jusqu'au jour où je reçois un appel des États-Unis. Le propriétaire d'un musée de plus de 2 500 véhicules veut me l'acheter."
+  },
+  {
+   "n": 8,
+   "id": "08-traversee",
+   "name": "La traversée",
+   "start": 35.133,
+   "end": 41.533,
+   "dur": 6.4,
+   "src": "compositions/frames/08-traversee.html",
+   "vo": "On conclut la vente. Elle traverse l'Atlantique, elle est entièrement restaurée et dévoilée le jour de l'anniversaire d'Elvis."
+  },
+  {
+   "n": 9,
+   "id": "09-floride",
+   "name": "Exposée en Floride",
+   "start": 41.533,
+   "end": 44.167,
+   "dur": 2.634,
+   "src": "compositions/frames/09-floride.html",
+   "vo": "Aujourd'hui, elle est exposée en Floride."
+  },
+  {
+   "n": 10,
+   "id": "10-valeur",
+   "name": "La valeur",
+   "start": 44.167,
+   "end": 54.067,
+   "dur": 9.9,
+   "src": "compositions/frames/10-valeur.html",
+   "vo": "Dans l'automobile, ce qui compte, ce n'est pas la voiture que tu as. C'est la valeur que tu sais donner à ce que tu vends. Et ça, c'est un métier."
+  }
+ ]
+}

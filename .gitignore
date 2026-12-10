@@ -81,3 +81,8 @@ f*-*/cover/*.jpg
 f*-*/cover/*.png
 f*-*/assets/img/wm-*.jpg
 f*-*/assets/img/h-*.jpg
+# Reel « voiture guitare » : photos personnelles préparées par forge/make_elvis.py, et livrables (vidéo, cover, voix)
+f*-*/assets/img/el-*.jpg
+reel - voiture guitare/*.mp4
+reel - voiture guitare/*.jpg
+reel - voiture guitare/*.mp3

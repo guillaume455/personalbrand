@@ -27,6 +27,8 @@ COVERS = {  # project: (title lines, key word underlined in bronze, subtitle, ph
     "f6-moteurs": (["3 MOTEURS", "AVEC LESQUELS", "JE NE PRENDS", "AUCUN RISQUE"], "RISQUE", "TU EN AS DÉJÀ EU UN ?", "banque/covers/pt308-cc0.jpg", "40% 50%"),
     "f7-histoire": (["21 ANS,", "3 000 €", "ET ZÉRO STOCK"], "STOCK", "16 ANS APRÈS : +100 AGENCES", "banque/covers/histoire-casquette.jpg", "50% 50%", "grayscale(.25) brightness(.82) contrast(1.05)"),
     "f8-verites": (["40 HEURES", "DE TRAVAIL,", "0 € GAGNÉ"], "0 €", "3 VÉRITÉS QU'ON NE TE DIT PAS", "banque/covers/verites-fauteuil.jpg", "55% 50%", "grayscale(.1) brightness(.8) contrast(1.05) saturate(1.1)"),
+    "f9-elvis": (["12 MÈTRES", "DE LONG"], "12 MÈTRES", "VENDUE À UN MUSÉE AMÉRICAIN", "banque/forge/el-capot1.jpg", "50% 50%",
+                 "saturate(1.05) brightness(.8) contrast(1.05)"),
     "chiffres": (["LE MARCHÉ", "DE L'OCCASION", "EN 5 CHIFFRES"], "CHIFFRES", "SOURCES 2025", "banque/covers/aerien-parking.jpg", "50% 50%"),
 }
 CHROME = "/opt/pw-browsers/chromium_headless_shell"
