@@ -1,0 +1,341 @@
+<template>
+  <style>
+    @font-face { font-family: "Fujecka Titre"; src: url("assets/fonts/charte/FUJECKA-ExtraBold.ttf") format("truetype"); font-weight: 100 900; }
+    @font-face { font-family: "Fujecka Texte"; src: url("assets/fonts/charte/FUJECKA-Bold.ttf") format("truetype"); font-weight: 100 900; }
+    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #F8F6F3;
+      font-family: "Fujecka Texte", sans-serif; -webkit-font-smoothing: antialiased; }
+    .r1-ground { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #0A0A0A; overflow: hidden; }
+    .r1-halo { position: absolute; width: 1200px; height: 1200px; margin: -600px 0 0 -600px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(139,115,85,0.15) 0%, rgba(139,115,85,0.09) 38%, rgba(139,115,85,0.03) 70%, rgba(139,115,85,0) 100%); }
+    .r1-grain { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0.04; mix-blend-mode: screen; pointer-events: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
+      background-size: 240px 240px; }
+    .r1-cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 900px; }
+    .r1-hudcam { transform-origin: 540px 600px; }
+    .r1-abs { position: absolute; }
+
+    /* title: Anton caps, white, centred (title zone y 260-640), orange stroke drawn under the last line */
+    .r1-title { position: absolute; left: 60px; width: 960px; text-align: center; font-family: "Fujecka Titre", sans-serif; line-height: 1.2;
+      text-transform: uppercase; color: #F8F6F3; white-space: nowrap; }
+    .r1-tline { position: relative; display: inline-block; opacity: 0; }
+    .r1-stilt { position: absolute; left: -0.078em; right: -0.078em; bottom: -0.02em; height: 0.11em; display: block;
+      transform: rotate(-1.5deg); transform-origin: 0 50%; }
+    .r1-stk { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; background: #8B7355;
+      border-radius: 999px; clip-path: polygon(0 0, 100% 32%, 100% 68%, 0 100%); transform-origin: 0 50%; transform: scaleX(0); }
+
+    /* cash-register counter: one rolling column per digit */
+    .r1-odo { display: inline-block; white-space: nowrap; line-height: 1.15em; height: 1.15em; vertical-align: top; }
+    .r1-oc { display: inline-block; height: 1.15em; overflow: hidden; vertical-align: top; }
+    .r1-ocol { display: block; }
+    .r1-ocol span { display: block; height: 1.15em; line-height: 1.15em; text-align: center; }
+    .r1-os { display: inline-block; height: 1.15em; line-height: 1.15em; vertical-align: top; }
+
+    /* the stage: two buyers, the car between them */
+    .r1-floor { position: absolute; left: 40px; top: 1081px; width: 960px; height: 3px;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.14) 20%, rgba(255,255,255,0.14) 80%, rgba(255,255,255,0)); }
+    .r1-person { position: absolute; transform-origin: 50% 100%; }
+    .r1-pl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+    .r1-pgrey { fill: #2b2b2b; }
+    .r1-pwhite { fill: #F8F6F3; opacity: 0; }
+    .r1-porange { fill: #8B7355; opacity: 0; }
+    .r1-glow { position: absolute; width: 420px; height: 420px; border-radius: 50%; opacity: 0;
+      background: radial-gradient(closest-side, rgba(139,115,85,0.55), rgba(139,115,85,0.18) 55%, rgba(139,115,85,0)); }
+    .r1-car { position: absolute; transform-origin: 50% 100%; }
+    .r1-car svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; fill: none;
+      stroke-linecap: round; stroke-linejoin: round; }
+
+    /* subtitles: the voice word by word in the band y 1260-1440, the key word turns orange */
+    .r1-sub { position: absolute; left: 0; top: 1260px; width: 1080px; height: 180px; pointer-events: none; }
+    .r1-chunk { position: absolute; left: 40px; top: 55px; width: 1000px; text-align: center; white-space: nowrap;
+      font: 700 76px/90px "Fujecka Texte", sans-serif; color: #F8F6F3; text-shadow: 0 3px 18px rgba(0,0,0,0.7); }
+    .r1-w { display: inline-block; opacity: 0; }
+
+    .r1-bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; opacity: 0; }
+    .r1-bg img, .r1-bg .r1-spr { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) brightness(0.62) contrast(1.06); }
+    .r1-spr { background-repeat: no-repeat; background-size: 800% 600%; }
+    .r1-veil { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none;
+      background: linear-gradient(rgba(10,10,10,0.82) 0%, rgba(10,10,10,0.35) 30%, rgba(10,10,10,0.1) 48%, rgba(10,10,10,0.55) 64%, rgba(10,10,10,0.9) 82%, #0A0A0A 100%); }
+
+    .r1-big { position: absolute; left: 40px; width: 1000px; text-align: center; font: 150px/1.02 "Fujecka Titre", sans-serif; color: #F8F6F3;
+      text-shadow: 0 6px 30px rgba(0,0,0,0.6); }
+    .r1-strk { position: relative; display: inline-block; }
+    .r1-strk i { position: absolute; left: -4%; right: -4%; top: 46%; height: 0.11em; background: #8B7355; border-radius: 999px;
+      transform-origin: 0 50%; transform: scaleX(0); display: block; }
+
+    .r1-gbig { position: absolute; left: 30px; width: 1020px; text-align: center; font: 170px/1.02 "Fujecka Titre", sans-serif; color: #F8F6F3;
+      text-shadow: 0 8px 40px rgba(0,0,0,0.7); opacity: 0; white-space: nowrap; }
+    .r1-gkick { position: absolute; left: 40px; width: 1000px; text-align: center; font: 58px/1.1 "Fujecka Titre", sans-serif; color: #F8F6F3;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.8); opacity: 0; }
+    .r1-gst { position: absolute; left: 0; width: 1080px; text-align: center; opacity: 0; }
+    .r1-gst span { display: inline-block; padding: 14px 32px; border: 6px solid #8B7355; border-radius: 10px; background: rgba(10,10,10,0.88);
+      font: 70px/1.05 "Fujecka Titre", sans-serif; color: #F8F6F3; transform: rotate(-5deg); }
+    .r1-gsrc { position: absolute; left: 40px; width: 1000px; text-align: center; font: 30px/1.2 "Fujecka Texte", sans-serif; color: #F8F6F3; opacity: 0;
+      letter-spacing: 0.08em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
+    .r1-title { text-shadow: 0 6px 30px rgba(0,0,0,0.75); }
+    .r1-vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.66) contrast(1.05); }
+
+    #r1-ground { background: radial-gradient(ellipse 130% 75% at 50% 40%, #3b3229 0%, #221d18 48%, #100e0d 100%) !important; }
+    .r1-num { position: absolute; left: 0; width: 1080px; text-align: center; font: 220px/1 "Fujecka Titre", sans-serif; color: #F8F6F3; opacity: 0; }
+    .r1-bw { position: absolute; left: 100px; width: 880px; opacity: 0; }
+    .r1-bh { display: flex; align-items: center; gap: 18px; margin: 0 0 16px 8px; font: 36px/1 "Fujecka Texte", sans-serif; color: #F8F6F3; }
+    .r1-bh i { display: inline-block; width: 58px; height: 58px; border-radius: 50%; border: 3px solid #F8F6F3; }
+    .r1-bh b { font-weight: inherit; padding: 2px 8px; border-radius: 8px; }
+    .r1-bub { position: relative; background: #F8F6F3; color: #0A0A0A; border-radius: 34px 34px 34px 8px; padding: 30px 38px;
+      font: 56px/1.28 "Fujecka Texte", sans-serif; box-shadow: 0 24px 70px rgba(0,0,0,0.5); overflow: hidden; }
+    .r1-ch { opacity: 0; }
+    .r1-hl { border-radius: 8px; padding: 0 4px; }
+    .r1-sk { position: absolute; left: -20px; right: -20px; top: 50%; height: 12px; margin-top: -6px; background: #8B7355;
+      border-radius: 8px; transform-origin: 0 50%; transform: rotate(-3deg) scaleX(0); }
+    .r1-xt { position: absolute; left: 30px; width: 1020px; text-align: center; font: 92px/1.06 "Fujecka Titre", sans-serif; color: #F8F6F3;
+      opacity: 0; text-shadow: 0 6px 30px rgba(0,0,0,0.6); }
+    .r1-fl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #F8F6F3; opacity: 0; pointer-events: none; }
+    .r1-vu { margin: 14px 12px 0 0; text-align: right; font: 34px/1 "Fujecka Texte", sans-serif; color: #F8F6F3; opacity: 0; letter-spacing: 0.04em; }
+    .r1-bg img, .r1-vid { filter: saturate(0.9) brightness(0.86) contrast(1.05) !important; }
+    .r1-veil { background: linear-gradient(rgba(10,10,10,0.6) 0%, rgba(10,10,10,0.22) 28%, rgba(10,10,10,0.18) 55%, rgba(10,10,10,0.5) 74%, rgba(10,10,10,0.82) 100%) !important; }
+    .r1-ico { position: absolute; left: 470px; width: 140px; height: 140px; overflow: visible; fill: none; stroke-linecap: round;
+      stroke-linejoin: round; stroke-width: 11; opacity: 0; }
+
+    .r1-cnt { position: absolute; left: 0; top: 236px; width: 1080px; text-align: center; font: 60px/1 "Fujecka Titre", sans-serif; color: #F8F6F3;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.7); }
+    .r1-trk { position: absolute; left: 290px; top: 316px; width: 500px; height: 10px; border-radius: 6px; background: rgba(248,246,243,0.22); overflow: hidden; }
+    .r1-trk i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #8B7355; transform-origin: 0 50%; }
+    .r1-card { position: absolute; left: 80px; width: 920px; box-sizing: border-box; background: #F8F6F3; color: #0A0A0A; border-radius: 36px;
+      padding: 38px 40px 38px 190px; font: 66px/1.04 "Fujecka Titre", sans-serif; box-shadow: 0 26px 80px rgba(0,0,0,0.55); opacity: 0; }
+    .r1-card svg { position: absolute; left: 40px; top: 50%; width: 120px; height: 120px; margin-top: -60px; fill: none; stroke: #0A0A0A;
+      stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+    .r1-big { padding: 50px 46px 50px 200px; font-size: 76px; border: 8px solid #8B7355; }
+    .r1-li { position: absolute; width: 120px; height: 120px; overflow: visible; fill: none; stroke: #F8F6F3; stroke-width: 8;
+      stroke-linecap: round; stroke-linejoin: round; opacity: 0; filter: drop-shadow(0 4px 14px rgba(0,0,0,0.7)); }
+    .r1-qm { position: absolute; left: 0; top: 990px; width: 1080px; text-align: center; font: 210px/1 "Fujecka Titre", sans-serif; color: #8B7355; opacity: 0;
+      text-shadow: 0 6px 30px rgba(0,0,0,0.6); }
+    .r1-row { position: absolute; left: 90px; width: 900px; height: 110px; border-radius: 24px; background: rgba(10,10,10,0.72);
+      border: 2px solid rgba(248,246,243,0.18); opacity: 0; }
+    .r1-row svg.r1-ri { position: absolute; left: 26px; top: 15px; width: 80px; height: 80px; fill: none; stroke: #F8F6F3; stroke-width: 9;
+      stroke-linecap: round; stroke-linejoin: round; }
+    .r1-row b { position: absolute; left: 136px; top: 0; line-height: 110px; font: 50px/110px "Fujecka Titre", sans-serif; color: #F8F6F3; font-weight: inherit; }
+    .r1-row .r1-bx { position: absolute; right: 24px; top: 20px; width: 70px; height: 70px; border: 5px solid #F8F6F3; border-radius: 14px; box-sizing: border-box; }
+    .r1-row .r1-bx i { position: absolute; inset: -5px; border-radius: 14px; background: #8B7355; opacity: 0; }
+    .r1-row .r1-bx svg { position: absolute; left: 4px; top: 4px; width: 52px; height: 52px; fill: none; stroke: #F8F6F3; stroke-width: 9;
+      stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+    .r1-tag { position: absolute; top: 880px; width: 440px; box-sizing: border-box; padding: 26px 20px; text-align: center; border: 5px solid #8B7355;
+      border-radius: 22px; background: rgba(10,10,10,0.84); font: 50px/1.08 "Fujecka Titre", sans-serif; color: #F8F6F3; opacity: 0; }
+
+    #r1-ground { background: radial-gradient(ellipse 130% 80% at 50% 38%, #5a4a39 0%, #2c241d 55%, #15110e 100%) !important; }
+    .r1-bg img, .r1-vid { filter: saturate(1.18) brightness(1.06) contrast(1.05) !important; }
+    .r1-veil { background: linear-gradient(rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.0) 24%, rgba(10,10,10,0.0) 56%, rgba(10,10,10,0.5) 72%,
+      rgba(10,10,10,0.72) 100%) !important; }
+    #r1-cream { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0;
+      background: radial-gradient(ellipse 120% 80% at 50% 36%, #FFFFFF 0%, #F8F6F3 50%, #E9E0D2 100%); }
+    #r1-cream i { position: absolute; border-radius: 50%; background: rgba(139,115,85,0.16); }
+    .r1-dk { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "Fujecka Titre", sans-serif; color: #0A0A0A; opacity: 0; line-height: 1; }
+    .r1-br { color: #8B7355; }
+    .r1-ul { position: absolute; height: 12px; border-radius: 8px; background: #8B7355; transform: scaleX(0); transform-origin: 0 50%; }
+    .r1-stp { position: absolute; left: 0; width: 1080px; text-align: center; opacity: 0; }
+    .r1-stp span { display: inline-block; padding: 14px 40px 8px; border: 10px solid #8B7355; border-radius: 18px; font: 120px/1 "Fujecka Titre", sans-serif;
+      color: #8B7355; background: rgba(248,246,243,0.94); transform: rotate(-8deg); box-shadow: 0 24px 70px rgba(0,0,0,0.35); }
+    .r1-tg { position: absolute; left: 110px; width: 860px; box-sizing: border-box; padding: 22px 30px; border-radius: 26px; background: #F8F6F3;
+      color: #0A0A0A; font: 58px/1 "Fujecka Titre", sans-serif; box-shadow: 0 20px 60px rgba(0,0,0,0.45); opacity: 0; overflow: hidden; }
+    .r1-tg em { position: absolute; left: 20px; right: 20px; top: 50%; height: 10px; margin-top: -5px; border-radius: 6px; background: #8B7355;
+      transform: scaleX(0); transform-origin: 0 50%; font-style: normal; }
+  </style>
+
+  <div id="root" data-composition-id="01-hook" data-width="1080" data-height="1920" data-duration="5.533">
+    <div id="r1-ground" class="clip r1-ground" data-start="0" data-duration="5.533" data-track-index="0">
+      <div id="r1-halo" class="r1-halo" style="left:540px;top:900px"></div>
+      <div class="r1-grain"></div>
+    </div>
+    <div id="r1-push" class="r1-cam"><div id="r1-shk" class="r1-cam"><div id="r1-cran" class="r1-cam">
+      <div id="r1-g0" class="r1-bg"><video id="r1-g0v" class="clip r1-vid" src="assets/vid/showroom.mp4" muted playsinline data-start="0.0" data-duration="4.381" data-media-start="0" data-track-index="30"></video></div><div id="r1-g1" class="r1-bg"><video id="r1-g1v" class="clip r1-vid" src="assets/vid/achat-concession.mp4" muted playsinline data-start="4.331" data-duration="1.252" data-media-start="0" data-track-index="31"></video></div><div class="r1-veil"></div>
+    </div></div></div>
+    <div id="r1-hud" class="r1-cam r1-hudcam">
+      <div class="r1-title" id="r1-i0" style="top:230px;font-size:92px;"><span class="r1-tline" id="r1-i0-0">BIENVENUE DANS</span><br><span class="r1-tline" id="r1-i0-1">LE COMMERCE AUTO<i class="r1-stilt"><i class="r1-stk" id="r1-i0-s"></i></i></span></div><div id="r1-cream"><i style="left:-180px;top:-160px;width:620px;height:620px"></i><i style="left:760px;top:1380px;width:520px;height:520px"></i></div><svg id="r1-clk" viewBox="0 0 140 140" style="position:absolute;left:440px;top:300px;width:200px;height:200px;overflow:visible;fill:none;stroke:#0A0A0A;stroke-width:9;stroke-linecap:round;opacity:0"><circle cx="70" cy="70" r="56"/><path id="r1-hh" d="M70 70 V36"/><path id="r1-mh" d="M70 70 H100"/></svg><div class="r1-dk" id="r1-h" style="top:540px;font-size:300px"><span id="r1-hv">0</span> H</div><div class="r1-dk" id="r1-sem" style="top:860px;font-size:64px">DANS LA SEMAINE</div><div class="r1-stp" id="r1-eur" style="top:1010px"><span>0 € GAGNÉ</span></div><i class="r1-fl" id="r1-fl"></i>
+    </div>
+    <div id="r1-sub" class="r1-sub">
+      <div class="r1-chunk sub-chunk" data-out="0.762"><span class="r1-w sub-w" data-cue="0.020">Tu</span> <span class="r1-w sub-w" data-cue="0.180">peux</span> <span class="r1-w sub-w" data-cue="0.341">travailler</span></div>
+      <div class="r1-chunk sub-chunk" data-out="1.343"><span class="r1-w sub-w sub-key" data-cue="0.822">40</span> <span class="r1-w sub-w" data-cue="1.143">heures</span></div>
+      <div class="r1-chunk sub-chunk" data-out="1.886"><span class="r1-w sub-w" data-cue="1.304">dans</span> <span class="r1-w sub-w" data-cue="1.464">la</span> <span class="r1-w sub-w sub-key" data-cue="1.625">semaine</span></div>
+      <div class="r1-chunk sub-chunk" data-out="2.688"><span class="r1-w sub-w" data-cue="1.946">et</span> <span class="r1-w sub-w" data-cue="2.106">ne</span> <span class="r1-w sub-w" data-cue="2.267">pas</span> <span class="r1-w sub-w" data-cue="2.427">gagner</span></div>
+      <div class="r1-chunk sub-chunk" data-out="3.630"><span class="r1-w sub-w" data-cue="2.748">un</span> <span class="r1-w sub-w" data-cue="2.909">seul</span> <span class="r1-w sub-w sub-key" data-cue="3.069">euro.</span></div>
+      <div class="r1-chunk sub-chunk" data-out="4.075"><span class="r1-w sub-w" data-cue="3.690">Bienvenue</span></div>
+      <div class="r1-chunk sub-chunk" data-out="4.667"><span class="r1-w sub-w" data-cue="4.135">dans</span> <span class="r1-w sub-w" data-cue="4.283">le</span> <span class="r1-w sub-w" data-cue="4.431">commerce</span></div>
+      <div class="r1-chunk sub-chunk"><span class="r1-w sub-w sub-key" data-cue="4.727">automobile.</span></div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script>
+    (function () {
+      var FID = "01-hook", P = "r1-", DUR = 5.533;
+      // word cues of this scene (local seconds), written by build.py from the voice timings
+      var W = [["tu", 0.02, 0.18], ["peux", 0.18, 0.341], ["travailler", 0.341, 0.822], ["40", 0.822, 1.143], ["heures", 1.143, 1.304], ["dans", 1.304, 1.464], ["la", 1.464, 1.625], ["semaine", 1.625, 1.946], ["et", 1.946, 2.106], ["ne", 2.106, 2.267], ["pas", 2.267, 2.427], ["gagner", 2.427, 2.748], ["un", 2.748, 2.909], ["seul", 2.909, 3.069], ["euro", 3.069, 3.39], ["bienvenue", 3.69, 4.135], ["dans", 4.135, 4.283], ["le", 4.283, 4.431], ["commerce", 4.431, 4.727], ["automobile", 4.727, 5.32]];
+
+      var root = document.querySelector('[data-composition-id="' + FID + '"]');
+      function $(id) { var e = root.querySelector("#" + P + id); if (!e) throw new Error(FID + ": #" + P + id + " missing"); return e; }
+      var tl = gsap.timeline({ paused: true });
+      // word cues: at("virement") = local start of that word in this scene, at("même", 2) = its 2nd occurrence
+      function at(w, n) { n = n || 1; var k = 0; for (var i = 0; i < W.length; i++) { if (W[i][0] === w && ++k === n) return W[i][1]; } throw new Error(FID + ": cue " + w + " #" + n); }
+      function atEnd(w, n) { n = n || 1; var k = 0; for (var i = 0; i < W.length; i++) { if (W[i][0] === w && ++k === n) return W[i][2]; } throw new Error(FID + ": cue " + w + " #" + n); }
+      // state-tracked tweens: every tween is a fromTo from the last known value (seek-safe)
+      var S = {};
+      function cur(id) { return S[id] || (S[id] = { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 }); }
+      function init(id, p) { var c = cur(id); for (var k in p) c[k] = p[k]; }
+      function pre(id, p) { init(id, p); tl.set($(id), p, 0); }
+      function go(id, p, t, d, ease) {
+        var c = cur(id), from = {}, to = { duration: d == null ? 0.3 : d, ease: ease || "power3.out", immediateRender: false };
+        for (var k in p) { from[k] = (k in c) ? c[k] : 0; to[k] = p[k]; c[k] = p[k]; }
+        tl.fromTo($(id), from, to, Math.max(0, t));
+      }
+      function slam(id, t, o) {
+        o = o || {}; var c = cur(id);
+        tl.fromTo($(id), { opacity: 0, scale: o.s || 1.25, filter: "blur(10px)" },
+          { opacity: 1, scale: 1, filter: "blur(0px)", duration: o.d || 0.18, ease: "expo.out", immediateRender: false }, Math.max(0, t));
+        c.opacity = 1; c.scale = 1;
+      }
+      function stroke(tid, t) {
+        tl.fromTo($(tid + "-s"), { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, Math.max(0, t));
+      }
+      function draw(id, t, d, ease) {
+        var el = $(id), len = 1000;
+        try { len = Math.ceil(el.getTotalLength()) + 2; } catch (e) {}
+        el.style.strokeDasharray = len; el.style.strokeDashoffset = len;
+        tl.fromTo(el, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: d || 0.3, ease: ease || "power3.out", immediateRender: false }, Math.max(0, t));
+      }
+      function cam(x, y, s, t, d, ease) { go("cran", { x: x, y: y, scale: s }, t, d || 0.45, ease || "power3.inOut"); }
+      function shake(id, t, amp) {
+        var e = $(id), a = amp || 14, k = [a, -a * 0.8, a * 0.55, -a * 0.3, 0];
+        for (var i = 0; i < k.length; i++) tl.fromTo(e, { x: i ? k[i - 1] : 0 }, { x: k[i], duration: 0.045, ease: "sine.inOut", immediateRender: false }, t + i * 0.045);
+      }
+      function wobble(id, t, deg) {
+        var e = $(id), a = deg || 4, k = [a, -a, a * 0.6, -a * 0.4, 0];
+        for (var i = 0; i < k.length; i++) tl.fromTo(e, { rotation: i ? k[i - 1] : 0 }, { rotation: k[i], duration: 0.06, ease: "sine.inOut", immediateRender: false }, t + i * 0.06);
+      }
+      // a buyer's light: grey | white | orange | dim
+      function lit(p, m, t, d) {
+        d = d || 0.3;
+        go(p + "-w", { opacity: m === "white" ? 1 : 0 }, t, d);
+        go(p + "-o", { opacity: m === "orange" ? 1 : 0 }, t, d);
+        go(p + "-glow", { opacity: m === "orange" ? 1 : 0 }, t, d);
+        go(p, { opacity: m === "dim" ? 0.3 : 1 }, t, d);
+      }
+      // cash-register counter: every digit column rolls to its target, the two last spin twice
+      var O = {};
+      function odo(id, t, d, o) {
+        o = o || {}; var el = $(id);
+        var to = (o.to || el.getAttribute("data-to")).replace(/\D/g, "");
+        var cols = el.querySelectorAll(".odo-col"), n = cols.length, st = O[id], i;
+        if (to.length !== n) throw new Error(FID + ": odo " + id + " digits " + to);
+        if (!st) {
+          var fr = (o.from || "").replace(/\D/g, ""); while (fr.length < n) fr = "0" + fr;
+          st = O[id] = { pos: [], op: [] };
+          for (i = 0; i < n; i++) { st.pos[i] = +fr[i]; st.op[i] = 1; tl.set(cols[i], { yPercent: -100 * st.pos[i] / 30 }, 0); }
+        }
+        var lead = true;
+        for (i = 0; i < n; i++) {
+          var a = st.pos[i] % 10, b = +to[i], low = n - i <= 2;
+          var spin = a !== b || (low && o.spinLow !== false);
+          var ib = spin ? b + 10 * (low ? 2 : 1) : a;
+          if (b !== 0) lead = false;
+          if (ib !== a) tl.fromTo(cols[i], { yPercent: -100 * a / 30 }, { yPercent: -100 * ib / 30,
+            duration: d * (0.5 + 0.5 * (i + 1) / n), ease: "power3.out", immediateRender: false }, Math.max(0, t));
+          st.pos[i] = ib;
+          if (o.dimLead) {
+            var op = lead && i < n - 1 ? 0.12 : 1;
+            if (op !== st.op[i]) { tl.fromTo(cols[i].parentNode, { opacity: st.op[i] }, { opacity: op, duration: 0.2, immediateRender: false }, op < 1 ? t + d * 0.7 : t); st.op[i] = op; }
+          }
+        }
+      }
+      // subtitles: each word 1 frame before its cue, the chunk leaves at data-out
+      function subs() {
+        Array.prototype.forEach.call($("sub").querySelectorAll(".sub-chunk"), function (ch) {
+          Array.prototype.forEach.call(ch.querySelectorAll(".sub-w"), function (w) {
+            var t = Math.max(0, parseFloat(w.getAttribute("data-cue")) - 1 / 30);
+            tl.fromTo(w, { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power3.out", immediateRender: false }, t);
+            if (w.classList.contains("sub-key")) tl.fromTo(w, { color: "#F8F6F3" }, { color: "#8B7355", duration: 0.12, ease: "power3.out", immediateRender: false }, t);
+          });
+          var out = ch.getAttribute("data-out");
+          if (out) tl.fromTo(ch, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(6px)", duration: 0.1, ease: "power3.out", immediateRender: false }, parseFloat(out));
+        });
+      }
+
+      tl.fromTo($("push"), { scale: 1 }, { scale: 1 + Math.min(0.012 * DUR, 0.05), duration: DUR, ease: "none" }, 0);
+      tl.fromTo($("hud"), { scale: 1 }, { scale: 1 + 0.005 * DUR, duration: DUR, ease: "none" }, 0);
+
+      // photo burst: hard cuts from one photo to the next (each shown from times[k])
+      function burst(id, times, fade) {
+        var imgs = $(id).querySelectorAll("img");
+        for (var k = 0; k < imgs.length && k < times.length; k++) {
+          tl.set(imgs[k], { opacity: 1 }, Math.max(0, times[k]));
+          if (k > 0) tl.set(imgs[k - 1], { opacity: 0 }, Math.max(0, times[k]) + 0.001);
+        }
+      }
+      // video as a sprite sheet (cols x rows frames, 12 fps), played from t for dur seconds, holding its last frame
+      function sprite(id, t, dur, n, cols, fps) {
+        var el = $(id), rows = Math.ceil(n / cols), step = 1 / (fps || 12), f = 0;
+        for (var x = 0; x * step < dur; x++) {
+          var k = Math.min(f, n - 1), cx = k % cols, cy = Math.floor(k / cols);
+          tl.set(el, { backgroundPosition: (cx * 100 / (cols - 1)) + "% " + (cy * 100 / (rows - 1)) + "%" }, t + x * step);
+          f++;
+        }
+      }
+
+      // cut to a full-frame photo at t (hard cut), with a slow push-in until the next cut
+      var BGS = [];
+      function bgcut(id, t, dur, z0, z1, ox) {
+        tl.set($(id), { opacity: 1 }, Math.max(0, t));
+        BGS.forEach(function (b) { if (b[0] !== id && b[1] < t) tl.set($(b[0]), { opacity: 0 }, Math.max(0, t) + 0.001); });
+        BGS.push([id, t]);
+        tl.fromTo($(id), { scale: z0 || 1.0, x: 0 }, { scale: z1 || 1.12, x: ox || 0, duration: dur, ease: "none", immediateRender: t <= 0 }, Math.max(0, t));
+      }
+
+      var SL = {}; function slot(s, id, t) { if (SL[s]) go(SL[s], { opacity: 0 }, t - 0.02, 0.08); SL[s] = id; }
+      bgcut("g0", 0, (Math.max(0.02, at("commerce", 1) + (-0.1))) - (0), 1.0, 1.12, -30);
+      bgcut("g1", Math.max(0.02, at("commerce", 1) + (-0.1)), (DUR + 0.1) - (Math.max(0.02, at("commerce", 1) + (-0.1))), 1.14, 1.0, 30);
+      slot("t", "i0", Math.max(0.02, at("bienvenue", 1) + (-0.12)));
+      slam("i0-0", Math.max(0.02, at("bienvenue", 1) + (-0.12)) + 0.0);
+      slam("i0-1", Math.max(0.02, at("bienvenue", 1) + (-0.12)) + 0.14);
+      stroke("i0", Math.max(0.02, at("bienvenue", 1) + (-0.12)) + 0.48000000000000004);
+
+      function typeIn(id, t0, t1) {
+        var cs = $(id).querySelectorAll(".r1-ch"), n = cs.length;
+        for (var i = 0; i < n; i++) tl.set(cs[i], { opacity: 1 }, Math.max(0, t0 + (t1 - t0) * i / n));
+      }
+      function strikeIn(id, t) {
+        tl.fromTo($(id), { scaleX: 0, rotation: -3 }, { scaleX: 1, rotation: -3, duration: 0.28, ease: "power3.out", immediateRender: false }, Math.max(0, t));
+      }
+      function popIn(id, t, s) { pre(id, { opacity: 0, scale: s || 0.9, y: 30 }); go(id, { opacity: 1, scale: 1, y: 0 }, t, 0.3, "back.out(1.6)"); }
+      function hideAt(id, t) { go(id, { opacity: 0 }, t, 0.15); }
+      function shake(id, t) { tl.fromTo($(id), { x: 0 }, { x: 16, duration: 0.045, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, Math.max(0, t)); }
+      function flash(t) { tl.fromTo($("fl"), { opacity: 0.55 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, Math.max(0, t)); }
+
+      function bar(n, t) { tl.fromTo($("bar"), { scaleX: (n - 1) / 3 }, { scaleX: n / 3, duration: 0.45, ease: "power3.out", immediateRender: false }, Math.max(0, t)); }
+      function cardIn(id, t) { pre(id, { opacity: 0, x: -140, rotation: -2 }); go(id, { opacity: 1, x: 0, rotation: 0 }, t, 0.4, "expo.out"); }
+
+      function creamOn(t, d) { tl.fromTo($("cream"), { opacity: 0 }, { opacity: 1, duration: d === undefined ? 0.16 : d, immediateRender: t <= 0 }, Math.max(0, t));
+        tl.set(root.querySelectorAll(".sub-chunk"), { color: "#0A0A0A", textShadow: "none" }, Math.max(0, t)); }
+      function creamOff(t) { tl.fromTo($("cream"), { opacity: 1 }, { opacity: 0, duration: 0.14, immediateRender: false }, t);
+        tl.set(root.querySelectorAll(".sub-chunk"), { color: "#F8F6F3", textShadow: "0 3px 18px rgba(0,0,0,0.7)" }, t); }
+      function punch(id, t, s) { tl.fromTo($(id), { scale: 1 }, { scale: s || 1.12, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, Math.max(0, t)); }
+      function roll(id, a, b, t, d, fmt) { var o = { v: a };
+        tl.fromTo(o, { v: a }, { v: b, duration: d, ease: "power2.out", immediateRender: false,
+          onUpdate: function () { $(id).textContent = fmt ? fmt(Math.round(o.v)) : Math.round(o.v); } }, Math.max(0, t)); }
+      function ulIn(id, t) { tl.fromTo($(id), { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, Math.max(0, t)); }
+
+      creamOn(0, 0);
+      tl.set($("clk"), { opacity: 1 }, 0); tl.fromTo($("clk"), { scale: 0.4, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2)", immediateRender: true }, 0);
+      tl.fromTo($("hh"), { rotation: 0 }, { rotation: 720, svgOrigin: "70 70", duration: 1.6, ease: "power2.inOut", immediateRender: true }, 0.1);
+      tl.fromTo($("mh"), { rotation: 0 }, { rotation: 4320, svgOrigin: "70 70", duration: 1.6, ease: "power2.inOut", immediateRender: true }, 0.1);
+      tl.set($("h"), { opacity: 1 }, 0); roll("hv", 0, 40, 0.15, Math.max(0.6, at("heures") - 0.1), null);
+      punch("h", at("heures"), 1.1);
+      pre("sem", { opacity: 0, y: 30 }); go("sem", { opacity: 1, y: 0 }, at("semaine") - 0.1, 0.25, "expo.out");
+      pre("eur", { opacity: 0, scale: 2 }); go("eur", { opacity: 1, scale: 1 }, at("euro") - 0.1, 0.16, "expo.in");
+      shake("eur", at("euro") + 0.06); flash(at("euro") + 0.06);
+      creamOff(at("bienvenue") - 0.05); flash(at("bienvenue") - 0.05);
+      ["clk", "h", "sem", "eur"].forEach(function (id) { tl.fromTo($(id), { opacity: 1 }, { opacity: 0, duration: 0.1, immediateRender: false }, at("bienvenue") - 0.05); });
+
+      subs();
+      tl.set({}, {}, DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[FID] = tl;
+    })();
+  </script>
+</template>

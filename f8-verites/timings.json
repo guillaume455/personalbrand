@@ -1,0 +1,76 @@
+{
+ "provisional": false,
+ "total": 60.6,
+ "frames": [
+  {
+   "n": 1,
+   "id": "01-hook",
+   "name": "40 heures, 0 euro",
+   "start": 0.0,
+   "end": 5.533,
+   "dur": 5.533,
+   "src": "compositions/frames/01-hook.html",
+   "vo": "Tu peux travailler 40 heures dans la semaine et ne pas gagner un seul euro. Bienvenue dans le commerce automobile."
+  },
+  {
+   "n": 2,
+   "id": "02-intro",
+   "name": "16 ans, 3 vérités",
+   "start": 5.533,
+   "end": 10.933,
+   "dur": 5.4,
+   "src": "compositions/frames/02-intro.html",
+   "vo": "Ça fait 16 ans que je fais ce métier. Et il y a 3 vérités que personne ne te raconte avant de te lancer."
+  },
+  {
+   "n": 3,
+   "id": "03-rien",
+   "name": "1 : travailler pour rien",
+   "start": 10.933,
+   "end": 20.367,
+   "dur": 9.434,
+   "src": "compositions/frames/03-rien.html",
+   "vo": "La première : tu vas parfois travailler pour rien. Tu fais les photos, tu prépares l'annonce, tu trouves un acheteur… Et au dernier moment, le propriétaire décide de garder sa voiture."
+  },
+  {
+   "n": 4,
+   "id": "04-non",
+   "name": "2 : savoir dire non",
+   "start": 20.367,
+   "end": 31.233,
+   "dur": 10.866,
+   "src": "compositions/frames/04-non.html",
+   "vo": "La deuxième : accepter tous les mandats est une erreur. Une voiture trop chère, un modèle qui ne se vend pas, un vendeur qui refuse de négocier. Parfois, pour gagner de l'argent, il faut savoir dire non."
+  },
+  {
+   "n": 5,
+   "id": "05-regularite",
+   "name": "3 : semaines sans vente",
+   "start": 31.233,
+   "end": 40.3,
+   "dur": 9.067,
+   "src": "compositions/frames/05-regularite.html",
+   "vo": "La troisième : tu vas connaître des semaines sans aucune vente. Et la semaine suivante, tu peux en faire trois. Ce qui fait la différence, ce n'est pas la chance. C'est la régularité."
+  },
+  {
+   "n": 6,
+   "id": "06-modele",
+   "name": "Le modèle",
+   "start": 40.3,
+   "end": 52.067,
+   "dur": 11.767,
+   "src": "compositions/frames/06-modele.html",
+   "vo": "Pourtant, si je devais repartir de zéro demain, je choisirais encore ce modèle. Pas de stock à financer. Pas de crédit pour acheter des voitures. Pas d'argent bloqué. Tu gagnes grâce à tes compétences, pas grâce à ton capital."
+  },
+  {
+   "n": 7,
+   "id": "07-fin",
+   "name": "Et toi ?",
+   "start": 52.067,
+   "end": 60.6,
+   "dur": 8.533,
+   "src": "compositions/frames/07-fin.html",
+   "vo": "Ce n'est pas de l'argent facile. C'est un vrai métier. Et ça s'apprend. Et toi, tu serais capable de travailler une semaine entière sans savoir combien tu vas gagner ?"
+  }
+ ]
+}
