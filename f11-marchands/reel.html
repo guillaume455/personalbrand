@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>FORGE, marchands clé sous la porte</title>
+<style>html,body{margin:0;background:#0A0A0A;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/*
+ * Reel FORGE « Des marchands mettent la clé sous la porte » : rendu déterministe, renderAt(t) dessine l'image à t.
+ * Tout est dessiné en code (typographie, formes, pictogrammes) : aucune photo, aucun visuel généré.
+ * Minutage : timings.json (mots de la voix, scène = ligne du script). render.mjs exporte image par image.
+ */
+const W = 1080, H = 1920, END_HOLD = 2.0;
+const C = { bg: '#0A0A0A', cream: '#F8F6F3', bronze: '#8B7355', muted: 'rgba(248,246,243,0.55)', red: '#8E3D37', slat: '#1C1B19', slat2: '#252321' };
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+let T = null, WORDS = [], VEND = 0, DUR = 0;
+const logoFull = new Image(); logoFull.src = 'assets/logo/forge-logo-complet-fond-sombre.svg';
+const logoHead = new Image(); logoHead.src = 'assets/logo/forge-entete-fond-sombre.svg';
+const ff = (w, f) => new FontFace('Fujecka', `url(assets/fonts/${f})`, { weight: String(w) });
+window.ready = Promise.all([
+  fetch('timings.json').then((r) => r.json()).then((j) => { T = j; WORDS = j.words; VEND = j.voice_end; DUR = VEND + END_HOLD; window.DURATION = DUR; }),
+  ...[ff(700, 'FUJECKA-Bold.ttf'), ff(800, 'FUJECKA-ExtraBold.ttf')].map((f) => f.load().then((x) => document.fonts.add(x))),
+  new Promise((r) => { logoFull.onload = r; logoFull.onerror = r; }), new Promise((r) => { logoHead.onload = r; logoHead.onerror = r; }),
+]);
+
+// ---------- outils ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, d) => clamp((t - a) / d);
+const eOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const eIn = (x) => Math.pow(clamp(x), 2.2);
+const back = (x) => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lines = () => T.lines;
+function wd(s, k) { const l = WORDS.filter((w) => w.s === s); return l[k < 0 ? l.length + k : k]; } // mot k de la scène s
+function wf(s, re) { return WORDS.find((w) => w.s === s && re.test(w.w)); } // premier mot de la scène s qui correspond
+const S0 = (s) => wd(s, 0).start, S1 = (s) => wd(s, -1).end;
+function sceneAt(t) { let s = 0; for (let k = 0; k < T.lines.length; k++) if (t >= S0(k) - 0.12) s = k; return s; }
+function F(w, s) { ctx.font = `${w} ${s}px Fujecka`; }
+function text(str, x, y, size, o = {}) {
+  ctx.save(); F(o.w || 800, size); ctx.textAlign = o.align || 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.globalAlpha *= o.a === undefined ? 1 : o.a; ctx.fillStyle = o.color || C.cream;
+  if (o.track) ctx.letterSpacing = o.track + 'px';
+  if (o.stroke) { ctx.lineJoin = 'round'; ctx.strokeStyle = '#000'; ctx.lineWidth = o.stroke; ctx.strokeText(str, x, y); }
+  ctx.fillText(str, x, y); ctx.restore();
+}
+function popIn(t, t0, d = 0.28) { return { a: clamp((t - t0) / 0.08), k: 0.86 + 0.14 * back(prog(t, t0, d)) }; }
+function scaled(x, y, k, fn) { ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.translate(-x, -y); fn(); ctx.restore(); }
+function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function lineStyle(col = C.cream, lw = 7) { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; }
+
+// ---------- pictogrammes (traits crème, accents bronze) ----------
+function car(x, y, s, col = C.cream, lw = 7) { // silhouette latérale, centrée en x, y = bas des roues
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); lineStyle(col, lw / s);
+  ctx.beginPath(); ctx.moveTo(-95, -22); ctx.lineTo(-95, -48); ctx.quadraticCurveTo(-92, -58, -78, -60); ctx.lineTo(-48, -64);
+  ctx.lineTo(-24, -90); ctx.quadraticCurveTo(-18, -95, -8, -95); ctx.lineTo(38, -95); ctx.quadraticCurveTo(48, -95, 56, -86); ctx.lineTo(74, -64);
+  ctx.lineTo(90, -60); ctx.quadraticCurveTo(100, -56, 100, -44); ctx.lineTo(100, -22); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-95, -22); ctx.lineTo(-74, -22); ctx.moveTo(-34, -22); ctx.lineTo(44, -22); ctx.moveTo(84, -22); ctx.lineTo(100, -22); ctx.stroke();
+  ctx.beginPath(); ctx.arc(-54, -20, 19, 0, Math.PI * 2); ctx.moveTo(83, -20); ctx.arc(64, -20, 19, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-40, -64); ctx.lineTo(-20, -86); ctx.lineTo(12, -86); ctx.lineTo(12, -64); ctx.closePath(); ctx.moveTo(22, -86); ctx.lineTo(44, -86); ctx.lineTo(60, -64); ctx.lineTo(22, -64); ctx.closePath(); ctx.stroke();
+  ctx.restore();
+}
+function carFilled(x, y, s, col) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = col;
+  ctx.beginPath(); ctx.moveTo(-95, -22); ctx.lineTo(-95, -48); ctx.lineTo(-48, -64); ctx.lineTo(-22, -95); ctx.lineTo(48, -95); ctx.lineTo(74, -64); ctx.lineTo(100, -52); ctx.lineTo(100, -22); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = C.bg; ctx.beginPath(); ctx.arc(-54, -20, 22, 0, 7); ctx.arc(64, -20, 22, 0, 7); ctx.fill(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(-54, -20, 15, 0, 7); ctx.arc(64, -20, 15, 0, 7); ctx.fill(); ctx.restore(); }
+function pSign(x, y, s) { lineStyle(C.bronze, 7); rrect(x - 55 * s, y - 55 * s, 110 * s, 110 * s, 18 * s); ctx.stroke(); text('P', x, y + 30 * s, 92 * s, { color: C.bronze }); }
+function percentIcon(x, y, r, t) {
+  lineStyle(C.cream, 7); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.save(); ctx.translate(x, y); ctx.rotate(t * 2.2); lineStyle(C.bronze, 8);
+  for (let k = 0; k < 2; k++) { ctx.rotate(Math.PI); ctx.beginPath(); ctx.arc(0, 0, r + 30, -0.3, 1.0); ctx.stroke();
+    const a = 1.0, px = Math.cos(a) * (r + 30), py = Math.sin(a) * (r + 30); ctx.beginPath(); ctx.moveTo(px - 18, py - 4); ctx.lineTo(px, py); ctx.lineTo(px + 6, py - 20); ctx.stroke(); }
+  ctx.restore(); text('%', x, y + r * 0.42, r * 1.25);
+}
+function adCard(x, y, k, up) { lineStyle(C.cream, 7); rrect(x - 110, y - 130, 220, 260, 18); ctx.stroke();
+  ctx.fillStyle = C.slat2; ctx.fillRect(x - 86, y - 106, 172, 96); car(x, y - 22, 0.72, C.cream, 6);
+  lineStyle(C.muted, 9); ctx.beginPath(); ctx.moveTo(x - 80, y + 24); ctx.lineTo(x + 50, y + 24); ctx.moveTo(x - 80, y + 58); ctx.lineTo(x + 10, y + 58); ctx.stroke();
+  if (up > 0) { lineStyle(C.bronze, 9); const yy = y + 100 - 40 * up; ctx.beginPath(); ctx.moveTo(x + 70, yy + 40); ctx.lineTo(x + 70, yy - 10); ctx.moveTo(x + 52, yy + 8); ctx.lineTo(x + 70, yy - 10); ctx.lineTo(x + 88, yy + 8); ctx.stroke(); } }
+function shield(x, y, s, col = C.cream, fill = false) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); lineStyle(col, 7 / s);
+  ctx.beginPath(); ctx.moveTo(0, -95); ctx.lineTo(78, -66); ctx.lineTo(74, 4); ctx.quadraticCurveTo(64, 66, 0, 98); ctx.quadraticCurveTo(-64, 66, -74, 4); ctx.lineTo(-78, -66); ctx.closePath();
+  if (fill) { ctx.fillStyle = col; ctx.fill(); } else ctx.stroke(); ctx.restore(); }
+function wrench(x, y, s, ang) { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s); lineStyle(C.cream, 8 / s);
+  ctx.beginPath(); ctx.moveTo(-14, -60); ctx.lineTo(-14, 110); ctx.quadraticCurveTo(0, 124, 14, 110); ctx.lineTo(14, -60); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, -92, 44, Math.PI * 0.32, Math.PI * 0.68 + Math.PI * 2 - 0.0001, false); ctx.stroke();
+  ctx.fillStyle = C.bg; ctx.fillRect(-16, -150, 32, 62); ctx.beginPath(); ctx.moveTo(-16, -134); ctx.lineTo(-16, -96); ctx.lineTo(16, -96); ctx.lineTo(16, -134); ctx.stroke(); ctx.restore(); }
+function engine(x, y, s, crack) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); lineStyle(C.cream, 7 / s);
+  ctx.beginPath(); ctx.moveTo(-110, -40); ctx.lineTo(-70, -40); ctx.lineTo(-70, -70); ctx.lineTo(40, -70); ctx.lineTo(40, -40); ctx.lineTo(80, -40); ctx.lineTo(80, -10); ctx.lineTo(110, -10); ctx.lineTo(110, 40); ctx.lineTo(80, 40); ctx.lineTo(80, 80); ctx.lineTo(-70, 80); ctx.lineTo(-110, 40); ctx.closePath(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-40, -70); ctx.lineTo(-40, -96); ctx.moveTo(-60, -96); ctx.lineTo(-20, -96); ctx.moveTo(10, -70); ctx.lineTo(10, -96); ctx.moveTo(-10, -96); ctx.lineTo(30, -96); ctx.stroke();
+  if (crack > 0) { lineStyle(C.bronze, 9 / s); ctx.beginPath(); const pts = [[-20, -40], [0, -6], [-22, 16], [6, 56]]; ctx.moveTo(...pts[0]);
+    for (let k = 1; k < pts.length; k++) { const f = clamp(crack * 3 - (k - 1)); if (f <= 0) break; const [a, b] = pts[k - 1], [c, d] = pts[k]; ctx.lineTo(a + (c - a) * f, b + (d - b) * f); } ctx.stroke(); }
+  ctx.restore(); }
+function gear(x, y, r, ang, col = C.cream) { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); lineStyle(col, 7); ctx.beginPath();
+  const n = 10; for (let k = 0; k < n * 2; k++) { const a0 = k * Math.PI / n, rr = k % 2 ? r : r + 22; ctx.lineTo(Math.cos(a0 - 0.12) * rr, Math.sin(a0 - 0.12) * rr); ctx.lineTo(Math.cos(a0 + 0.12) * rr, Math.sin(a0 + 0.12) * rr); }
+  ctx.closePath(); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 0, r * 0.38, 0, 7); ctx.stroke(); ctx.restore(); }
+function docSeal(x, y, s, stamp) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); lineStyle(C.cream, 7 / s);
+  ctx.beginPath(); ctx.moveTo(-90, -120); ctx.lineTo(50, -120); ctx.lineTo(90, -80); ctx.lineTo(90, 120); ctx.lineTo(-90, 120); ctx.closePath(); ctx.stroke();
+  lineStyle(C.muted, 9 / s); for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(-60, -70 + k * 34); ctx.lineTo(k === 3 ? 10 : 56, -70 + k * 34); ctx.stroke(); }
+  if (stamp > 0) { const k = 1.6 - 0.6 * eOut(stamp); ctx.save(); ctx.translate(40, 70); ctx.rotate(-0.25); ctx.scale(k, k); ctx.globalAlpha = clamp(stamp * 4); lineStyle(C.bronze, 7 / s);
+    ctx.beginPath(); ctx.arc(0, 0, 46, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 0, 34, 0, 7); ctx.stroke(); text('€', 0, 17, 46, { color: C.bronze }); ctx.restore(); }
+  ctx.restore(); }
+function cloud(x, y, s, t, t0) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); lineStyle(C.cream, 7 / s);
+  ctx.beginPath(); ctx.moveTo(-90, 20); ctx.arc(-60, 0, 32, Math.PI * 0.5, Math.PI * 1.5); ctx.arc(-10, -24, 48, Math.PI, Math.PI * 1.95); ctx.arc(55, 0, 36, Math.PI * 1.4, Math.PI * 0.5); ctx.closePath(); ctx.stroke();
+  ctx.fillStyle = C.cream; for (let k = 0; k < 9; k++) { const ph = ((t - t0) * 1.6 + k * 0.37) % 1; if (t < t0) break; ctx.globalAlpha = 1 - ph; ctx.beginPath(); ctx.arc(-70 + k * 17, 40 + ph * 90, 6, 0, 7); ctx.fill(); }
+  ctx.restore(); }
+function padlock(x, y, s, open) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); lineStyle(C.cream, 7 / s); rrect(-60, -20, 120, 100, 14); ctx.stroke();
+  ctx.save(); ctx.translate(40, -20); ctx.rotate(-open * 0.7); ctx.translate(-40, 20); ctx.beginPath(); ctx.moveTo(-40, -20); ctx.lineTo(-40, -50); ctx.arc(0, -50, 40, Math.PI, 0); ctx.lineTo(40, -20); ctx.stroke(); ctx.restore();
+  ctx.beginPath(); ctx.arc(0, 22, 10, 0, 7); ctx.moveTo(0, 30); ctx.lineTo(0, 50); ctx.stroke();
+  if (open > 0.5) { lineStyle(C.bronze, 8 / s); ctx.beginPath(); ctx.moveTo(-70, -34); ctx.lineTo(-52, -18); ctx.moveTo(-74, 4); ctx.lineTo(-90, 10); ctx.stroke(); }
+  ctx.restore(); }
+function downChart(x, y, w, h, p) { lineStyle(C.muted, 6); ctx.beginPath(); ctx.moveTo(x, y - h); ctx.lineTo(x, y); ctx.lineTo(x + w, y); ctx.stroke();
+  const pts = [[0, 0.1], [0.22, 0.2], [0.4, 0.38], [0.58, 0.5], [0.78, 0.72], [1, 0.9]]; lineStyle(C.bronze, 10); ctx.beginPath();
+  const n = p * (pts.length - 1); for (let k = 0; k <= n && k < pts.length; k++) { const [u, v] = pts[k]; ctx.lineTo(x + 20 + u * (w - 60), y - h + v * (h - 30)); }
+  if (n % 1 && Math.floor(n) + 1 < pts.length) { const [a, b] = pts[Math.floor(n)], [c, d] = pts[Math.floor(n) + 1], f = n % 1; ctx.lineTo(x + 20 + (a + (c - a) * f) * (w - 60), y - h + (b + (d - b) * f) * (h - 30)); }
+  ctx.stroke();
+  if (p >= 1) { const ex = x + 20 + (w - 60), ey = y - h + 0.9 * (h - 30); ctx.beginPath(); ctx.moveTo(ex - 30, ey - 6); ctx.lineTo(ex, ey); ctx.lineTo(ex - 8, ey - 30); ctx.stroke(); } }
+function coins(x, y, n, p) { for (let k = 0; k < n; k++) { const f = clamp(p * n - k); if (f <= 0) break; const yy = y - k * 26 - (1 - eOut(f)) * 120; ctx.globalAlpha = f;
+  ctx.fillStyle = C.bg; lineStyle(k === n - 1 ? C.bronze : C.cream, 6); ctx.beginPath(); ctx.ellipse(x, yy, 80, 22, 0, 0, 7); ctx.fill(); ctx.stroke(); } ctx.globalAlpha = 1; }
+function keyIcon(x, y, s, ang) { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s); lineStyle(C.cream, 8 / s);
+  rrect(-120, -50, 100, 100, 30); ctx.stroke(); ctx.beginPath(); ctx.arc(-70, 0, 14, 0, 7); ctx.stroke();
+  lineStyle(C.bronze, 8 / s); ctx.beginPath(); ctx.moveTo(-20, 0); ctx.lineTo(120, 0); ctx.moveTo(90, 0); ctx.lineTo(90, 28); ctx.moveTo(60, 0); ctx.lineTo(60, 22); ctx.stroke(); ctx.restore(); }
+function check(x, y, s, p) { lineStyle(C.bronze, 14); ctx.beginPath(); ctx.arc(x, y, 90 * s, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(p * 1.6)); ctx.stroke();
+  const q = clamp(p * 1.6 - 0.6); if (q > 0) { lineStyle(C.cream, 16); ctx.beginPath(); ctx.moveTo(x - 40 * s, y + 2); const m = clamp(q * 2); ctx.lineTo(x - 40 * s + 28 * s * m, y + 2 + 30 * s * m); if (q > 0.5) { const r = clamp(q * 2 - 1); ctx.lineTo(x - 12 * s + 58 * s * r, y + 32 * s - 66 * s * r); } ctx.stroke(); } }
+
+// ---------- rideau de fer (accroche) ----------
+function shutter(t) {
+  const x0 = 70, x1 = W - 70, top = 300, bottom = 1360;
+  const p = eIn(prog(t, 0.15, 0.95)), bounce = t > 1.1 ? Math.sin((t - 1.1) * 24) * Math.exp(-(t - 1.1) * 9) * 14 : 0;
+  const yb = top + (bottom - top) * p + bounce;
+  ctx.fillStyle = '#141311'; ctx.fillRect(x0 - 30, top - 46, x1 - x0 + 60, 50); ctx.fillStyle = C.bronze; ctx.fillRect(x0 - 30, top + 4, x1 - x0 + 60, 6);
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, top + 10, x1 - x0, yb - top - 10); ctx.clip();
+  for (let y = yb; y > top - 40; y -= 40) { ctx.fillStyle = C.slat; ctx.fillRect(x0, y - 40, x1 - x0, 40); ctx.fillStyle = C.slat2; ctx.fillRect(x0, y - 40, x1 - x0, 6); ctx.fillStyle = '#0F0E0D'; ctx.fillRect(x0, y - 4, x1 - x0, 4); }
+  ctx.restore();
+  ctx.fillStyle = '#2E2B27'; ctx.fillRect(x0, yb - 22, x1 - x0, 22); ctx.fillStyle = C.bronze; ctx.fillRect(x0, yb - 4, x1 - x0, 4);
+  ctx.fillStyle = '#3A3631'; ctx.fillRect(W / 2 - 70, yb - 16, 140, 10);
+  ctx.fillStyle = '#141311'; ctx.fillRect(x0 - 30, top - 4, 30, bottom - top + 10); ctx.fillRect(x1, top - 4, 30, bottom - top + 10);
+  ctx.fillStyle = C.bronze; ctx.fillRect(x0 - 60, bottom + 4, x1 - x0 + 120, 5);
+}
+
+// ---------- compteur de marge ----------
+const STEPS = [ // [scène, mot-clé, retrait]
+  [3, /^parking/i, 150], [4, /^tournent/i, 120], [5, /^aussi/i, 180], [6, /^cher/i, 650], [9, /^toi/i, 1900], [10, /assurance/i, 500], [11, /^décote/i, 400]];
+const CTR_Y = 1200, START = 1500;
+function hits() { return STEPS.map(([s, re, v]) => ({ t: (wf(s, re) || wd(s, -1)).start, v })); }
+function counterValue(t) { let val = START, prev = START, tt = -1; for (const h of hits()) { if (t >= h.t) { prev = val; val -= h.v; tt = h.t; } }
+  if (tt < 0) return { v: START, last: null }; const p = prog(t, tt, 0.45); const shown = Math.round((prev + (val - prev) * eOut(p)) / 10) * 10; return { v: p < 1 ? shown : val, last: tt, target: val, prev }; }
+const fmt = (v) => (v < 0 ? '−' : '+') + Math.abs(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
+function counter(t, alpha) {
+  const t0 = S0(2) + 0.35; if (t < t0) return; const { v, last } = counterValue(t); const hs = hits();
+  ctx.save(); ctx.globalAlpha = alpha * clamp((t - t0) / 0.2);
+  const k = 0.9 + 0.1 * back(prog(t, t0, 0.35)); let sx = 0, sy = 0;
+  const zero = hs[4].t; if (t >= zero && t < zero + 0.7) { const a = (1 - (t - zero) / 0.7) * 11; sx = Math.sin(t * 95) * a; sy = Math.cos(t * 77) * a * 0.6; }
+  scaled(W / 2, CTR_Y, k, () => {
+    ctx.translate(sx, sy);
+    text('MARGE PRÉVISIONNELLE', W / 2, CTR_Y - 190, 50, { w: 700, color: C.muted, track: 6 });
+    lineStyle(C.bronze, 4); ctx.beginPath(); ctx.moveTo(W / 2 - 160, CTR_Y - 160); ctx.lineTo(W / 2 + 160, CTR_Y - 160); ctx.stroke();
+    const col = v < 0 ? C.red : C.cream; text(fmt(v), W / 2, CTR_Y, 200, { color: col });
+    text('exemple', W / 2, CTR_Y + 62, 40, { w: 700, color: C.muted, track: 4 });
+  });
+  // montant retiré, en bronze, à côté
+  for (const h of hs) { const d = t - h.t; if (d < 0 || d > 1.5) continue; const a = Math.min(clamp(d / 0.1), 1 - prog(d, 1.15, 0.35));
+    text('−' + h.v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €', W - 80, CTR_Y - 270 - eOut(d / 1.5) * 40, 80, { color: C.bronze, align: 'right', a }); }
+  ctx.restore();
+}
+function salesBars(t) {
+  const a1 = S0(12), a2 = S0(13); if (t < a1) return; const base = 1500, x1 = W / 2 - 170, x2 = W / 2 + 70, bw = 100, unit = 9.5;
+  const draw = (x, n, t0, lab) => { const p = eOut(prog(t, t0, 0.45)); const h = n * unit * p * 0.75; ctx.fillStyle = C.cream; ctx.fillRect(x, base - h, bw, h);
+    text(String(Math.round(n * p)), x + bw / 2, base - h - 18, 64); text(lab, x + bw / 2, base + 40, 30, { w: 700, color: C.muted, track: 3 }); };
+  ctx.fillStyle = C.bronze; ctx.fillRect(W / 2 - 260, base, 520, 4);
+  draw(x1, 20, (wf(12, /^vingt/) || wd(12, 3)).start, 'MOIS 1'); if (t >= a2) draw(x2, 5, (wf(13, /^cinq/) || wd(13, -1)).start, 'MOIS 2');
+}
+
+// ---------- zone haute : pictogramme + étiquette, par scène ----------
+const TAG_Y = 800, PIC_Y = 590;
+function tag(str, t, t0, y = TAG_Y, size = 70, col = C.cream) { const p = popIn(t, t0); ctx.save(); ctx.globalAlpha *= p.a; scaled(W / 2, y, p.k, () => text(str, W / 2, y, size, { color: col })); ctx.restore(); }
+function topZone(t, s) {
+  const a = S0(s); const p = popIn(t, a); ctx.save(); ctx.globalAlpha = p.a;
+  if (s === 2) { tag('POURQUOI', t, a, 660, 130); tag("C'EST SI DUR D'EN VIVRE ?", t, (wf(2, /^dur/) || wd(2, 3)).start - 0.15, 790, 76); }
+  if (s === 3) { scaled(W / 2, PIC_Y, p.k, () => { pSign(W / 2 - 200, PIC_Y, 1); car(W / 2 + 70, PIC_Y + 70, 1.15); });
+    const z = (t - a) % 1.2; text('z', W / 2 + 210, PIC_Y - 40 - z * 40, 50 + z * 20, { color: C.muted, a: 1 - z / 1.2 }); tag('TA TRÉSORERIE DORT', t, wf(3, /^trésorerie/i).start, TAG_Y + 20); }
+  if (s === 4) { percentIcon(W / 2, PIC_Y + 10, 90, t); tag('LES INTÉRÊTS TOURNENT', t, (wf(4, /^intérêts/i) || wd(4, 4)).start, TAG_Y + 40); }
+  if (s === 5) { const t2 = wf(5, /^assurances/i).start; adCard(W / 2 - 150, PIC_Y, 1, prog(t, a + 0.2, 0.4)); if (t >= t2) { const q = popIn(t, t2); ctx.globalAlpha = q.a; scaled(W / 2 + 170, PIC_Y, q.k, () => { shield(W / 2 + 170, PIC_Y, 1.1); text('€', W / 2 + 170, PIC_Y + 30, 90, { color: C.bronze }); }); ctx.globalAlpha = 1; }
+    tag('ANNONCES', t, a, TAG_Y + 40, 60, C.cream); }
+  if (s === 6) { const t2 = wf(6, /^remises/i).start; car(W / 2 - 40, PIC_Y + 90, 1.3, C.muted); if (t >= t2) wrench(W / 2 + 170, PIC_Y - 10, 0.9, -0.5 + Math.sin((t - t2) * 9) * 0.25 * Math.exp(-(t - t2) * 2)); tag('REMISES EN ÉTAT', t, t2, TAG_Y + 40); }
+  if (s === 7) { const t2 = wf(7, /^casse/i).start; scaled(W / 2, PIC_Y, p.k, () => engine(W / 2, PIC_Y, 1.25, prog(t, t2, 0.4))); tag('6 MOIS APRÈS LA VENTE', t, (wf(7, /^mois/i) || wd(7, 5)).start - 0.2, TAG_Y + 40); }
+  if (s === 8) { gear(W / 2 - 60, PIC_Y, 80, t * 1.4); gear(W / 2 + 85, PIC_Y + 60, 52, -t * 2.15, C.bronze); tag('BOÎTE À REMPLACER', t, (wf(8, /^remplacer/i) || wd(8, -1)).start - 0.15, TAG_Y + 40); }
+  if (s === 9) { const t2 = (wf(9, /^toi/i) || wd(9, -1)).start; scaled(W / 2, PIC_Y, p.k, () => docSeal(W / 2, PIC_Y, 1.0, prog(t, t2, 0.3))); tag('GARANTIE LÉGALE', t, a, TAG_Y + 60, 64); }
+  if (s === 10) { const ws = [wf(10, /^grêle/i), wf(10, /^cambriolage/i), wf(10, /^franchise/i)].map((w) => w.start); const xs = [W / 2 - 300, W / 2, W / 2 + 300];
+    if (t >= ws[0]) { const q = popIn(t, ws[0]); ctx.globalAlpha = q.a; cloud(xs[0], PIC_Y - 20, 1.0, t, ws[0]); text('GRÊLE', xs[0], TAG_Y + 30, 52); }
+    if (t >= ws[1]) { const q = popIn(t, ws[1]); ctx.globalAlpha = q.a; padlock(xs[1], PIC_Y, 1.0, prog(t, ws[1] + 0.1, 0.25)); text('VOL', xs[1], TAG_Y + 30, 52); }
+    if (t >= ws[2]) { const q = popIn(t, ws[2]); ctx.globalAlpha = q.a; scaled(xs[2], PIC_Y, q.k, () => { shield(xs[2], PIC_Y, 0.95); text('€', xs[2], PIC_Y + 30, 80, { color: C.bronze }); }); text('FRANCHISE', xs[2], TAG_Y + 30, 52); }
+    ctx.globalAlpha = 1; }
+  if (s === 11) { downChart(W / 2 - 230, PIC_Y + 110, 460, 230, prog(t, a + 0.2, 1.2)); tag('TON STOCK DÉCOTE', t, (wf(11, /^stock/i) || wd(11, -2)).start - 0.1, TAG_Y + 40); }
+  if (s === 12 || s === 13) { tag('UN MOIS SUR L’AUTRE', t, S0(12), 760, 70, C.muted); }
+  ctx.restore();
+}
+
+// ---------- scènes plein cadre ----------
+function hook(t) {
+  shutter(t);
+  const ls = ['DES MARCHANDS', 'AUTO METTENT', 'LA CLÉ SOUS', 'LA PORTE.']; const y0 = 690;
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = 30;
+  ls.forEach((l, i) => text(l, W / 2, y0 + i * 168, 168, { stroke: 0 })); ctx.restore();
+}
+function millions(t) { const a = S0(1); const cols = 6, rows = 5;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const k = r * cols + c, t0 = a + 0.25 + k * 0.045; if (t < t0) continue;
+    const q = eOut(prog(t, t0, 0.25)); ctx.globalAlpha = q * (0.35 + 0.65 * ((k * 7) % 5 === 0)); carFilled(150 + c * 156, 760 + r * 120 + (1 - q) * 20, 0.6, (k * 7) % 5 === 0 ? C.bronze : C.cream); }
+  ctx.globalAlpha = 1;
+  tag('DES MILLIONS', t, (wf(1, /^millions/i) || wd(1, 3)).start - 0.1, 560, 150);
+  tag("DE VOITURES D'OCCASION", t, (wf(1, /^voitures/i) || wd(1, 5)).start - 0.1, 1460 - 60, 64);
+  tag('VENDUES CHAQUE ANNÉE', t, (wf(1, /^vendent/i) || wd(1, -3)).start - 0.1, 1460 + 20, 64, C.muted); }
+function charges(t) { const a = S0(14); tag('TES CHARGES', t, a, 560, 140);
+  const m = 'JFMAMJJASOND'; for (let k = 0; k < 12; k++) { const t0 = a + 0.35 + k * 0.11; if (t < t0) continue; const q = eOut(prog(t, t0, 0.25));
+    const x = 120 + k * 72, h = 230 * q; ctx.fillStyle = (k === 6 || k === 7) ? C.bronze : C.cream; ctx.fillRect(x, 1130 - h, 50, h); text(m[k], x + 25, 1190, 40, { w: 700, color: C.muted }); }
+  tag('TOUS LES MOIS', t, (wf(14, /^vacances/i) || wd(14, -1)).start - 0.3, 1290, 60, C.cream); }
+function keyPhrase(t) { const s = 15, ws = WORDS.filter((w) => w.s === s);
+  const groups = [[0, 3, 'FAIRE DU CHIFFRE,'], [3, 6, "CE N'EST PAS"], [6, ws.length, "GAGNER DE L'ARGENT."]]; const ys = [760, 950, 1140];
+  groups.forEach(([i0, i1, str], g) => { const t0 = ws[i0].start - 0.05; if (t < t0) return; text(str, W / 2, ys[g], g === 2 ? 128 : 136, { a: clamp((t - t0) / 0.06) }); });
+  const tl = ws[ws.length - 1].end; if (t > tl - 0.4) { const p = eOut(prog(t, tl - 0.4, 0.5)); ctx.fillStyle = C.bronze; ctx.fillRect(W / 2 - 330 * p, 1185, 660 * p, 8); } }
+function beauMetier(t) { const a = S0(16); keyIcon(W / 2, 700, 1.4, -0.2 + 0.08 * Math.sin((t - a) * 3)); tag("L'ACHAT-REVENTE", t, a, 1020, 110); tag('UN BEAU MÉTIER', t, (wf(16, /^beau/i) || wd(16, -2)).start - 0.1, 1140, 80, C.muted); }
+function cash(t) { const a = S0(17); const tc = (wf(17, /^coups/i) || wd(17, -1)).start; let sx = 0; if (t >= tc && t < tc + 0.5) sx = Math.sin(t * 90) * 14 * (1 - (t - tc) / 0.5);
+  ctx.save(); ctx.translate(sx, 0); coins(W / 2, 820, 6, prog(t, a + 0.1, 0.8)); tag('DU CASH', t, (wf(17, /^cash/i) || wd(17, 4)).start - 0.1, 1040, 130);
+  tag('ENCAISSER LES COUPS', t, (wf(17, /^encaisser/i) || wd(17, -3)).start - 0.1, 1160, 80);
+  if (t >= tc) { const p = prog(t, tc, 0.5); lineStyle(C.bronze, 6); ctx.globalAlpha = 1 - p; ctx.beginPath(); ctx.arc(W / 2, 1130, 200 + 260 * p, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; } ctx.restore(); }
+function autreVoie(t) { const a = S0(18), tv = (wf(18, /^vendre/i) || wd(18, 9)).start, tav = (wf(18, /^autre/i) || wd(18, 5)).start;
+  const p = eOut(prog(t, a + 0.1, 0.8)); const bx = W / 2, by = 1100, fy = 820;
+  lineStyle(C.muted, 12); ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by - (by - fy) * clamp(p * 2)); ctx.stroke();
+  const q = clamp(p * 2 - 1); if (q > 0) { ctx.beginPath(); ctx.moveTo(bx, fy); ctx.quadraticCurveTo(bx, fy - 120, bx - 260 * q, fy - 240 * q); ctx.stroke();
+    text('ACHAT-REVENTE', bx - 260, fy - 290, 44, { w: 700, color: C.muted, a: q }); }
+  if (t >= tav) { const r = eOut(prog(t, tav, 0.6)); lineStyle(C.bronze, 14); ctx.beginPath(); ctx.moveTo(bx, fy); ctx.quadraticCurveTo(bx, fy - 120, bx + 260 * r, fy - 240 * r); ctx.stroke();
+    text('UNE AUTRE VOIE', bx + 250, fy - 290, 50, { color: C.bronze, a: r }); }
+  if (t >= tv - 0.05) { const ws = WORDS.filter((w) => w.s === 18 && w.start >= tv - 0.01); const l1 = ws.slice(0, 3), l2 = ws.slice(3);
+    const show = (arr, y) => { let str = ''; for (const w of arr) if (t >= w.start - 0.03) str += (str ? ' ' : '') + w.w.replace(/[.,]/g, '').toUpperCase(); text(str, W / 2, y, 104, { color: C.bronze }); };
+    show(l1, 1260); show(l2, 1370); } }
+function apprend(t) { const a = S0(19), t2 = (wf(19, /^apprend/i) || wd(19, -1)).start; tag('SAVOIR VENDRE', t, a, 1060, 120); check(W / 2, 760, 1.4, prog(t, t2 - 0.1, 0.7)); tag("ÇA S'APPREND", t, t2 - 0.15, 1180, 90, C.bronze); }
+function durer(t) { const a = S0(20), t2 = (wf(20, /^durer/i) || wd(20, -1)).start; const p = eOut(prog(t, a, 0.5));
+  ctx.save(); ctx.globalAlpha = p; shield(W / 2, 760, 1.7 * (0.9 + 0.1 * p)); if (t >= t2) { ctx.globalAlpha = clamp((t - t2) / 0.3) * 0.9; shield(W / 2, 760, 1.25, C.bronze, true); } ctx.restore();
+  tag('MAÎTRISER SES RISQUES', t, a, 1060, 96); tag('CE QUI FAIT DURER', t, (wf(20, /^fait/i) || wd(20, -2)).start - 0.15, 1170, 80, C.muted); }
+function abonne(t) { const a = S0(21); const p = popIn(t, a); ctx.save(); ctx.globalAlpha = p.a; scaled(W / 2, 760, p.k, () => { lineStyle(C.bronze, 8); rrect(W / 2 - 300, 660, 600, 180, 90); ctx.stroke(); text('+ ABONNE-TOI', W / 2, 785, 100); }); ctx.restore();
+  tag('LA RÉALITÉ DU MÉTIER', t, (wf(21, /^réalité/i) || wd(21, -3)).start - 0.15, 1060, 80, C.muted); }
+function endCard(t) { const a = S0(22) - 0.1; const p = clamp((t - a) / 0.25); ctx.save(); ctx.globalAlpha = p;
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); const lw = 700, lh = lw * 1331 / 4111; if (logoFull.width) ctx.drawImage(logoFull, W / 2 - lw / 2, 700 - lh / 2, lw, lh);
+  ctx.fillStyle = C.bronze; ctx.fillRect(W / 2 - 120, 880, 240, 6); text('LE KIT POUR DÉMARRER', W / 2, 1000, 84); text('EST EN BIO', W / 2, 1095, 84);
+  text('@forge.automobile', W / 2, 1230, 60, { w: 700, color: C.cream }); ctx.restore(); }
+
+// ---------- sous-titres ----------
+const HIDE_SUBS = new Set([0, 15, 22]); const SUB_Y = 1610;
+let CHUNKS = null;
+function buildChunks() { CHUNKS = []; for (let s = 0; s < T.lines.length; s++) { const ws = WORDS.filter((w) => w.s === s); let cur = [];
+  const flush = () => { if (cur.length) CHUNKS.push({ s, words: cur }); cur = []; };
+  const SMALL = /^(de|des|du|la|le|les|se|un|une|ton|ta|tes|et|en|à|qui|pour|sans|sur|ce|ne|il|y|a|ça|c'est|d'en|l'|d'|est|ses|si|plus|tu)$/i;
+  ws.forEach((w, k) => { cur.push(w); const punct = /[,.?:!]$/.test(w.w); const rest = ws.length - k - 1;
+    if (punct) { flush(); return; }
+    if ((cur.length >= 3 && rest !== 1) || cur.length >= 4) { if (SMALL.test(w.w) && cur.length > 2) { const last = cur.pop(); flush(); cur = [last]; } else flush(); } }); flush(); }
+  // un mot seul suivi d'un groupe court : on regroupe
+  for (let k = 0; k < CHUNKS.length - 1; k++) { const a = CHUNKS[k], b = CHUNKS[k + 1]; if (a.s === b.s && a.words.length === 1 && b.words.length <= 2 && !/[.?]$/.test(a.words[0].w)) { a.words.push(...b.words); CHUNKS.splice(k + 1, 1); } }
+  CHUNKS.forEach((c) => { c.start = c.words[0].start - 0.05; });
+  CHUNKS.forEach((c, k) => { const nx = CHUNKS[k + 1]; c.end = nx ? Math.min(nx.start, c.words[c.words.length - 1].end + 0.6) : c.words[c.words.length - 1].end + 0.4; }); }
+function subtitles(t, s) {
+  if (!CHUNKS) buildChunks(); const ch = CHUNKS.find((c) => t >= c.start && t < c.end); if (!ch || HIDE_SUBS.has(ch.s)) return;
+  const bronzeFrom = ch.s === 18 ? (wf(18, /^vendre/i) || {}).start : Infinity;
+  F(800, 76); const toks = ch.words.map((w) => ({ w, s: w.w.replace(/[.,:]$/, '').toUpperCase() }));
+  const sp = ctx.measureText(' ').width; let tot = toks.reduce((m, o) => m + ctx.measureText(o.s).width, 0) + sp * (toks.length - 1); let size = 76;
+  if (tot > 880) { size = 76 * 880 / tot; F(800, size); tot = toks.reduce((m, o) => m + ctx.measureText(o.s).width, 0) + ctx.measureText(' ').width * (toks.length - 1); }
+  let x = W / 2 - tot / 2; ctx.save(); ctx.textAlign = 'left'; ctx.lineJoin = 'round';
+  for (const o of toks) { const said = t >= o.w.start - 0.03; ctx.globalAlpha = said ? 1 : 0.35; ctx.strokeStyle = '#000'; ctx.lineWidth = 10; ctx.strokeText(o.s, x, SUB_Y);
+    ctx.fillStyle = o.w.start >= bronzeFrom - 0.01 ? C.bronze : C.cream; ctx.fillText(o.s, x, SUB_Y); x += ctx.measureText(o.s + ' ').width; }
+  ctx.restore();
+}
+
+// ---------- image ----------
+function renderAt(t) {
+  if (!T) return; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+  const s = sceneAt(t);
+  if (s === 0) hook(t);
+  else if (s === 1) { ctx.save(); ctx.translate(0, 90); millions(t); ctx.restore(); }
+  else if (s >= 2 && s <= 13) { topZone(t, s); const out = S1(13) + 0.35; counter(t, 1 - prog(t, out, 0.3)); salesBars(t); }
+  else { ctx.save(); ctx.translate(0, s === 15 ? 110 : 100);
+    if (s === 14) charges(t);
+    else if (s === 15) keyPhrase(t);
+    else if (s === 16) beauMetier(t);
+    else if (s === 17) cash(t);
+    else if (s === 18) autreVoie(t);
+    else if (s === 19) apprend(t);
+    else if (s === 20) durer(t);
+    else if (s === 21) abonne(t);
+    ctx.restore(); }
+  // logo discret en tête (sauf phrase clé et carton final)
+  if (s !== 15 && s !== 22 && logoHead.width) { ctx.save(); ctx.globalAlpha = 0.8; const lw = 150; ctx.drawImage(logoHead, W / 2 - lw / 2, 180, lw, lw * 820 / 3774); ctx.restore(); }
+  subtitles(t, s);
+  if (s === 22 || t >= S0(22) - 0.1) endCard(t);
+}
+window.renderAt = renderAt;
+if (!new URLSearchParams(location.search).has('capture')) window.ready.then(() => { const t0 = performance.now(); const loop = () => { renderAt(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); }; loop(); });
+</script></body></html>
