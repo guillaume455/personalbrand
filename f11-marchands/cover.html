@@ -1,22 +1,24 @@
 <!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0A0A0A}canvas{display:block}</style></head><body>
 <canvas id="c" width="1080" height="1920"></canvas>
 <script>
-// Couverture : rideau de fer à demi baissé, titre dans le carré central (y 420 à 1500), aucune photo.
+// Couverture : façade réelle (banque FORGE, clip facade-nuit), rideau de fer à demi baissé, titre dans le carré central.
 const W = 1080, H = 1920, ctx = document.getElementById('c').getContext('2d');
 const C = { bg: '#0A0A0A', cream: '#F8F6F3', bronze: '#8B7355', slat: '#1C1B19', slat2: '#252321' };
 const head = new Image(); head.src = 'assets/logo/forge-entete-fond-sombre.svg';
+const bg = new Image(); bg.src = 'assets/bg/s00/0040.jpg';
 const f = new FontFace('Fujecka', 'url(assets/fonts/FUJECKA-ExtraBold.ttf)', { weight: '800' });
-window.ready = Promise.all([f.load().then((x) => document.fonts.add(x)), new Promise((r) => { head.onload = r; head.onerror = r; })]).then(draw);
+window.ready = Promise.all([f.load().then((x) => document.fonts.add(x)), new Promise((r) => { head.onload = r; head.onerror = r; }), new Promise((r) => { bg.onload = r; bg.onerror = r; })]).then(draw);
 function draw() {
-  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
-  const x0 = 70, x1 = W - 70, top = 330, yb = 1290;
-  ctx.fillStyle = '#141311'; ctx.fillRect(x0 - 30, top - 46, x1 - x0 + 60, 50); ctx.fillStyle = C.bronze; ctx.fillRect(x0 - 30, top + 4, x1 - x0 + 60, 6);
-  for (let y = yb; y > top + 10; y -= 40) { ctx.fillStyle = C.slat; ctx.fillRect(x0, y - 40, x1 - x0, 40); ctx.fillStyle = C.slat2; ctx.fillRect(x0, y - 40, x1 - x0, 6); ctx.fillStyle = '#0F0E0D'; ctx.fillRect(x0, y - 4, x1 - x0, 4); }
-  ctx.fillStyle = '#2E2B27'; ctx.fillRect(x0, yb - 22, x1 - x0, 22); ctx.fillStyle = C.bronze; ctx.fillRect(x0, yb - 4, x1 - x0, 4);
-  ctx.fillStyle = '#141311'; ctx.fillRect(x0 - 30, top - 4, 30, 1110); ctx.fillRect(x1, top - 4, 30, 1110); ctx.fillStyle = C.bronze; ctx.fillRect(x0 - 60, 1440, x1 - x0 + 120, 5);
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); if (bg.width) ctx.drawImage(bg, -40, -70, W + 80, H + 140);
+  ctx.fillStyle = 'rgba(10,10,10,.25)'; ctx.fillRect(0, 0, W, H);
+  const yb = 1165; for (let y = yb; y > -46; y -= 46) { const g = ctx.createLinearGradient(0, y - 46, 0, y); g.addColorStop(0, '#46413A'); g.addColorStop(0.5, '#2E2A25'); g.addColorStop(1, '#1B1916'); ctx.fillStyle = g; ctx.fillRect(0, y - 46, W, 46);
+    ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, y - 3, W, 3); ctx.fillStyle = 'rgba(248,246,243,.06)'; ctx.fillRect(0, y - 44, W, 2); }
+  const sh = ctx.createLinearGradient(0, 0, W, 0); sh.addColorStop(0, 'rgba(0,0,0,.45)'); sh.addColorStop(0.5, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.45)'); ctx.fillStyle = sh; ctx.fillRect(0, 0, W, yb);
+  ctx.fillStyle = '#4A453F'; ctx.fillRect(0, yb - 22, W, 22); ctx.fillStyle = C.bronze; ctx.fillRect(0, yb - 5, W, 5); ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(0, yb, W, 14);
+  const gb = ctx.createLinearGradient(0, 1200, 0, H); gb.addColorStop(0, 'rgba(10,10,10,0)'); gb.addColorStop(1, 'rgba(10,10,10,.85)'); ctx.fillStyle = gb; ctx.fillRect(0, 1200, W, H - 1200);
   ctx.textAlign = 'center'; ctx.fillStyle = C.cream; ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 34; ctx.font = '800 190px Fujecka';
-  ['POURQUOI', 'LES MARCHANDS', 'FERMENT'].forEach((l, i) => { ctx.font = `800 ${i === 1 ? 150 : 190}px Fujecka`; ctx.fillText(l, W / 2, 720 + i * 200); });
-  ctx.shadowBlur = 0; ctx.fillStyle = C.bronze; ctx.fillRect(W / 2 - 150, 1170, 300, 9);
+  ['POURQUOI', 'LES MARCHANDS', 'FERMENT'].forEach((l, i) => { ctx.font = `800 ${i === 1 ? 150 : 190}px Fujecka`; ctx.lineJoin = 'round'; ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.strokeText(l, W / 2, 720 + i * 200); ctx.fillText(l, W / 2, 720 + i * 200); });
+  ctx.shadowBlur = 0; ctx.fillStyle = C.bronze; ctx.fillRect(W / 2 - 150, 1225, 300, 10);
   if (head.width) { ctx.globalAlpha = 0.85; ctx.drawImage(head, W / 2 - 90, 190, 180, 180 * 820 / 3774); }
 }
 </script></body></html>

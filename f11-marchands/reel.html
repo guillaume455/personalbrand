@@ -4,20 +4,22 @@
 <body><canvas id="c" width="1080" height="1920"></canvas>
 <script>
 /*
- * Reel FORGE « Des marchands mettent la clé sous la porte » (v2, illustré) : rendu déterministe, renderAt(t).
- * Tout est dessiné en code : illustrations vectorielles, typographie, formes. Aucune photo, aucun visuel généré.
- * Trois univers : sombre texturé (#0A0A0A), crème (#F8F6F3), bronze (#8B7355). Minutage : timings.json.
+ * Reel FORGE « Des marchands mettent la clé sous la porte » (v3, vidéo) : rendu déterministe, renderAt(t) asynchrone.
+ * Fond de chaque scène : un clip de la banque FORGE (banque/forge), extrait image par image par build-bg.py
+ * dans assets/bg/sNN/. Par-dessus : typographie, compteur, étiquettes et quelques formes dessinées en code.
+ * Charte : #0A0A0A, crème #F8F6F3, bronze #8B7355. Minutage : timings.json.
  */
 const W = 1080, H = 1920, END_HOLD = 2.0;
 const C = { bg: '#0A0A0A', cream: '#F8F6F3', bronze: '#8B7355', bronzeL: '#B39674', bronzeD: '#5E4D39', ink: '#0A0A0A',
   muted: 'rgba(248,246,243,0.55)', inkMuted: 'rgba(10,10,10,0.55)', red: '#8E3D37', panel: '#15130F', panel2: '#1E1B17', line: '#2C2823' };
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
-let T = null, WORDS = [], VEND = 0, DUR = 0;
+let T = null, WORDS = [], VEND = 0, DUR = 0, CUTS = {};
 const logoFull = new Image(); logoFull.src = 'assets/logo/forge-logo-complet-fond-sombre.svg';
 const logoHead = new Image(); logoHead.src = 'assets/logo/forge-entete-fond-sombre.svg';
 const ff = (w, f) => new FontFace('Fujecka', `url(assets/fonts/${f})`, { weight: String(w) });
 window.ready = Promise.all([
   fetch('timings.json').then((r) => r.json()).then((j) => { T = j; WORDS = j.words; VEND = j.voice_end; DUR = VEND + END_HOLD; window.DURATION = DUR; }),
+  fetch('assets/bg/cuts.json').then((r) => r.json()).then((j) => { CUTS = j; }),
   ...[ff(700, 'FUJECKA-Bold.ttf'), ff(800, 'FUJECKA-ExtraBold.ttf')].map((f) => f.load().then((x) => document.fonts.add(x))),
   new Promise((r) => { logoFull.onload = r; logoFull.onerror = r; }), new Promise((r) => { logoHead.onload = r; logoHead.onerror = r; }),
 ]);
@@ -82,6 +84,23 @@ function sweep(t, t0, col = 'rgba(248,246,243,0.16)') { const p = prog(t, t0, 0.
   const g = ctx.createLinearGradient(x - 200, 0, x + 200, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, col); g.addColorStop(1, 'rgba(255,255,255,0)');
   ctx.save(); ctx.fillStyle = g; ctx.translate(x, 0); ctx.rotate(0.2); ctx.fillRect(-200, -400, 400, H + 800); ctx.restore(); }
 
+// ---------- fonds vidéo ----------
+const IMG = new Map(); let BG = null, BGS = -1;
+function loadImg(src) { if (IMG.has(src)) return IMG.get(src); const pr = new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+  IMG.set(src, pr); if (IMG.size > 90) IMG.delete(IMG.keys().next().value); return pr; }
+async function prepBg(t) { const s = sceneAt(t), c = CUTS[String(s)]; BGS = s; if (!c) { BG = null; return; }
+  const k = clamp(Math.floor((t - c[0]) * 30 + 1e-6) + 1, 1, c[1]); BG = await loadImg(`assets/bg/s${String(s).padStart(2, '0')}/${String(k).padStart(4, '0')}.jpg`);
+  for (let d = 1; d <= 3 && t + d / 30 < DUR; d++) loadImg(`assets/bg/s${String(s).padStart(2, '0')}/${String(clamp(k + d, 1, c[1])).padStart(4, '0')}.jpg`); }
+function photo(t, s, o = {}) { // clip plein cadre, léger zoom, voile et dégradés de lisibilité
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); if (!BG) return; const c = CUTS[String(s)] || [0];
+  const z = o.z !== undefined ? o.z : 1.06 + 0.06 * prog(t, c[0], 4); ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.drawImage(BG, -W / 2, -H / 2, W, H); ctx.restore();
+  if (o.tint) { ctx.save(); ctx.globalCompositeOperation = 'color'; ctx.globalAlpha = o.tint; ctx.fillStyle = C.bronze; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  ctx.fillStyle = `rgba(10,10,10,${o.dark !== undefined ? o.dark : 0.18})`; ctx.fillRect(0, 0, W, H);
+  const gt = ctx.createLinearGradient(0, 0, 0, 420); gt.addColorStop(0, 'rgba(10,10,10,0.7)'); gt.addColorStop(1, 'rgba(10,10,10,0)'); ctx.fillStyle = gt; ctx.fillRect(0, 0, W, 420);
+  const y0 = o.low || 1150; const gb = ctx.createLinearGradient(0, y0, 0, H); gb.addColorStop(0, 'rgba(10,10,10,0)'); gb.addColorStop(0.45, `rgba(10,10,10,${o.lowA || 0.75})`); gb.addColorStop(1, 'rgba(10,10,10,0.92)'); ctx.fillStyle = gb; ctx.fillRect(0, y0, W, H - y0);
+  vignette(0.5); }
+const SH = 'rgba(0,0,0,.85)';
+
 // ---------- dessins de base ----------
 function carPath(s) { ctx.beginPath(); ctx.moveTo(-100, -22); ctx.lineTo(-100, -50); ctx.quadraticCurveTo(-97, -60, -82, -62); ctx.lineTo(-50, -66);
   ctx.lineTo(-26, -92); ctx.quadraticCurveTo(-20, -97, -10, -97); ctx.lineTo(38, -97); ctx.quadraticCurveTo(48, -97, 57, -88); ctx.lineTo(76, -66);
@@ -109,59 +128,26 @@ function smoke(x, y, t, t0, col = '248,246,243') { if (t < t0) return; for (let 
   ctx.fillStyle = `rgba(${col},${0.22 * (1 - ph) * clamp((t - t0) * 2)})`; ctx.beginPath(); ctx.arc(x + Math.sin(k * 2 + t) * 30 * ph, y - ph * 260, r, 0, 7); ctx.fill(); } }
 function euroCoin(x, y, r, col = C.bronze, ink = C.ink) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ls(C.bronzeD, r * 0.12); ctx.beginPath(); ctx.arc(x, y, r * 0.78, 0, 7); ctx.stroke(); text('€', x, y + r * 0.36, r * 1.05, { color: ink }); }
 
-// ---------- 0. accroche : façade de garage, rideau de fer ----------
-function hook(t) {
-  // ciel et rue de nuit
-  const sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#0A0A0A'); sky.addColorStop(0.6, '#13110E'); sky.addColorStop(1, '#0A0A0A'); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
-  const fx0 = 50, fx1 = W - 50, ftop = 300, fbot = 1440; // façade
-  ctx.fillStyle = '#1A1714'; ctx.fillRect(fx0, ftop, fx1 - fx0, fbot - ftop);
-  ctx.strokeStyle = 'rgba(248,246,243,0.04)'; ctx.lineWidth = 2; for (let y = ftop + 30; y < fbot; y += 30) { ctx.beginPath(); ctx.moveTo(fx0, y); ctx.lineTo(fx1, y); ctx.stroke(); for (let x = fx0 + ((y / 30) % 2) * 45; x < fx1; x += 90) { ctx.beginPath(); ctx.moveTo(x, y - 30); ctx.lineTo(x, y); ctx.stroke(); } }
-  // enseigne (s'éteint quand le rideau touche le sol)
-  const off = t > 1.25 ? (t < 1.45 ? (Math.sin(t * 90) > 0 ? 1 : 0) : 1) : 0, lit = 1 - off;
-  ctx.fillStyle = '#100E0C'; rrect(130, 330, W - 260, 120, 12); ctx.fill(); ls(lit ? C.bronzeL : C.line, 5); ctx.stroke();
-  if (lit) glow(W / 2, 390, 420, '196,168,130', 0.25);
-  text('AUTO  OCCASIONS', W / 2, 415, 78, { color: lit ? C.cream : '#3A3530', track: 8, shadow: lit ? 'rgba(196,168,130,.9)' : null });
-  // vitrine éclairée
-  const ox0 = 110, ox1 = W - 110, otop = 500, obot = 1360;
-  const inside = ctx.createLinearGradient(0, otop, 0, obot); inside.addColorStop(0, '#3A2F22'); inside.addColorStop(1, '#1A1510'); ctx.fillStyle = inside; ctx.fillRect(ox0, otop, ox1 - ox0, obot - otop);
-  glow(W * 0.3, otop + 60, 380, '255,226,180', 0.22); glow(W * 0.72, otop + 60, 380, '255,226,180', 0.22);
-  ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(ox0, obot - 150, ox1 - ox0, 150);
-  carSide(W * 0.32, obot - 40, 1.55, { fill: '#2A241D', rim: 'rgba(255,226,180,.5)', stroke: 'rgba(248,246,243,.55)', lw: 5 });
-  carSide(W * 0.72, obot - 70, 1.25, { fill: '#241F19', rim: 'rgba(255,226,180,.45)', stroke: 'rgba(248,246,243,.45)', lw: 5, flip: true });
-  // rideau de fer
-  const p = eIn(prog(t, 0.1, 1.0)), bounce = t > 1.1 ? Math.sin((t - 1.1) * 26) * Math.exp(-(t - 1.1) * 9) * 16 : 0;
-  const yb = otop + (obot - otop) * p + bounce;
-  ctx.save(); ctx.beginPath(); ctx.rect(ox0, otop, ox1 - ox0, Math.max(0, yb - otop)); ctx.clip();
-  for (let y = yb; y > otop - 40; y -= 38) { const g = ctx.createLinearGradient(0, y - 38, 0, y); g.addColorStop(0, '#3B3732'); g.addColorStop(0.5, '#2A2723'); g.addColorStop(1, '#1B1916'); ctx.fillStyle = g; ctx.fillRect(ox0, y - 38, ox1 - ox0, 38);
-    ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(ox0, y - 3, ox1 - ox0, 3); }
-  ctx.restore();
-  ctx.fillStyle = '#4A453F'; ctx.fillRect(ox0, yb - 20, ox1 - ox0, 20); ctx.fillStyle = C.bronze; ctx.fillRect(ox0, yb - 4, ox1 - ox0, 4);
-  ctx.fillStyle = '#26231F'; ctx.fillRect(ox0 - 24, otop - 40, ox1 - ox0 + 48, 44); ctx.fillRect(ox0 - 24, otop, 24, obot - otop); ctx.fillRect(ox1, otop, 24, obot - otop);
-  // cadenas au sol
-  if (t > 1.3) { const q = eOut(prog(t, 1.3, 0.3)); ctx.save(); ctx.globalAlpha = q; ctx.translate(W / 2, obot - 6); ctx.scale(0.8 + 0.2 * q, 0.8 + 0.2 * q);
+// ---------- 0. accroche : façade réelle, rideau de fer qui tombe ----------
+function hook(t) { photo(t, 0, { dark: 0.15, z: 1.12 - 0.04 * prog(t, 0, 1.2), low: 1300 });
+  const top = 0, bot = 1290, p = eIn(prog(t, 0.1, 1.0)), bounce = t > 1.1 ? Math.sin((t - 1.1) * 26) * Math.exp(-(t - 1.1) * 9) * 16 : 0;
+  const yb = top + (bot - top) * p + bounce;
+  if (yb > top) { ctx.save(); ctx.beginPath(); ctx.rect(0, top, W, yb - top); ctx.clip();
+    for (let y = yb; y > top - 46; y -= 46) { const g = ctx.createLinearGradient(0, y - 46, 0, y); g.addColorStop(0, '#46413A'); g.addColorStop(0.5, '#2E2A25'); g.addColorStop(1, '#1B1916'); ctx.fillStyle = g; ctx.fillRect(0, y - 46, W, 46);
+      ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, y - 3, W, 3); ctx.fillStyle = 'rgba(248,246,243,.06)'; ctx.fillRect(0, y - 44, W, 2); }
+    const sh = ctx.createLinearGradient(0, 0, W, 0); sh.addColorStop(0, 'rgba(0,0,0,.45)'); sh.addColorStop(0.5, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.45)'); ctx.fillStyle = sh; ctx.fillRect(0, 0, W, yb);
+    ctx.restore(); ctx.fillStyle = '#4A453F'; ctx.fillRect(0, yb - 22, W, 22); ctx.fillStyle = C.bronze; ctx.fillRect(0, yb - 5, W, 5);
+    ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(0, yb, W, 14); }
+  if (t > 1.3) { const q = eOut(prog(t, 1.3, 0.3)); ctx.save(); ctx.globalAlpha = q; ctx.translate(W / 2, bot + 40); ctx.scale(1.2 * (0.8 + 0.2 * q), 1.2 * (0.8 + 0.2 * q));
     ctx.fillStyle = C.bronze; rrect(-36, -10, 72, 58, 8); ctx.fill(); ls(C.bronzeL, 8); ctx.beginPath(); ctx.moveTo(-22, -10); ctx.lineTo(-22, -28); ctx.arc(0, -28, 22, Math.PI, 0); ctx.lineTo(22, -10); ctx.stroke(); ctx.restore(); }
-  // trottoir et lampadaire
-  ctx.fillStyle = '#0E0D0B'; ctx.fillRect(0, fbot, W, H - fbot); ctx.fillStyle = C.bronzeD; ctx.fillRect(0, fbot, W, 6);
-  // texte d'accroche
-  const ls_ = ['DES MARCHANDS', 'AUTO METTENT', 'LA CLÉ SOUS', 'LA PORTE.'];
-  ls_.forEach((l, i) => text(l, W / 2, 720 + i * 160, 160, { shadow: 'rgba(0,0,0,.95)', stroke: 6, strokeColor: 'rgba(0,0,0,.6)' }));
-  vignette(0.6);
+  ['DES MARCHANDS', 'AUTO METTENT', 'LA CLÉ SOUS', 'LA PORTE.'].forEach((l, i) => text(l, W / 2, 620 + i * 165, 160, { shadow: 'rgba(0,0,0,.95)', stroke: 6, strokeColor: 'rgba(0,0,0,.6)' }));
 }
 
-// ---------- 1. des millions : parking vu du ciel, dézoom ----------
-function millions(t) { const a = S0(1); bgCream(t);
-  const z = 2.4 - 1.4 * eIO(prog(t, a, (S1(1) - a) * 0.95)); ctx.save(); ctx.translate(W / 2, 1010); ctx.scale(z, z); ctx.translate(-W / 2, -1010);
-  ctx.fillStyle = '#E9E4DC'; ctx.fillRect(-400, 640, W + 800, 760);
-  const cols = 22, rows = 8, cw = 64, rh = 92; let k = 0;
-  for (let r = 0; r < rows; r++) { const y = 680 + r * rh; ls('rgba(10,10,10,0.18)', 3); ctx.beginPath(); ctx.moveTo(-400, y + rh - 6); ctx.lineTo(W + 400, y + rh - 6); ctx.stroke();
-    for (let c = 0; c < cols; c++, k++) { const x = -160 + c * cw; ctx.strokeStyle = 'rgba(10,10,10,0.15)'; ctx.beginPath(); ctx.moveTo(x - cw / 2, y); ctx.lineTo(x - cw / 2, y + rh - 6); ctx.stroke();
-      const t0 = a + 0.15 + rnd(k) * 1.6; if (t < t0) continue; const q = eOut(prog(t, t0, 0.25)); const col = rnd(k + 11) < 0.18 ? C.bronze : (rnd(k + 3) < 0.5 ? '#1C1A17' : '#3A3631');
-      ctx.globalAlpha = q; carTop(x, y + 40 - (1 - q) * 20, 40, 70, col); ctx.globalAlpha = 1; } }
-  ctx.restore();
-  ctx.fillStyle = C.cream; ctx.fillRect(0, 0, W, 610); const gg = ctx.createLinearGradient(0, 600, 0, 680); gg.addColorStop(0, C.cream); gg.addColorStop(1, 'rgba(248,246,243,0)'); ctx.fillStyle = gg; ctx.fillRect(0, 600, W, 80);
-  tag('DES MILLIONS', t, wt(1, /^millions/i, 3) - 0.1, 470, 160, C.ink);
-  tag("DE VOITURES D'OCCASION", t, wt(1, /^voitures/i, 5) - 0.1, 560, 58, C.ink);
-  chip('CHAQUE ANNÉE', W / 2, 1480, t, wt(1, /^chaque/i, -2) - 0.05, { bg: C.ink, color: C.cream, size: 52 });
+// ---------- 1. des millions : parking vu du ciel ----------
+function millions(t) { const a = S0(1); photo(t, 1, { dark: 0.2, z: 1.3 - 0.25 * eIO(prog(t, a - 0.12, S1(1) - a + 0.3)) });
+  tag('DES MILLIONS', t, wt(1, /^millions/i, 3) - 0.1, 520, 170, C.cream, { shadow: SH, stroke: 6, strokeColor: 'rgba(0,0,0,.5)' });
+  tag("DE VOITURES D'OCCASION", t, wt(1, /^voitures/i, 5) - 0.1, 625, 66, C.bronzeL, { shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.8)' });
+  chip('CHAQUE ANNÉE', W / 2, 1380, t, wt(1, /^chaque/i, -2) - 0.05, { size: 54 });
 }
 
 // ---------- 2 à 13 : compteur de marge, carte illustrée au-dessus ----------
@@ -275,26 +261,39 @@ function salesBars(t) { const a1 = S0(12); if (t < a1) return; const base = 1470
   ctx.fillStyle = C.bronze; ctx.fillRect(W / 2 - 260, base, 520, 4);
   draw(x1, 20, wt(12, /^vingt/i, 3), 'MOIS 1', C.cream); draw(x2, 5, wt(13, /^cinq/i, -1), 'MOIS 2', C.bronzeL); }
 function marginWorld(t, s) {
-  bgDark(t, W / 2, 1100);
-  const IL = { 3: ilParking, 4: ilInterest, 5: ilAds, 6: ilLift, 7: ilEngine, 8: ilGearbox, 9: ilWarranty, 10: ilDamage, 11: ilDecote, 12: ilMonths, 13: ilMonths };
+  photo(t, s, { dark: 0.1, low: 640, lowA: 0.82 });
+  const IL = { 3: acParking, 7: acEngine, 9: acWarranty, 10: acDamage };
   const TAGS = { 3: ['TA TRÉSORERIE DORT', /^trésorerie/i], 4: ['LES INTÉRÊTS TOURNENT', /^intérêts/i], 5: ['TOUT COÛTE PLUS CHER', /^coûtent/i], 6: ['REMISES EN ÉTAT', /^remises/i],
     7: ['LE MOTEUR CASSE', /^casse/i], 8: ['BOÎTE À REMPLACER', /^remplacer/i], 9: ['POUR TOI', /^toi/i], 11: ['TON STOCK DÉCOTE', /^décote/i], 12: ['UN MOIS SUR L’AUTRE', /^mois/i], 13: ['UN MOIS SUR L’AUTRE', /^suivant/i] };
-  if (s === 2) { tag('POURQUOI', t, S0(2), 560, 150, C.cream, { shadow: 'rgba(0,0,0,.6)' }); tag("C'EST SI DUR D'EN VIVRE ?", t, wt(2, /^dur/i, 3) - 0.15, 690, 72, C.bronzeL); }
-  else if (IL[s]) { const key = (s === 12 || s === 13) ? 12 : s; card(t, key === 12 ? 12 : s, (cx, cy, l) => IL[s](cx, cy, t - S0(key), t)); if (TAGS[s]) cardTag(TAGS[s][0], t, (s === 13 ? S0(12) : (wf(s, TAGS[s][1]) || wd(s, 0)).start) - 0.05); }
+  if (s === 2) { tag('POURQUOI', t, S0(2), 560, 150, C.cream, { shadow: SH }); tag("C'EST SI DUR D'EN VIVRE ?", t, wt(2, /^dur/i, 3) - 0.15, 690, 72, C.bronzeL, { shadow: SH, stroke: 6, strokeColor: 'rgba(0,0,0,.7)' }); }
+  else { if (IL[s]) IL[s](t); if (TAGS[s]) chip(TAGS[s][0], W / 2, 790, t, (s === 13 ? S0(13) - 0.1 : (wf(s, TAGS[s][1]) || wd(s, 0)).start) - 0.05, { size: 50 }); }
   counterBlock(t, 1 - prog(t, S1(13) + 0.35, 0.3)); salesBars(t);
-  sweep(t, S0(s) - 0.05, 'rgba(196,168,130,0.10)'); vignette(0.5);
 }
+// accents dessinés par-dessus la vidéo (zone haute, y 300 à 740)
+function acParking(t) { const l = t - S0(3); const d = Math.min(90, Math.floor(l * 38)); const p = popIn(t, S0(3) + 0.1); ctx.save(); ctx.globalAlpha = p.a;
+  scaled(220, 460, p.k, () => { ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 30; ctx.fillStyle = C.cream; rrect(110, 360, 220, 190, 16); ctx.fill(); ctx.shadowColor = 'transparent';
+    ctx.fillStyle = C.bronze; rrect(110, 360, 220, 46, [16, 16, 0, 0]); ctx.fill(); text('JOURS', 220, 395, 32, { color: C.ink }); text(String(d), 220, 515, 96, { color: C.ink }); }); ctx.restore(); }
+function acEngine(t) { const tc = wt(7, /^casse/i, 3); if (t < tc) return; const blink = Math.floor((t - tc) * 4) % 2 === 0; const p = popIn(t, tc);
+  ctx.save(); ctx.globalAlpha = p.a; scaled(W - 220, 470, p.k, () => { ctx.fillStyle = blink ? C.red : '#3A2320'; ctx.shadowColor = blink ? 'rgba(142,61,55,.9)' : 'transparent'; ctx.shadowBlur = 40;
+    ctx.beginPath(); ctx.moveTo(W - 220, 360); ctx.lineTo(W - 120, 540); ctx.lineTo(W - 320, 540); ctx.closePath(); ctx.fill(); ctx.shadowColor = 'transparent'; text('!', W - 220, 525, 110, { color: C.cream }); }); ctx.restore();
+  chip('6 MOIS APRÈS', 300, 450, t, wt(7, /^mois/i, 5) - 0.1, { size: 42 }); }
+function acWarranty(t) { const ts = wt(9, /^toi/i, -1); chip('GARANTIE LÉGALE', W / 2, 400, t, wt(9, /^garantie/i, 3) - 0.1, { size: 48, bg: C.ink, color: C.cream });
+  if (t < ts) return; const p = prog(t, ts, 0.25); const k = 2.2 - 1.2 * eOut(p); ctx.save(); ctx.translate(W / 2, 590); ctx.rotate(-0.12); ctx.scale(k, k); ctx.globalAlpha = clamp(p * 4);
+  ctx.fillStyle = 'rgba(248,246,243,.9)'; rrect(-150, -78, 300, 130, 14); ctx.fill(); ls(C.red, 10); rrect(-138, -66, 276, 106, 10); ctx.stroke(); text('TOI', 0, 26, 104, { color: C.red }); ctx.restore(); }
+function acDamage(t) { const ws = [wt(10, /^grêle/i, 1), wt(10, /^cambriolage/i, 3), wt(10, /^franchise/i, 5)];
+  chip('GRÊLE', W / 2, 360, t, ws[0] - 0.05, { size: 52 }); chip('CAMBRIOLAGE', W / 2, 480, t, ws[1] - 0.05, { size: 52 }); chip('FRANCHISE', W / 2, 600, t, ws[2] - 0.05, { size: 52, bg: C.bronze, color: C.ink, border: C.cream });
+  if (t >= ws[1] && t < ws[1] + 0.3) { ctx.fillStyle = `rgba(248,246,243,${0.35 * (1 - prog(t, ws[1], 0.3))})`; ctx.fillRect(0, 0, W, H); } }
 
-// ---------- 14. tes charges : calendrier, une facture par mois ----------
-function charges(t) { const a = S0(14); bgCream(t);
-  tag('TES CHARGES', t, a, 430, 150, C.ink); tag('ELLES NE PRENNENT PAS DE VACANCES', t, wt(14, /^prennent/i, 4) - 0.1, 1430, 50, C.bronzeD);
+// ---------- 14. tes charges : douze mois, une facture chaque mois ----------
+function charges(t) { const a = S0(14); photo(t, 14, { dark: 0.4, low: 700, lowA: 0.6 });
+  tag('TES CHARGES', t, a, 470, 150, C.cream, { shadow: SH }); tag('NE PRENNENT PAS DE VACANCES', t, wt(14, /^prennent/i, 4) - 0.1, 1360, 56, C.bronzeL, { shadow: SH });
   const M = ['JANV', 'FÉVR', 'MARS', 'AVR', 'MAI', 'JUIN', 'JUIL', 'AOÛT', 'SEPT', 'OCT', 'NOV', 'DÉC'];
-  for (let k = 0; k < 12; k++) { const c = k % 3, r = Math.floor(k / 3), x = 110 + c * 300, y = 520 + r * 215, t0 = a + 0.2 + k * 0.12;
-    ctx.fillStyle = '#FFFFFF'; ctx.shadowColor = 'rgba(10,10,10,.12)'; ctx.shadowBlur = 18; rrect(x, y, 260, 190, 16); ctx.fill(); ctx.shadowColor = 'transparent';
-    ctx.fillStyle = (k === 6 || k === 7) ? C.bronze : C.ink; rrect(x, y, 260, 46, [16, 16, 0, 0]); ctx.fill(); text(M[k], x + 130, y + 34, 32, { color: C.cream });
-    if (k === 6 || k === 7) { ls(C.bronze, 5); ctx.beginPath(); ctx.moveTo(x + 60, y + 170); ctx.lineTo(x + 100, y + 80); ctx.stroke(); ctx.fillStyle = 'rgba(139,115,85,.35)'; ctx.beginPath(); ctx.arc(x + 100, y + 84, 50, Math.PI, 0); ctx.fill(); }
-    if (t >= t0) { const p = prog(t, t0, 0.22); const kk = 1.5 - 0.5 * eOut(p); ctx.save(); ctx.globalAlpha = clamp(p * 3); ctx.translate(x + 165, y + 120); ctx.rotate(-0.12); ctx.scale(kk, kk);
-      ctx.fillStyle = C.cream; ls(C.ink, 4); rrect(-62, -52, 124, 104, 6); ctx.fill(); ctx.stroke(); text('−€', 0, 18, 52, { color: C.red }); ctx.restore(); } } }
+  for (let k = 0; k < 12; k++) { const c = k % 4, r = Math.floor(k / 4), x = 100 + c * 226, y = 640 + r * 190, t0 = a + 0.2 + k * 0.1, vac = k === 6 || k === 7;
+    const q = eOut(prog(t, a + k * 0.04, 0.3)); ctx.save(); ctx.globalAlpha = q;
+    ctx.fillStyle = 'rgba(16,14,12,.82)'; rrect(x, y, 200, 160, 14); ctx.fill(); ls(vac ? C.bronze : 'rgba(248,246,243,.25)', 3); ctx.stroke();
+    ctx.fillStyle = vac ? C.bronze : C.cream; rrect(x, y, 200, 42, [14, 14, 0, 0]); ctx.fill(); text(M[k], x + 100, y + 31, 30, { color: C.ink }); ctx.restore();
+    if (t >= t0) { const p = prog(t, t0, 0.22); const kk = 1.6 - 0.6 * eOut(p); ctx.save(); ctx.globalAlpha = clamp(p * 3); ctx.translate(x + 100, y + 108); ctx.rotate(-0.1); ctx.scale(kk, kk);
+      text('−€', 0, 22, 66, { color: vac ? C.bronzeL : '#C0574F' }); ctx.restore(); } } }
 
 // ---------- 15. phrase clé : seule, plein cadre ----------
 function keyPhrase(t) { const s = 15, ws = WORDS.filter((w) => w.s === s); ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); glow(W / 2, 960, 800, '139,115,85', 0.10);
@@ -303,95 +302,69 @@ function keyPhrase(t) { const s = 15, ws = WORDS.filter((w) => w.s === s); ctx.f
   groups.forEach(([i0, i1, str], g) => { const t0 = ws[i0].start - 0.05; if (t < t0) return; const p = prog(t, t0, 0.18); text(str, W / 2, ys[g] + (1 - eOut(p)) * 18, g === 2 ? 128 : 136, { a: clamp(p * 3), color: g === 2 ? C.cream : C.cream }); });
   const tl = ws[ws.length - 1].end; if (t > tl - 0.4) { const p = eOut(prog(t, tl - 0.4, 0.5)); ctx.fillStyle = C.bronze; ctx.fillRect(W / 2 - 330 * p, 1285, 660 * p, 8); } }
 
-// ---------- 16. un beau métier : showroom, voiture sur plateau ----------
-function beauMetier(t) { const a = S0(16); bgCream(t);
-  ctx.fillStyle = '#EDE7DD'; ctx.beginPath(); ctx.ellipse(W / 2, 1190, 470, 90, 0, 0, 7); ctx.fill(); ls(C.bronze, 5); ctx.beginPath(); ctx.ellipse(W / 2, 1190, 470, 90, 0, 0, 7); ctx.stroke();
-  for (const lx of [W * 0.25, W * 0.75]) { const g = ctx.createLinearGradient(lx, 600, W / 2, 1180); g.addColorStop(0, 'rgba(139,115,85,0.28)'); g.addColorStop(1, 'rgba(139,115,85,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(lx - 20, 600); ctx.lineTo(lx + 20, 600); ctx.lineTo(W / 2 + 320, 1190); ctx.lineTo(W / 2 - 320, 1190); ctx.fill(); }
-  const sw = Math.cos((t - a) * 0.9); ctx.save(); ctx.translate(W / 2, 1180); ctx.scale(0.75 + 0.25 * Math.abs(sw), 1); carSide(0, 0, 3.6, { fill: C.ink, stroke: C.ink, glass: 'rgba(248,246,243,.25)', hub: C.bronze, lw: 6, flip: sw < 0 }); ctx.restore();
-  tag("L'ACHAT-REVENTE", t, a, 470, 130, C.ink); tag('UN BEAU MÉTIER', t, wt(16, /^beau/i, -2) - 0.1, 580, 76, C.bronze);
-  for (let k = 0; k < 5; k++) { const ph = ((t - a) * 0.8 + k / 5) % 1; const x = W / 2 - 300 + rnd(k) * 600, y = 900 + rnd(k + 4) * 200; ctx.save(); ctx.globalAlpha = Math.sin(ph * Math.PI); ctx.fillStyle = C.bronze; ctx.translate(x, y); ctx.rotate(Math.PI / 4); ctx.fillRect(-8, -8, 16, 16); ctx.restore(); } }
+// ---------- 16. un beau métier : remise des clés ----------
+function beauMetier(t) { const a = S0(16); photo(t, 16, { dark: 0.2 });
+  tag("L'ACHAT-REVENTE", t, a, 500, 130, C.cream, { shadow: SH }); tag('UN BEAU MÉTIER', t, wt(16, /^beau/i, -2) - 0.1, 620, 86, C.bronzeL, { shadow: SH });
+  for (let k = 0; k < 6; k++) { const ph = ((t - a) * 0.8 + k / 6) % 1; const x = 140 + rnd(k) * 800, y = 760 + rnd(k + 4) * 420; ctx.save(); ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.9; ctx.fillStyle = C.bronzeL; ctx.translate(x, y); ctx.rotate(Math.PI / 4); ctx.fillRect(-7, -7, 14, 14); ctx.restore(); } }
 
-// ---------- 17. du cash, encaisser les coups : univers bronze ----------
+// ---------- 17. du cash, encaisser les coups : paiement, virage bronze ----------
 function cash(t) { const a = S0(17); const tc = wt(17, /^coups/i, -1); let sx = 0, sy = 0; if (t >= tc && t < tc + 0.5) { const f = (1 - (t - tc) / 0.5) * 18; sx = Math.sin(t * 90) * f; sy = Math.cos(t * 70) * f; }
-  bgBronze(t); ctx.save(); ctx.translate(sx, sy);
-  const tcash = wt(17, /^cash/i, 4); for (let k = 0; k < 9; k++) { const t0 = tcash - 0.3 + k * 0.07; if (t < t0) continue; const q = eOut(prog(t, t0, 0.3)); const y = 1150 - k * 34 - (1 - q) * 300;
-    ctx.globalAlpha = q; ctx.fillStyle = '#2A231A'; ctx.beginPath(); ctx.ellipse(W / 2, y + 12, 150, 40, 0, 0, 7); ctx.fill(); ctx.fillStyle = k % 2 ? '#1A1611' : '#231D16'; ctx.beginPath(); ctx.ellipse(W / 2, y, 150, 40, 0, 0, 7); ctx.fill(); ls(C.cream, 4); ctx.stroke(); ctx.globalAlpha = 1; }
-  if (t >= tcash + 0.4) { ctx.save(); ctx.translate(W / 2, 1150 - 8 * 34); ctx.scale(1, 0.27); text('€', 0, 60, 200, { color: C.cream }); ctx.restore(); }
-  tag('IL FAUT DU CASH', t, tcash - 0.15, 470, 120, C.cream, { shadow: 'rgba(0,0,0,.5)' });
-  tag('ET ENCAISSER LES COUPS', t, wt(17, /^encaisser/i, -3) - 0.15, 1360, 74, C.ink);
+  ctx.save(); ctx.translate(sx, sy); photo(t, 17, { dark: 0.2, tint: 0.55 });
+  const tcash = wt(17, /^cash/i, 4);
+  tag('IL FAUT DU CASH', t, tcash - 0.15, 500, 124, C.cream, { shadow: SH });
+  tag('ET ENCAISSER LES COUPS', t, wt(17, /^encaisser/i, -3) - 0.15, 1360, 76, C.bronzeL, { shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.8)' });
   if (t >= tc) { const p = prog(t, tc, 0.6); ctx.fillStyle = `rgba(248,246,243,${0.5 * (1 - p)})`; ctx.fillRect(-50, -50, W + 100, H + 100);
-    ls(C.cream, 5); const ix = W * 0.68, iy = 760; ctx.globalAlpha = 1 - prog(t, tc + 0.6, 0.4); for (let k = 0; k < 9; k++) { const an = k * 0.7 + 0.2, L = 120 + rnd(k) * 260; ctx.beginPath(); ctx.moveTo(ix, iy);
+    ls(C.cream, 5); const ix = W * 0.68, iy = 860; ctx.globalAlpha = 1 - prog(t, tc + 0.6, 0.4); for (let k = 0; k < 9; k++) { const an = k * 0.7 + 0.2, L = 120 + rnd(k) * 260; ctx.beginPath(); ctx.moveTo(ix, iy);
       ctx.lineTo(ix + Math.cos(an) * L * 0.5 + 20, iy + Math.sin(an) * L * 0.5); ctx.lineTo(ix + Math.cos(an) * L, iy + Math.sin(an) * L); ctx.stroke(); } ctx.globalAlpha = 1;
     ls(C.cream, 6); ctx.globalAlpha = 1 - p; ctx.beginPath(); ctx.arc(ix, iy, 40 + 400 * p, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; }
   ctx.restore(); }
 
-// ---------- 18. une autre voie : route de nuit qui bifurque ----------
-function autreVoie(t) { const a = S0(18), tav = wt(18, /^autre/i, 5), tv = wt(18, /^vendre/i, 9);
-  const sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#0A0A0A'); sky.addColorStop(0.42, '#1E1912'); sky.addColorStop(0.43, '#0E0D0B'); sky.addColorStop(1, '#0A0A0A'); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
-  const hz = 800; glow(W / 2, hz, 700, '139,115,85', 0.35); for (let k = 0; k < 50; k++) { ctx.fillStyle = `rgba(248,246,243,${0.2 + rnd(k) * 0.5})`; ctx.fillRect(rnd(k + 1) * W, rnd(k + 2) * (hz - 100), 2, 2); }
-  // route principale
-  ctx.fillStyle = '#1A1815'; ctx.beginPath(); ctx.moveTo(W / 2 - 40, hz + 140); ctx.lineTo(W / 2 + 40, hz + 140); ctx.lineTo(W + 300, H); ctx.lineTo(-300, H); ctx.fill();
-  const sp = (t - a) * 1.4; for (let k = 0; k < 10; k++) { const z = ((k / 10 + sp) % 1); const y0 = hz + 140 + Math.pow(z, 2.2) * (H - hz - 140), y1 = hz + 140 + Math.pow(Math.min(1, z + 0.04), 2.2) * (H - hz - 140);
-    const w0 = 3 + z * 16; ctx.fillStyle = C.cream; ctx.globalAlpha = 0.8; ctx.beginPath(); ctx.moveTo(W / 2 - w0 / 2, y0); ctx.lineTo(W / 2 + w0 / 2, y0); ctx.lineTo(W / 2 + w0 / 2 + 4, y1); ctx.lineTo(W / 2 - w0 / 2 - 4, y1); ctx.fill(); ctx.globalAlpha = 1; }
-  // embranchements
-  const p = eOut(prog(t, a + 0.1, 0.7)); ctx.lineCap = 'round';
-  ctx.strokeStyle = '#2A2622'; ctx.lineWidth = 44; ctx.beginPath(); ctx.moveTo(W / 2, hz + 150); ctx.quadraticCurveTo(W / 2 - 60, hz + 40, W / 2 - 360 * p, hz - 40 * p); ctx.stroke();
-  if (t >= tav) { const r = eOut(prog(t, tav, 0.6)); ctx.strokeStyle = C.bronze; ctx.lineWidth = 50; ctx.shadowColor = 'rgba(196,168,130,.8)'; ctx.shadowBlur = 30; ctx.beginPath(); ctx.moveTo(W / 2, hz + 150); ctx.quadraticCurveTo(W / 2 + 60, hz + 40, W / 2 + 360 * r, hz - 40 * r); ctx.stroke(); ctx.shadowColor = 'transparent'; }
-  // panneaux
-  const sign = (x, y, str, col, fg, al, dir) => { ctx.save(); ctx.globalAlpha = al; ls('#3A352E', 8); ctx.beginPath(); ctx.moveTo(x, y + 40); ctx.lineTo(x, y + 200); ctx.stroke(); F(800, 40); const w = ctx.measureText(str).width + 80;
-    ctx.fillStyle = col; ctx.beginPath(); if (dir < 0) { ctx.moveTo(x - w / 2 - 30, y); ctx.lineTo(x - w / 2, y - 40); ctx.lineTo(x + w / 2, y - 40); ctx.lineTo(x + w / 2, y + 40); ctx.lineTo(x - w / 2, y + 40); }
-    else { ctx.moveTo(x + w / 2 + 30, y); ctx.lineTo(x + w / 2, y - 40); ctx.lineTo(x - w / 2, y - 40); ctx.lineTo(x - w / 2, y + 40); ctx.lineTo(x + w / 2, y + 40); } ctx.closePath(); ctx.fill(); text(str, x, y + 15, 40, { color: fg }); ctx.restore(); };
-  sign(270, hz - 150, 'ACHAT-REVENTE', '#2A2622', C.muted, p, -1); if (t >= tav) sign(W - 280, hz - 150, 'UNE AUTRE VOIE', C.bronze, C.ink, eOut(prog(t, tav, 0.4)), 1);
-  // voiture vue de dos qui prend la voie bronze
-  const cx = W / 2 + 140 * eIO(prog(t, tv, 1.6)), cy = 1330 - 80 * eIO(prog(t, tv, 1.6)), cs = 1 - 0.25 * eIO(prog(t, tv, 1.6));
-  ctx.save(); ctx.translate(cx, cy); ctx.scale(cs, cs); ctx.fillStyle = '#0C0B09'; rrect(-150, -110, 300, 140, 30); ctx.fill(); ls(C.cream, 5); ctx.stroke();
-  ctx.fillStyle = 'rgba(248,246,243,.15)'; rrect(-110, -100, 220, 50, 12); ctx.fill(); ctx.fillStyle = C.red; ctx.fillRect(-140, -30, 60, 18); ctx.fillRect(80, -30, 60, 18); ctx.fillStyle = '#000'; ctx.fillRect(-140, 30, 50, 40); ctx.fillRect(90, 30, 50, 40); ctx.restore();
+// ---------- 18. une autre voie : route de nuit, panneaux ----------
+function autreVoie(t) { const a = S0(18), tav = wt(18, /^autre/i, 5), tv = wt(18, /^vendre/i, 9); photo(t, 18, { dark: 0.15 });
+  const sign = (x, y, str, col, fg, al, dir) => { ctx.save(); ctx.globalAlpha = al; ls('#3A352E', 8); ctx.beginPath(); ctx.moveTo(x, y + 40); ctx.lineTo(x, y + 200); ctx.stroke(); F(800, 44); const w = ctx.measureText(str).width + 80;
+    ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 30; ctx.fillStyle = col; ctx.beginPath(); if (dir < 0) { ctx.moveTo(x - w / 2 - 34, y); ctx.lineTo(x - w / 2, y - 44); ctx.lineTo(x + w / 2, y - 44); ctx.lineTo(x + w / 2, y + 44); ctx.lineTo(x - w / 2, y + 44); }
+    else { ctx.moveTo(x + w / 2 + 34, y); ctx.lineTo(x + w / 2, y - 44); ctx.lineTo(x - w / 2, y - 44); ctx.lineTo(x - w / 2, y + 44); ctx.lineTo(x + w / 2, y + 44); } ctx.closePath(); ctx.fill(); ctx.shadowColor = 'transparent'; text(str, x, y + 16, 44, { color: fg }); ctx.restore(); };
+  const p = eOut(prog(t, a + 0.1, 0.5)); const fade = 1 - 0.6 * prog(t, tav, 0.4);
+  sign(290, 820, 'ACHAT-REVENTE', '#2A2622', C.muted, p * fade, -1); if (t >= tav) { glow(W - 290, 820, 360, '196,168,130', 0.3 * eOut(prog(t, tav, 0.4))); sign(W - 290, 820, 'UNE AUTRE VOIE', C.bronze, C.ink, eOut(prog(t, tav, 0.4)), 1); }
   if (t >= tv - 0.05) { const ws = WORDS.filter((w) => w.s === 18 && w.start >= tv - 0.01); const l1 = ws.slice(0, 3), l2 = ws.slice(3);
-    const show = (arr, y) => { let str = ''; for (const w of arr) if (t >= w.start - 0.03) str += (str ? ' ' : '') + w.w.replace(/[.,]/g, '').toUpperCase(); text(str, W / 2, y, 112, { color: C.bronzeL, shadow: 'rgba(0,0,0,.9)' }); };
-    show(l1, 420); show(l2, 540); }
-  vignette(0.55); }
+    const show = (arr, y) => { let str = ''; for (const w of arr) if (t >= w.start - 0.03) str += (str ? ' ' : '') + w.w.replace(/[.,]/g, '').toUpperCase(); text(str, W / 2, y, 112, { color: C.bronzeL, shadow: SH, stroke: 6, strokeColor: 'rgba(0,0,0,.55)' }); };
+    show(l1, 460); show(l2, 580); } }
 
-// ---------- 19. ça s'apprend : fiches qui se cochent ----------
-function apprend(t) { const a = S0(19), t2 = wt(19, /^apprend/i, -1); bgCream(t);
-  tag('SAVOIR VENDRE', t, a, 450, 140, C.ink); tag("ÇA S'APPREND", t, t2 - 0.15, 570, 90, C.bronze);
-  ['ESTIMER', 'PRÉSENTER', 'NÉGOCIER', 'CONCLURE'].forEach((s, k) => { const t0 = a + 0.15 + k * 0.18; if (t < t0) return; const p = eOut(prog(t, t0, 0.35)); const y = 700 + k * 170;
-    ctx.save(); ctx.globalAlpha = p; ctx.translate((1 - p) * 120, 0); ctx.fillStyle = '#FFFFFF'; ctx.shadowColor = 'rgba(10,10,10,.12)'; ctx.shadowBlur = 20; rrect(150, y, 780, 130, 20); ctx.fill(); ctx.shadowColor = 'transparent';
-    ls(C.ink, 5); rrect(190, y + 33, 64, 64, 12); ctx.stroke(); text(s, 290, y + 86, 62, { color: C.ink, align: 'left' });
-    const c = prog(t, t2 - 0.2 + k * 0.12, 0.25); if (c > 0) { ctx.fillStyle = C.bronze; rrect(190, y + 33, 64, 64, 12); ctx.fill(); ls(C.cream, 9); ctx.beginPath(); ctx.moveTo(204, y + 66); ctx.lineTo(204 + 14 * clamp(c * 2), y + 66 + 14 * clamp(c * 2)); if (c > 0.5) ctx.lineTo(218 + 22 * clamp(c * 2 - 1), y + 80 - 32 * clamp(c * 2 - 1)); ctx.stroke(); }
+// ---------- 19. ça s'apprend : en concession, fiches qui se cochent ----------
+function apprend(t) { const a = S0(19), t2 = wt(19, /^apprend/i, -1); photo(t, 19, { dark: 0.3, low: 700, lowA: 0.7 });
+  tag('SAVOIR VENDRE', t, a, 470, 140, C.cream, { shadow: SH }); tag("ÇA S'APPREND", t, t2 - 0.15, 590, 92, C.bronzeL, { shadow: SH });
+  ['ESTIMER', 'PRÉSENTER', 'NÉGOCIER', 'CONCLURE'].forEach((st, k) => { const t0 = a + 0.15 + k * 0.15; if (t < t0) return; const p = eOut(prog(t, t0, 0.35)); const y = 760 + k * 140;
+    ctx.save(); ctx.globalAlpha = p; ctx.translate((1 - p) * 120, 0); ctx.fillStyle = 'rgba(16,14,12,.82)'; rrect(200, y, 680, 112, 20); ctx.fill(); ls('rgba(196,168,130,.6)', 3); ctx.stroke();
+    ls(C.cream, 5); rrect(236, y + 26, 60, 60, 12); ctx.stroke(); text(st, 330, y + 78, 58, { color: C.cream, align: 'left' });
+    const c = prog(t, t2 - 0.2 + k * 0.12, 0.25); if (c > 0) { ctx.fillStyle = C.bronze; rrect(236, y + 26, 60, 60, 12); ctx.fill(); ls(C.cream, 9); ctx.beginPath(); ctx.moveTo(249, y + 56); ctx.lineTo(249 + 13 * clamp(c * 2), y + 56 + 13 * clamp(c * 2)); if (c > 0.5) ctx.lineTo(262 + 21 * clamp(c * 2 - 1), y + 69 - 30 * clamp(c * 2 - 1)); ctx.stroke(); }
     ctx.restore(); }); }
 
-// ---------- 20. maîtriser ses risques : courbe qui dure, bouclier ----------
-function durer(t) { const a = S0(20), t2 = wt(20, /^durer/i, -1); bgDark(t, W / 2, 1000);
-  const gx0 = 110, gx1 = W - 110, gy = 1320; ls('rgba(248,246,243,.2)', 3); ctx.beginPath(); ctx.moveTo(gx0, 720); ctx.lineTo(gx0, gy); ctx.lineTo(gx1, gy); ctx.stroke();
-  const p = prog(t, a, (S1(20) - a) + 0.3); ls(C.bronzeL, 10); ctx.beginPath(); for (let k = 0; k <= 60 * p; k++) { const u = k / 60; ctx.lineTo(gx0 + u * (gx1 - gx0), gy - 60 - u * 420 + Math.sin(u * 20) * 14); } ctx.stroke();
-  for (let k = 0; k < 4; k++) { const tk = a + 0.3 + k * 0.35; if (t < tk) continue; const q = prog(t, tk, 0.5); const x = gx0 + (0.2 + k * 0.2) * (gx1 - gx0), y = 820; ctx.globalAlpha = 1 - q; ls(C.red, 6);
-    ctx.beginPath(); ctx.moveTo(x, y - 80 + q * 60); ctx.lineTo(x, y - 20 + q * 60); ctx.stroke(); ctx.beginPath(); ctx.arc(x, y + q * 60, 20 + q * 40, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); ctx.globalAlpha = 1; }
-  const sp = eOut(prog(t, a, 0.5)); ctx.save(); ctx.globalAlpha = sp; shield(W / 2, 1000, 1.6 * (0.9 + 0.1 * sp), C.cream, 'rgba(21,19,15,.85)'); if (t >= t2) shield(W / 2, 1000, 1.15, C.bronze, C.bronze); ctx.restore();
-  tag('MAÎTRISER SES RISQUES', t, a, 480, 96, C.cream, { shadow: 'rgba(0,0,0,.6)' }); tag("C'EST CE QUI FAIT DURER", t, wt(20, /^fait/i, -2) - 0.2, 590, 66, C.bronzeL); vignette(0.5); }
+// ---------- 20. maîtriser ses risques : poignée de main ----------
+function durer(t) { const a = S0(20), t2 = wt(20, /^durer/i, -1); photo(t, 20, { dark: 0.25 });
+  tag('MAÎTRISER SES RISQUES', t, a, 500, 98, C.cream, { shadow: SH }); tag("C'EST CE QUI FAIT DURER", t, wt(20, /^fait/i, -2) - 0.2, 610, 68, C.bronzeL, { shadow: SH });
+  if (t >= t2 - 0.1) { const p = eOut(prog(t, t2 - 0.1, 0.5)); ctx.fillStyle = C.bronze; ctx.fillRect(W / 2 - 300 * p, 650, 600 * p, 7); } }
 
-// ---------- 21. abonne-toi : téléphone, bouton ----------
-function abonne(t) { const a = S0(21); bgCream(t); const tap = a + 0.7;
-  const p = eOut(prog(t, a, 0.4)); ctx.save(); ctx.translate(0, (1 - p) * 200); ctx.globalAlpha = p;
-  ctx.fillStyle = C.ink; ctx.shadowColor = 'rgba(10,10,10,.3)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20; rrect(250, 420, 580, 1060, 70); ctx.fill(); ctx.shadowColor = 'transparent';
-  ctx.fillStyle = '#141210'; rrect(272, 442, 536, 1016, 52); ctx.fill();
-  ctx.fillStyle = C.bronze; ctx.beginPath(); ctx.arc(W / 2, 640, 110, 0, 7); ctx.fill(); if (logoHead.width) ctx.drawImage(logoHead, W / 2 - 80, 625, 160, 160 * 820 / 3774);
-  text('@forge.automobile', W / 2, 820, 44, { w: 700, color: C.cream }); text('LA RÉALITÉ DU MÉTIER', W / 2, 880, 32, { color: C.muted });
-  const done = t >= tap + 0.12; ctx.fillStyle = done ? '#2A2622' : C.bronze; rrect(330, 940, 420, 100, 50); ctx.fill(); if (done) { text('ABONNÉ', W / 2 - 30, 1006, 48, { color: C.cream }); ls(C.bronzeL, 8); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; const cq = eOut(prog(t, tap + 0.12, 0.25)); ctx.beginPath(); ctx.moveTo(W / 2 + 85, 990); ctx.lineTo(W / 2 + 85 + 14 * Math.min(1, cq * 2), 990 + 16 * Math.min(1, cq * 2)); if (cq > 0.5) ctx.lineTo(W / 2 + 99 + 30 * (cq - 0.5) * 2, 1006 - 36 * (cq - 0.5) * 2); ctx.stroke(); } else text("S'ABONNER", W / 2, 1006, 48, { color: C.ink });
-  for (let k = 0; k < 6; k++) { ctx.fillStyle = '#2A2622'; rrect(300 + (k % 3) * 164, 1090 + Math.floor(k / 3) * 164, 150, 150, 8); ctx.fill(); }
-  if (t >= tap) { const q = prog(t, tap, 0.5); ls(C.cream, 5); ctx.globalAlpha = 1 - q; ctx.beginPath(); ctx.arc(W / 2 + 60, 990, 20 + q * 90, 0, 7); ctx.stroke(); }
-  ctx.restore(); const fx = W / 2 + 60 + (1 - eOut(prog(t, a + 0.25, 0.45))) * 300, fy = 1020 + (1 - eOut(prog(t, a + 0.25, 0.45))) * 300 + eIO(prog(t, tap + 0.3, 0.5)) * 260;
-  if (t > a + 0.25) { ctx.fillStyle = 'rgba(10,10,10,.85)'; ctx.beginPath(); ctx.arc(fx, fy, t > tap && t < tap + 0.2 ? 26 : 32, 0, 7); ctx.fill(); ls(C.cream, 4); ctx.stroke(); }
-  tag('ABONNE-TOI', t, a, 330, 100, C.ink); }
+// ---------- 21. abonne-toi : téléphone en main, carte profil ----------
+function abonne(t) { const a = S0(21); photo(t, 21, { dark: 0.3 }); const tap = a + 0.7;
+  const p = eOut(prog(t, a, 0.4)); ctx.save(); ctx.translate(0, (1 - p) * 160); ctx.globalAlpha = p; const y0 = 760;
+  ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 50; ctx.fillStyle = 'rgba(16,14,12,.88)'; rrect(170, y0, 740, 470, 40); ctx.fill(); ctx.shadowColor = 'transparent'; ls('rgba(196,168,130,.5)', 3); ctx.stroke();
+  ctx.fillStyle = C.bronze; ctx.beginPath(); ctx.arc(330, y0 + 140, 86, 0, 7); ctx.fill(); if (logoHead.width) ctx.drawImage(logoHead, 330 - 64, y0 + 128, 128, 128 * 820 / 3774);
+  text('@forge.automobile', 450, y0 + 130, 46, { w: 700, color: C.cream, align: 'left' }); text('LA RÉALITÉ DU MÉTIER', 450, y0 + 180, 32, { color: C.muted, align: 'left' });
+  const done = t >= tap + 0.12; ctx.fillStyle = done ? '#2A2622' : C.bronze; rrect(250, y0 + 290, 580, 110, 55); ctx.fill();
+  if (done) { text('ABONNÉ', W / 2 - 30, y0 + 362, 52, { color: C.cream }); ls(C.bronzeL, 8); const cq = eOut(prog(t, tap + 0.12, 0.25)); ctx.beginPath(); ctx.moveTo(W / 2 + 95, y0 + 344); ctx.lineTo(W / 2 + 95 + 14 * Math.min(1, cq * 2), y0 + 344 + 16 * Math.min(1, cq * 2)); if (cq > 0.5) ctx.lineTo(W / 2 + 109 + 30 * (cq - 0.5) * 2, y0 + 360 - 36 * (cq - 0.5) * 2); ctx.stroke(); }
+  else text("S'ABONNER", W / 2, y0 + 362, 52, { color: C.ink });
+  if (t >= tap) { const q = prog(t, tap, 0.5); ls(C.cream, 5); ctx.globalAlpha = (1 - q) * p; ctx.beginPath(); ctx.arc(W / 2 + 60, y0 + 345, 20 + q * 110, 0, 7); ctx.stroke(); }
+  ctx.restore(); tag('ABONNE-TOI', t, a, 470, 130, C.cream, { shadow: SH }); }
 
 // ---------- 22. carton final ----------
 function endCard(t) { const a = S0(22) - 0.1; const p = clamp((t - a) / 0.25); ctx.save(); ctx.globalAlpha = p;
-  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); glow(W / 2, 760, 700, '139,115,85', 0.3); dust(t, 'rgba(196,168,130,');
+  if (BGS === 22) photo(t, 22, { dark: 0.55 }); else { ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); } glow(W / 2, 760, 700, '139,115,85', 0.25); dust(t, 'rgba(196,168,130,');
   const lw = 700, lh = lw * 1331 / 4111; if (logoFull.width) ctx.drawImage(logoFull, W / 2 - lw / 2, 720 - lh / 2, lw, lh);
   ctx.fillStyle = C.bronze; ctx.fillRect(W / 2 - 120, 900, 240, 6); text('LE KIT POUR DÉMARRER', W / 2, 1020, 84); text('EST EN BIO', W / 2, 1115, 84, { color: C.bronzeL });
   text('@forge.automobile', W / 2, 1250, 60, { w: 700, color: C.cream }); ctx.restore(); }
 
 // ---------- sous-titres (couleur selon l'univers) ----------
-const HIDE_SUBS = new Set([0, 15, 22]); const SUB_Y = 1590; const WORLD = (s) => ([1, 14, 16, 19, 21].includes(s) ? 'cream' : s === 17 ? 'bronze' : 'dark');
+const HIDE_SUBS = new Set([0, 15, 22]); const SUB_Y = 1590; const WORLD = (s) => 'dark';
 let CHUNKS = null;
 function buildChunks() { CHUNKS = []; for (let s = 0; s < T.lines.length; s++) { const ws = WORDS.filter((w) => w.s === s); let cur = [];
   const flush = () => { if (cur.length) CHUNKS.push({ s, words: cur }); cur = []; };
@@ -416,8 +389,8 @@ function subtitles(t) {
   ctx.restore(); }
 
 // ---------- image ----------
-function renderAt(t) {
-  if (!T) return; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+async function renderAt(t) {
+  if (!T) return; await prepBg(t); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
   const s = sceneAt(t), a = S0(s) - 0.12;
   // légère poussée caméra sur chaque scène, entrée en glissé
   const push = 1 + 0.025 * prog(t, a, 4), slide = (1 - eOut(prog(t, a, 0.22))) * 50;
@@ -425,8 +398,9 @@ function renderAt(t) {
   if (s === 0) hook(t); else if (s === 1) millions(t); else if (s >= 2 && s <= 13) marginWorld(t, s); else if (s === 14) charges(t); else if (s === 15) keyPhrase(t);
   else if (s === 16) beauMetier(t); else if (s === 17) cash(t); else if (s === 18) autreVoie(t); else if (s === 19) apprend(t); else if (s === 20) durer(t); else if (s === 21) abonne(t);
   ctx.restore();
-  // volet bronze aux changements d'univers
-  if (s > 0 && WORLD(s) !== WORLD(s - 1) && s !== 15) { const p = prog(t, a, 0.28); if (p < 1) { ctx.fillStyle = C.bronze; ctx.fillRect(0, H * eIO(p) - 40, W, 40); } }
+  // coupe franche : bref éclair crème, et volet bronze à l'entrée et à la sortie de la phrase clé
+  if (s > 0 && s !== 15 && s !== 16) { const p = prog(t, a, 0.12); if (p < 1) { ctx.fillStyle = `rgba(248,246,243,${0.22 * (1 - p)})`; ctx.fillRect(0, 0, W, H); } }
+  if (s === 15 || s === 16) { const p = prog(t, a, 0.28); if (p < 1) { ctx.fillStyle = C.bronze; ctx.fillRect(0, H * eIO(p) - 40, W, 40); } }
   if (s !== 15 && s !== 22 && s !== 21 && logoHead.width) { ctx.save(); ctx.globalAlpha = 0.85; const lw = 150; const dark = WORLD(s) === 'cream';
     if (dark) { ctx.fillStyle = C.ink; rrect(W / 2 - 100, 168, 200, 58, 29); ctx.fill(); } ctx.drawImage(logoHead, W / 2 - lw / 2, 180, lw, lw * 820 / 3774); ctx.restore(); }
   subtitles(t);
@@ -434,5 +408,5 @@ function renderAt(t) {
   grain(t, WORLD(s) === 'cream' ? 0.05 : 0.08);
 }
 window.renderAt = renderAt;
-if (!new URLSearchParams(location.search).has('capture')) window.ready.then(() => { const t0 = performance.now(); const loop = () => { renderAt(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); }; loop(); });
+if (!new URLSearchParams(location.search).has('capture')) window.ready.then(() => { const t0 = performance.now(); const loop = async () => { await renderAt(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); }; loop(); });
 </script></body></html>
