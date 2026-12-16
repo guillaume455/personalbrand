@@ -26,8 +26,24 @@ from faster_whisper import WhisperModel
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", SRC, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
 audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 model = WhisperModel("medium", device="cpu", compute_type="int8")
-segs, _ = model.transcribe(audio, language="fr", word_timestamps=True)
-hyp = [{"w": x.word.strip(), "start": x.start, "end": x.end} for sg in segs for x in sg.words]
+# Sur la voix entière, Whisper saute parfois une phrase : on transcrit par tranches de 6 à 12 s coupées dans les silences
+SR = 16000; fr = int(SR * 0.05); en = np.array([np.sqrt(np.mean(audio[k:k + fr] ** 2) + 1e-12) for k in range(0, len(audio), fr)])
+cuts, pos = [0], 0
+while len(audio) - pos > 12 * SR:
+    lo, hi = (pos + 6 * SR) // fr, (pos + 12 * SR) // fr
+    pos = (lo + int(np.argmin(en[lo:hi]))) * fr; cuts.append(pos)
+cuts.append(len(audio))
+hyp = []
+for c0, c1 in zip(cuts, cuts[1:]):
+    segs, _ = model.transcribe(audio[c0:c1], language="fr", word_timestamps=True, condition_on_previous_text=False)
+    for sg in segs:
+        for x in sg.words:
+            w = x.word.strip(); st, et = x.start + c0 / SR, x.end + c0 / SR
+            if hyp and (w[:1] in "'’-" or hyp[-1]["w"][-1:] in "'’-"):  # c' + est, -toi, -revente : un seul mot
+                hyp[-1]["w"] += w; hyp[-1]["end"] = et
+            elif w: hyp.append({"w": w, "start": st, "end": et})
+NUM = {"6": "six", "20": "vingt", "5": "cinq"}
+for h in hyp: h["w"] = NUM.get(h["w"].strip(".,?"), h["w"])
 # Whisper découpe parfois « l'achat-revente » ou « c'est » autrement : on compare lettre à lettre par mot normalisé
 H = [norm(h["w"]) for h in hyp]; Sx = [norm(w["w"]) for w in script]
 sm = difflib.SequenceMatcher(None, Sx, H, autojunk=False)
@@ -43,6 +59,8 @@ for k, w in enumerate(script):  # mots sans équivalent : interpolés entre vois
         prev = next((script[j]["end"] for j in range(k - 1, -1, -1) if "end" in script[j]), 0.0)
         nxt = next((script[j]["start"] for j in range(k + 1, len(script)) if "start" in script[j]), prev + 0.3)
         w.update(start=prev, end=nxt)
+for tag, i1, i2, j1, j2 in sm.get_opcodes():
+    if tag != "equal": print(f"  {tag}: script {Sx[i1:i2]} / whisper {H[j1:j2]}")
 print("mots Whisper", len(hyp), "| script", len(script), "| écarts", sum(1 for t in sm.get_opcodes() if t[0] != "equal"), "| non trouvés", miss)
 
 # 3. Montage : garder [début du mot - marge, fin + marge], blancs ramenés à GAP

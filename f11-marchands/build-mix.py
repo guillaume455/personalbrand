@@ -3,7 +3,7 @@
 musique baissée sous la voix (sidechain) et creusée pendant la phrase clé, puis loudnorm -16 LUFS -> assets/audio/mix.wav.
 Musiques (licence Envato, hors dépôt) : assets/music/tendu.mp3 (banque/musiques/running-night.mp3)
 et assets/music/pose.mp3 (banque/musiques/fresh.mp3). Bruitages : ../.claude/skills/media-use/audio/assets/sfx/."""
-import json, subprocess
+import re, os, json, subprocess
 T = json.load(open("timings.json", encoding="utf-8")); WORDS = T["words"]; VEND = T["voice_end"]; DUR = VEND + 2.0
 S0 = lambda s: next(w for w in WORDS if w["s"] == s)["start"]
 S1 = lambda s: [w for w in WORDS if w["s"] == s][-1]["end"]
@@ -32,4 +32,10 @@ m = subprocess.run(["ffmpeg", "-hide_banner"] + inp + ["-filter_complex", fcs + 
 j = json.loads(m[m.rindex("{"):])
 ln = f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
 subprocess.run(["ffmpeg", "-v", "error", "-y"] + inp + ["-filter_complex", fcs + f";[mix]{ln},aresample=48000[o]", "-map", "[o]", "-t", f"{DUR:.3f}", "-c:a", "pcm_s16le", "assets/audio/mix.wav"], check=True)
+# loudnorm linéaire reste sous la cible quand les crêtes le brident : gain complémentaire + limiteur à -1.5 dBTP
+r = subprocess.run(["ffmpeg", "-hide_banner", "-i", "assets/audio/mix.wav", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
+if I < -16.3:
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "assets/audio/mix.wav", "-af", f"volume={-16 - I + 0.1:.2f}dB,alimiter=limit=0.84:level=false,aresample=48000", "-c:a", "pcm_s16le", "assets/audio/mix-tmp.wav"], check=True)
+    os.replace("assets/audio/mix-tmp.wav", "assets/audio/mix.wav")
 print(f"mix {DUR:.2f} s, bascule musique à {XF:.2f} s")
