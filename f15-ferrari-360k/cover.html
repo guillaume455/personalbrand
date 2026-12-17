@@ -20,9 +20,9 @@ function draw() {
   let g = ctx.createLinearGradient(0, 740, 0, 1120); g.addColorStop(0, 'rgba(10,10,10,1)'); g.addColorStop(0.25, 'rgba(10,10,10,1)'); g.addColorStop(1, 'rgba(10,10,10,0)'); ctx.fillStyle = g; ctx.fillRect(0, 740, W, 380);
   g = ctx.createLinearGradient(0, 1500, 0, H); g.addColorStop(0, 'rgba(10,10,10,0)'); g.addColorStop(1, 'rgba(10,10,10,.85)'); ctx.fillStyle = g; ctx.fillRect(0, 1500, W, 420);
   // Guillaume : buste à mi-cuisse, à droite, lumière légèrement calmée
-  const sy = 470, sh = 1000, k = 1.12, dw = 520 * k, dh = sh * k, dx = W - dw + 20, dy = 820;
+  const sx = 80, sy = 0, sw = 800, sh = 1450, k = 0.82, dw = sw * k, dh = sh * k, dx = W - dw + 70, dy = 800;
   ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 50; ctx.shadowOffsetX = -14; ctx.filter = 'saturate(0.85) contrast(1.04)';
-  ctx.drawImage(me, 0, sy, 520, sh, dx, dy, dw, dh); ctx.restore();
+  ctx.drawImage(me, sx, sy, sw, sh, dx, dy, dw, dh); ctx.restore();
   // filet bronze signature
   ctx.fillStyle = C.bronze; ctx.fillRect(W / 2 - 160, 862, 320, 6);
   // monogramme discret
