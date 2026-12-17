@@ -13,7 +13,8 @@ GRADE = "eq=saturation=0.55:contrast=1.06:brightness=-0.03,colorbalance=rs=0.05:
 T = json.load(open("timings.json", encoding="utf-8")); W = T["words"]; DUR = T["voice_end"] + 2.0
 n = len(T["lines"]); first = {s: min(w["start"] for w in W if w["s"] == s) for s in range(n)}
 cut = {s: (0.0 if s == 0 else first[s] - 0.12) for s in range(n)}
-cut[22] = min(cut[22], first[22] - 0.1)
+cut[n] = max(w["end"] for w in W if w["s"] == n - 1) + 0.15   # écran final (scène 22), sans voix
+n += 1
 shutil.rmtree("assets/bg", ignore_errors=True)
 for s, (clip, off) in CLIPS.items():
     d = (cut[s + 1] if s + 1 < n else DUR) - cut[s] + 0.4

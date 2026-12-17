@@ -1,5 +1,5 @@
 {
- "voice_end": 48.796,
+ "voice_end": 47.461,
  "estimated": false,
  "lines": [
   "Des marchands auto mettent la clé sous la porte.",
@@ -23,8 +23,7 @@
   "Pour te lancer, il y a une autre voie : vendre des voitures sans les acheter.",
   "Savoir vendre, ça s'apprend.",
   "Maîtriser ses risques, c'est ce qui fait durer.",
-  "Abonne-toi pour découvrir la réalité du métier.",
-  "Le kit pour démarrer est en bio."
+  "Abonne-toi pour découvrir la réalité du métier."
  ],
  "words": [
   {
@@ -1237,55 +1236,6 @@
    "i": 6,
    "start": 46.774,
    "end": 47.157
-  },
-  {
-   "w": "Le",
-   "s": 22,
-   "i": 0,
-   "start": 47.417,
-   "end": 47.557
-  },
-  {
-   "w": "kit",
-   "s": 22,
-   "i": 1,
-   "start": 47.557,
-   "end": 47.661
-  },
-  {
-   "w": "pour",
-   "s": 22,
-   "i": 2,
-   "start": 47.661,
-   "end": 47.817
-  },
-  {
-   "w": "démarrer",
-   "s": 22,
-   "i": 3,
-   "start": 47.817,
-   "end": 48.27
-  },
-  {
-   "w": "est",
-   "s": 22,
-   "i": 4,
-   "start": 48.27,
-   "end": 48.426
-  },
-  {
-   "w": "en",
-   "s": 22,
-   "i": 5,
-   "start": 48.426,
-   "end": 48.565
-  },
-  {
-   "w": "bio.",
-   "s": 22,
-   "i": 6,
-   "start": 48.565,
-   "end": 48.67
   }
  ]
 }

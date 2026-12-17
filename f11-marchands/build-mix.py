@@ -14,8 +14,8 @@ hits = [wf(3, "parking"), wf(4, "tournent"), wf(5, "aussi"), [w for w in WORDS i
 ev = [(1.05, "impact-bass-1.mp3", 0.55)]            # le rideau touche le sol
 ev += [(S0(2) + 0.35, "pop.mp3", 0.25)]             # le compteur apparaît
 ev += [(t, "click.mp3", 0.35) for t in hits]
-ev += [(hits[4], "impact-bass-2.mp3", 0.6), (hits[4] + 0.05, "glitch-1.mp3", 0.18)]   # passage sous zéro
-ev += [(S0(22) - 0.1, "whoosh-short.mp3", 0.3)]
+ev += [(hits[4], "impact-bass-2.mp3", 0.35)]   # passage sous zéro (glitch retiré le 17/12 : trop agressif)
+ev += [(S1(21) + 0.15, "whoosh-short.mp3", 0.3)]   # écran final
 inp = ["-i", "assets/audio/voix-montage.wav", "-i", "assets/music/tendu.mp3", "-i", "assets/music/pose.mp3"] + sum((["-i", SFX + f] for _, f, _ in ev), [])
 k0, k1 = S0(15) - 0.2, S1(15) + 0.4                 # phrase clé : musique presque coupée
 fc = [f"[0]apad=whole_dur={DUR:.3f},asplit=2[v][vk]",

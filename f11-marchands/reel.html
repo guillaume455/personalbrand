@@ -36,7 +36,8 @@ function wd(s, k) { const l = WORDS.filter((w) => w.s === s); return l[k < 0 ? l
 function wf(s, re) { return WORDS.find((w) => w.s === s && re.test(w.w)); }
 const wt = (s, re, k = 0) => (wf(s, re) || wd(s, k)).start;
 const S0 = (s) => wd(s, 0).start, S1 = (s) => wd(s, -1).end;
-function sceneAt(t) { let s = 0; for (let k = 0; k < T.lines.length; k++) if (t >= S0(k) - 0.12) s = k; return s; }
+const END_T = () => S1(T.lines.length - 1) + 0.15; // écran final, après « métier. »
+function sceneAt(t) { if (t >= END_T()) return 22; let s = 0; for (let k = 0; k < T.lines.length; k++) if (t >= S0(k) - 0.12) s = k; return s; }
 function F(w, s) { ctx.font = `${w} ${s}px Fujecka`; }
 function text(str, x, y, size, o = {}) {
   ctx.save(); F(o.w || 800, size); ctx.textAlign = o.align || 'center'; ctx.textBaseline = 'alphabetic';
@@ -357,11 +358,11 @@ function abonne(t) { const a = S0(21); photo(t, 21, { dark: 0.3 }); const tap = 
   ctx.restore(); tag('ABONNE-TOI', t, a, 470, 130, C.cream, { shadow: SH }); }
 
 // ---------- 22. carton final ----------
-function endCard(t) { const a = S0(22) - 0.1; const p = clamp((t - a) / 0.25); ctx.save(); ctx.globalAlpha = p;
+function endCard(t) { const a = END_T(); const p = clamp((t - a) / 0.25); ctx.save(); ctx.globalAlpha = p;
   if (BGS === 22) photo(t, 22, { dark: 0.55 }); else { ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); } glow(W / 2, 760, 700, '139,115,85', 0.25); dust(t, 'rgba(196,168,130,');
-  const lw = 700, lh = lw * 1331 / 4111; if (logoFull.width) ctx.drawImage(logoFull, W / 2 - lw / 2, 720 - lh / 2, lw, lh);
-  ctx.fillStyle = C.bronze; ctx.fillRect(W / 2 - 120, 900, 240, 6); text('LE KIT POUR DÉMARRER', W / 2, 1020, 84); text('EST EN BIO', W / 2, 1115, 84, { color: C.bronzeL });
-  text('@forge.automobile', W / 2, 1250, 60, { w: 700, color: C.cream }); ctx.restore(); }
+  const lw = 760, lh = lw * 1331 / 4111; if (logoFull.width) ctx.drawImage(logoFull, W / 2 - lw / 2, 840 - lh / 2, lw, lh);
+  const r = eOut(prog(t, a + 0.2, 0.5)); ctx.fillStyle = C.bronze; ctx.fillRect(W / 2 - 140 * r, 1030, 280 * r, 6);
+  text('@forge.automobile', W / 2, 1140, 64, { w: 700, color: C.cream, a: clamp((t - a - 0.3) / 0.3) }); ctx.restore(); }
 
 // ---------- sous-titres (couleur selon l'univers) ----------
 const HIDE_SUBS = new Set([0, 15, 22]); const SUB_Y = 1590; const WORLD = (s) => 'dark';
@@ -391,12 +392,12 @@ function subtitles(t) {
 // ---------- image ----------
 async function renderAt(t) {
   if (!T) return; await prepBg(t); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
-  const s = sceneAt(t), a = S0(s) - 0.12;
+  const s = sceneAt(t), a = s === 22 ? END_T() : S0(s) - 0.12;
   // légère poussée caméra sur chaque scène, entrée en glissé
   const push = 1 + 0.025 * prog(t, a, 4), slide = (1 - eOut(prog(t, a, 0.22))) * 50;
   ctx.save(); if (s !== 0 && s !== 15) { ctx.translate(W / 2, H / 2 + slide); ctx.scale(push, push); ctx.translate(-W / 2, -H / 2); }
   if (s === 0) hook(t); else if (s === 1) millions(t); else if (s >= 2 && s <= 13) marginWorld(t, s); else if (s === 14) charges(t); else if (s === 15) keyPhrase(t);
-  else if (s === 16) beauMetier(t); else if (s === 17) cash(t); else if (s === 18) autreVoie(t); else if (s === 19) apprend(t); else if (s === 20) durer(t); else if (s === 21) abonne(t);
+  else if (s === 16) beauMetier(t); else if (s === 17) cash(t); else if (s === 18) autreVoie(t); else if (s === 19) apprend(t); else if (s === 20) durer(t); else if (s === 21 || (s === 22 && t < END_T() + 0.3)) abonne(t);
   ctx.restore();
   // coupe franche : bref éclair crème, et volet bronze à l'entrée et à la sortie de la phrase clé
   if (s > 0 && s !== 15 && s !== 16) { const p = prog(t, a, 0.12); if (p < 1) { ctx.fillStyle = `rgba(248,246,243,${0.22 * (1 - p)})`; ctx.fillRect(0, 0, W, H); } }
@@ -404,7 +405,7 @@ async function renderAt(t) {
   if (s !== 15 && s !== 22 && s !== 21 && logoHead.width) { ctx.save(); ctx.globalAlpha = 0.85; const lw = 150; const dark = WORLD(s) === 'cream';
     if (dark) { ctx.fillStyle = C.ink; rrect(W / 2 - 100, 168, 200, 58, 29); ctx.fill(); } ctx.drawImage(logoHead, W / 2 - lw / 2, 180, lw, lw * 820 / 3774); ctx.restore(); }
   subtitles(t);
-  if (s === 22 || t >= S0(22) - 0.1) endCard(t);
+  if (s === 22) endCard(t);
   grain(t, WORLD(s) === 'cream' ? 0.05 : 0.08);
 }
 window.renderAt = renderAt;

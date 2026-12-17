@@ -15,6 +15,7 @@ EXTRA = {0: 0.45, 9: 0.75, 14: 0.55, 15: 0.75}   # respirations en fin de scène
 
 lines = [l.strip() for l in open("script.txt", encoding="utf-8") if l.strip()]
 last = lines.pop(); a, b = last.split(". ", 1); lines += [a + ".", b]
+lines.pop()  # « Le kit pour démarrer est en bio » retiré du montage (17/12) : la voix s'arrête sur « métier. »
 script = []
 for s, line in enumerate(lines):
     for i, w in enumerate(line.replace(" ?", " ?").replace(" :", " :").split(" ")):
