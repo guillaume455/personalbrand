@@ -13,7 +13,8 @@ import numpy as np
 SRC, OUT = "assets/audio/voix.mp3", "assets/audio/voix-montage.wav"
 SPEED, GAP = 1.15, 0.18
 SUSP, PRE = 0.45, 0.13                         # pause après « … », marge gardée avant chaque mot                          # GAP en secondes de voix brute
-EXTRA = {2: 0.3, 8: 0.35, 13: 0.35, 22: 0.65, 23: 0.4, 31: 0.3, 32: 0.3}   # respirations ; 22 : silence 0,5 s avant « Et la dernière » (musique coupée)
+HOLD = {12, 21}   # plans modèle (DB7, Audi 100) : on allonge le silence pour laisser voir la voiture
+EXTRA = {2: 0.3, 8: 0.35, 12: 0.9, 13: 0.35, 21: 1.0, 22: 0.65, 23: 0.4, 31: 0.3, 32: 0.3}   # respirations ; 22 : silence 0,5 s avant « Et la dernière » (musique coupée)
 
 lines = [l.strip() for l in open("script.txt", encoding="utf-8") if l.strip()]
 script = []
@@ -82,7 +83,7 @@ print("mots Whisper", len(hyp), "| script", len(script), "| écarts", sum(1 for 
 
 # 3. Montage : garder [début du mot - marge, fin + marge], blancs ramenés à GAP
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", SRC], capture_output=True, text=True).stdout)
-keep, cur = [], max(0.0, script[0]["start"] - 0.12)
+keep, pad, cur = [], [], max(0.0, script[0]["start"] - 0.12)
 THR = max(0.02, 0.15 * float(np.percentile(en, 95)))      # seuil d'énergie parole
 print("THR", round(THR, 4))
 def snap(e, n):  # recale fin / début sur l'énergie réelle : Whisper rate souvent l'attaque (« mille » de 1945)
@@ -103,19 +104,21 @@ for k in range(len(script) - 1):
     if n - e > want + 0.02:
         pre = min(want, max(PRE, want / 2))                             # Whisper place souvent le début du mot trop tard : marge avant
         if n < script[k + 1]["start"] - 0.05: pre = min(pre, 0.05)   # attaque recalée sur l'énergie : petite marge suffit
-        keep.append((cur, e + want - pre)); cur = n - pre
-keep.append((cur, min(dur, script[-1]["end"] + 0.35)))
+        keep.append((cur, e + want - pre)); pad.append(0.0); cur = n - pre
+    elif n - e < want - 0.05 and script[k]["s"] != script[k + 1]["s"] and script[k]["s"] in HOLD:  # blanc naturel trop court : on ajoute du silence
+        m = (e + n) / 2; keep.append((cur, m)); pad.append(want - (n - e)); cur = m
+keep.append((cur, min(dur, script[-1]["end"] + 0.35))); pad.append(0.0)
 def mapt(t):  # temps brut -> temps monté (avant vitesse)
     acc = 0.0
-    for a, b in keep:
+    for (a, b), z in zip(keep, pad):
         if t < a: return acc
         if t <= b: return acc + t - a
-        acc += b - a
+        acc += b - a + z
     return acc
-parts = [f"[0]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.005,afade=t=out:st={b - a - 0.005:.3f}:d=0.005[p{i}]" for i, (a, b) in enumerate(keep)]
+parts = [f"[0]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.005,afade=t=out:st={b - a - 0.005:.3f}:d=0.005" + (f",apad=pad_dur={pad[i]:.3f}" if pad[i] else "") + f"[p{i}]" for i, (a, b) in enumerate(keep)]
 g = ";".join(parts) + ";" + "".join(f"[p{i}]" for i in range(len(keep))) + f"concat=n={len(keep)}:v=0:a=1,atempo={SPEED}[out]"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-filter_complex", g, "-map", "[out]", "-ar", "48000", "-ac", "1", OUT], check=True)
 words = [{**w, "start": round(mapt(w["start"]) / SPEED, 3), "end": round(mapt(w["end"]) / SPEED, 3)} for w in script]
-vend = round(sum(b - a for a, b in keep) / SPEED, 3)
+vend = round((sum(b - a for a, b in keep) + sum(pad)) / SPEED, 3)
 json.dump({"voice_end": vend, "estimated": False, "lines": lines, "words": words}, open("timings.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"{len(keep)} morceaux, voix montée {vend:.2f} s, vidéo {vend + 2.2:.2f} s")

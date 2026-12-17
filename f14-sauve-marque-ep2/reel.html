@@ -146,7 +146,7 @@ function counter(t, s) { if (s < 2 || s > 31) return; let n = s < 3 ? (t >= at(2
 function progressBar(t, s) { if (s < 2 || s > 32) return; const t0 = A(2), t1 = S1(32), p = clamp((t - t0) / (t1 - t0)), app = eOut(prog(t, t0, 0.4)), y = 1488;
   ctx.save(); ctx.globalAlpha = app; ctx.fillStyle = 'rgba(248,246,243,.18)'; rrect(120, y, 840, 8, 4); ctx.fill(); ctx.fillStyle = C.bronze; rrect(120, y, 840 * p, 8, 4); ctx.fill(); ctx.restore(); }
 // carte de chapitre : « n/4 » et la marque, filet bronze tracé
-function chapter(t, s, n, brand, photoName) { const a = A(s); bgBase(t); pic(photoName, 0, 0, W, H, { r: 0, frame: false, filter: BW + ' blur(6px)', a: 0.22, z: 1.1 });
+function chapter(t, s, n, brand, photoName) { const a = A(s); bgBase(t); pic(photoName, 0, 0, W, H, { r: 0, frame: false, filter: BW + ' blur(6px)', a: 0.1, z: 1.1 });
   const p = eOut(prog(t, a, 0.3)), k = 1.4 - 0.4 * p; ctx.save(); ctx.globalAlpha = clamp((t - a) / 0.06); scaled(W / 2, 760, k, () => {
     F(800, 330); const wn = ctx.measureText(String(n)).width; F(800, 130); const ws = ctx.measureText('/4').width; const x = W / 2 - (wn + ws) / 2;
     text(String(n), x, 860, 330, { align: 'left', color: C.bronzeL, shadow: SH }); text('/4', x + wn + 8, 860, 130, { align: 'left', color: C.cream, shadow: SH }); }); ctx.restore();
@@ -223,13 +223,13 @@ function trophy(t, x, y, s, p) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s
   ctx.beginPath(); ctx.arc(-100, -130, 36, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke(); ctx.beginPath(); ctx.arc(100, -130, 36, -Math.PI * 0.5, Math.PI * 0.5); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(0, -30); ctx.lineTo(0, 20); ctx.moveTo(-60, 20); ctx.lineTo(60, 20); ctx.lineTo(70, 50); ctx.lineTo(-70, 50); ctx.closePath(); ctx.stroke(); ctx.restore();
   if (p < 1) { ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.restore(); } }
-function plusVendue(t) { bgBase(t); const a = A(8), p = eOut(prog(t, a, 0.4)); pic('elise2', 0, 0, W, H, { r: 0, frame: false, filter: BW + ' blur(5px)', a: 0.25, z: 1.1 });
+function plusVendue(t) { bgBase(t); const a = A(8), p = eOut(prog(t, a, 0.4)); pic('elise2', 0, 0, W, H, { r: 0, frame: false, filter: BW + ' blur(5px)', a: 0.1, z: 1.1 });
   ctx.save(); ctx.globalAlpha = p; trophy(t, W / 2, 900, 1.6 * (0.8 + 0.2 * back(prog(t, a, 0.4))), 1); ctx.restore(); glow(W / 2, 700, 300, '179,150,116', 0.18 * p);
   tones([['LA PLUS VENDUE', C.cream]], 1110, 100, t, at(8, /^vendue/i, -2)); tones([["DE L'HISTOIRE", C.bronzeL]], 1220, 100, t, at(8, /histoire/i, -1)); }
 
 // ---------- 9 à 13 : Aston Martin ----------
 function an88(t) { bgBase(t); const a = A(10), tr = at(10, /^rachète/i, -1); dateDrop('1988', t, a + 0.05, 760);
-  tag('FORD', t, at(10, /^ford/i, -1), 1080, 130, C.cream, { shadow: SH }); stamp('RACHETÉE', W / 2, 1250, t, tr, { size: 140, color: C.cream, rot: -0.09, fill: 'rgba(10,10,10,.75)' }); }
+  tag('FORD', t, at(10, /^ford/i, -1), 1080, 130, C.cream, { shadow: SH }); stamp('RACHETÉE', W / 2, 1225, t, tr, { size: 118, color: C.cream, rot: -0.09, fill: 'rgba(10,10,10,.75)' }); }
 function jaguar(t) { bgBase(t); const a = A(11), to = a + 0.05, tj = at(11, /^jaguar/i, -1), tx = tj + 0.55;
   const op = eOut(prog(t, to, 0.5)); ctx.save(); ctx.fillStyle = '#6E5A43'; rrect(150, 560, 780, 620, 16); ctx.fill(); ctx.fillStyle = '#7E6850'; rrect(150, 520, 300, 80, 14); ctx.fill(); ctx.restore();
   paper(190, 600 - 60 * op, 700, 560, -0.02 * op, () => { ctx.fillStyle = 'rgba(94,77,57,.5)'; for (let k = 0; k < 7; k++) ctx.fillRect(60, 260 + k * 40, 420 + 120 * rnd(k), 8); text('DOSSIER', 60, 90, 40, { align: 'left', color: C.bronzeD }); });
@@ -237,11 +237,11 @@ function jaguar(t) { bgBase(t); const a = A(11), to = a + 0.05, tj = at(11, /^ja
   if (t >= tj - 0.3) typed('PROJET JAGUAR', 280, 785, 64, t, tj - 0.3, 0.04, { color: C.ink });
   if (t >= tx) { const p = eOut(prog(t, tx, 0.25)); ls(C.bronze, 12); ctx.beginPath(); ctx.moveTo(270, 765); ctx.lineTo(270 + 540 * p, 760); ctx.stroke(); handwrite('ASTON MARTIN', W / 2, 960, 100, t, tx + 0.2, 0.6); }
   ctx.save(); ctx.globalAlpha = 1 - op; ctx.fillStyle = '#7E6850'; rrect(150, 560, 780, 620 * (1 - op * 0.9), 16); ctx.fill(); ctx.restore(); }
-function db7(t) { bgBase(t); const a = A(12), p = eIO(prog(t, a + 0.02, 0.45)); ctx.save(); ctx.beginPath(); ctx.rect(60, 480, 960 * p, 760); ctx.clip();
+function db7(t) { bgBase(t); const a = A(12), p = eIO(prog(t, a + 0.02, 0.25)); ctx.save(); ctx.beginPath(); ctx.rect(60, 480, 960 * p, 760); ctx.clip();
   pic('db7', 60, 520, 960, 680, { fy: 0.6, z: 1.02 + 0.05 * prog(t, a, 2.5) }); ctx.restore(); if (p < 1 && p > 0) { ctx.fillStyle = C.bronze; ctx.fillRect(60 + 960 * p - 6, 500, 12, 720); }
   tag('DB7', t, at(12, /^db7/i, -1), 1360, 170, C.bronzeL, { shadow: SH }); chip('7 000+ EXEMPLAIRES', W / 2, 1440, t, at(12, /^db7/i, -1) + 0.45, { size: 38, bg: C.ink, color: C.cream }); }
 function tiers(t) { bgBase(t); const a = A(13), cx = W / 2, cy = 830, r = 260, p = eOut(prog(t, at(13, /^tiers/i, -2), 0.8));
-  pic('db7b', 0, 0, W, H, { r: 0, frame: false, filter: BW + ' blur(5px)', a: 0.22, z: 1.1 });
+  pic('db7b', 0, 0, W, H, { r: 0, frame: false, filter: BW + ' blur(5px)', a: 0.1, z: 1.1 });
   ctx.fillStyle = 'rgba(248,246,243,.14)'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill(); ls(C.bronze, 4); ctx.stroke();
   if (p > 0) { ctx.fillStyle = C.bronze; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI / 3 * p); ctx.closePath(); ctx.fill(); }
   ls(C.bg, 8); for (const an of [-Math.PI / 2, -Math.PI / 2 + 2 * Math.PI / 3 * p]) { ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(an) * r, cy + Math.sin(an) * r); ctx.stroke(); }
@@ -274,7 +274,8 @@ function feuVert(t) { bgBase(t); const a = A(20), tg = at(20, /^vert/i, -1) - 0.
   const lamp = (i, on, rgb) => { const cy = y0 + 110 + i * 190; ctx.fillStyle = on ? `rgb(${rgb})` : 'rgba(248,246,243,.08)'; ctx.beginPath(); ctx.arc(x, cy, 72, 0, 7); ctx.fill(); if (on) glow(x, cy, 260, rgb, 0.35); };
   lamp(0, !green && Math.floor((t - a) * 4) % 2 === 0, '150,70,60'); lamp(1, false, '200,170,90'); lamp(2, green, '70,190,110');
   if (green) tones([['FEU', C.cream], ['VERT', 'rgb(110,205,140)']], 1300, 150, t, tg); }
-function audi68(t) { fullPic(t, 21, 'audi100b', { dark: 0.4 }); dateDrop('1968', t, A(21) + 0.05, 700); tag('AUDI 100', t, at(21, /^100/i, -1), 1200, 170, C.cream, { shadow: SH, stroke: 8 }); rule(1240, t, at(21, /^100/i, -1) + 0.15); }
+function scrim(y0, y1, a = 0.92) { const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, 'rgba(10,10,10,0)'); g.addColorStop(0.35, `rgba(10,10,10,${a})`); g.addColorStop(1, `rgba(10,10,10,${a})`); ctx.fillStyle = g; ctx.fillRect(0, y0, W, y1 - y0); }
+function audi68(t) { pic('audi100b', 0, 360, W, 600, { r: 0, frame: false, fy: 0.55, z: 1.02 + 0.04 * prog(t, A(21), 2) }); scrim(900, 1500); dateDrop('1968', t, A(21) + 0.05, 1190); tag('AUDI 100', t, at(21, /^100/i, -1), 1340, 150, C.cream, { shadow: SH }); rule(1376, t, at(21, /^100/i, -1) + 0.15); }
 function sansElle(t) { const blackAt = S1(22) + 0.15; if (t >= blackAt) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); return; } const a = A(22);
   bgBase(t); pic('audi100', 60, 470, 960, 560, { fy: 0.6, filter: BW, dark: 0.2 }); tones([['SANS ELLE,', C.cream]], 1170, 110, t, a + 0.05); tones([["PAS D'AUDI", C.bronzeL]], 1290, 120, t, at(22, /^disparu/i, -2)); }
 function folle(t) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); const a = A(23), tf = at(23, /^plus/i, -1) - 0.1;
@@ -312,14 +313,14 @@ const mosa = () => { const ok = MOSA.filter((n) => PH[n]), alt = ['kafer', 'm7',
 function mosaic(t, t0, dark = 0.5) { for (let k = 0; k < 8; k++) { const tk = t0 + 0.04 + k * 0.08; if (t < tk) continue; const p = eOut(prog(t, tk, 0.25)), x = (k % 2) * 540, y = 250 + (k >> 1) * 330;
   pic(mosa()[k], x + 6, y + 6 + (1 - p) * 40, 528, 318, { r: 10, a: p, dark, frame: false }); } }
 function millions(t) { bgBase(t); const a = A(30); mosaic(t, a); const t2 = at(30, /^21/i, 1), n = 21e6 * eOut(prog(t, t2, 1.0));
-  ctx.fillStyle = 'rgba(10,10,10,.72)'; ctx.fillRect(0, 760, W, 330); if (t >= t2) { text(bigNum(n) + (n >= 21e6 - 1 ? '+' : ''), W / 2, 950, 130, { color: C.bronzeL, shadow: SH }); }
+  ctx.fillStyle = 'rgba(10,10,10,.9)'; ctx.fillRect(0, 760, W, 330); if (t >= t2) { text(bigNum(n) + (n >= 21e6 - 1 ? '+' : ''), W / 2, 950, 130, { color: C.bronzeL, shadow: SH }); }
   tag("D'EXEMPLAIRES", t, at(30, /^exemplaires/i, -2), 1040, 54, C.cream, { shadow: SH }); }
-function suite(t) { bgBase(t); mosaic(t, A(31) - 1, 0.35); ctx.fillStyle = 'rgba(10,10,10,.72)'; ctx.fillRect(0, 760, W, 330);
+function suite(t) { bgBase(t); mosaic(t, A(31) - 1, 0.35); ctx.fillStyle = 'rgba(10,10,10,.9)'; ctx.fillRect(0, 760, W, 330);
   tones([['VOUS CONNAISSEZ', C.cream]], 900, 90, t, A(31) + 0.05); tones([['LA SUITE.', C.bronzeL]], 1020, 110, t, at(31, /^suite/i, -1)); }
 
 // ---------- 32 à 33 : conclusion et abonnement ----------
 function conclusion(t) { bgBase(t); const a = A(32); for (let k = 0; k < 4; k++) if (t >= a + k * 0.08) cell(k, { a: eOut(prog(t, a + k * 0.08, 0.25)) });
-  ctx.fillStyle = 'rgba(10,10,10,.74)'; ctx.fillRect(0, 880, W, 340); tones([['IL SUFFIT PARFOIS', C.cream]], 990, 84, t, a + 0.05);
+  ctx.fillStyle = 'rgba(10,10,10,.9)'; ctx.fillRect(0, 880, W, 340); tones([['IL SUFFIT PARFOIS', C.cream]], 990, 84, t, a + 0.05);
   tones([["D'UNE", C.cream], ['SEULE PERSONNE.', C.bronzeL]], 1110, 84, t, at(32, /^seule/i, -2)); }
 function outro(t) { bgBase(t); const a = A(33), tab = at(33, /^abonne/i, -1);
   tag("TU VEUX PLUS D'HISTOIRES AUTO", t, a + 0.05, 560, 70, C.cream, { shadow: SH }); tag('COMME CELLE-CI ?', t, a + 0.25, 650, 70, C.cream, { shadow: SH });
