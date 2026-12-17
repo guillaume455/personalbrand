@@ -1,0 +1,7 @@
+# médias : jamais dans le dépôt public
+input/
+output/
+captures/
+renders/
+assets/audio/
+node_modules
