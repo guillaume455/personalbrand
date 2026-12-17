@@ -1,0 +1,21 @@
+Crédits images, reel « Les voitures qui ont sauvé leur marque », épisode 2
+Source : Wikimedia Commons (fichiers téléchargés en 1280 px). Fichier local | titre | auteur | licence | URL
+
+audi100.jpg | Audi 100 - 20110617.jpg | JoachimKohler-HB | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Audi_100_-_20110617.jpg
+audi100b.jpg | 1970 Audi 100 1.8L.jpg | Calreyn88 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1970_Audi_100_1.8L.jpg
+db7.jpg | Aston Martin DB7 Coupe Classic-Gala 2025 DSC 1112.jpg | Alexander Migl | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Aston_Martin_DB7_Coupe_Classic-Gala_2025_DSC_1112.jpg
+db7b.jpg | Aston Martin DB7 Vantage IMG 7854.jpg | Alexander-93 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Aston_Martin_DB7_Vantage_IMG_7854.jpg
+elise.jpg | 1997 Lotus Elise S1.jpg | Calreyn88 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1997_Lotus_Elise_S1.jpg
+elise2.jpg | Lotus Elise S1 - 001.jpg | Brandon Lim | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Lotus_Elise_S1_-_001.jpg
+kafer.jpg | 1948 Volkswagen 1200 Typ 1 (Swedish, in Berlin).jpg | Mr.choppers | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:1948_Volkswagen_1200_Typ_1_(Swedish,_in_Berlin).jpg
+kafer-arch.jpg | VW Standard, Bj1950 2005-09-17.jpg | Lothar Spurzem | CC BY-SA 2.0 de | https://commons.wikimedia.org/wiki/File:VW_Standard,_Bj1950_2005-09-17.jpg
+m1.jpg | VW Käfer (8433995333).jpg | Tobias Nordhausen from Sondershausen, Deutschland | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:VW_K%C3%A4fer_(8433995333).jpg
+m2.jpg | VW Käfer (7527372652).jpg | Tobias Nordhausen from Sondershausen, Deutschland | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:VW_K%C3%A4fer_(7527372652).jpg
+m3.jpg | VW Käfer (8073620504).jpg | Tobias Nordhausen from Sondershausen, Deutschland | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:VW_K%C3%A4fer_(8073620504).jpg
+m4.jpg | VW Käfer (8435078068).jpg | Tobias Nordhausen from Sondershausen, Deutschland | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:VW_K%C3%A4fer_(8435078068).jpg
+m5.jpg | VW Käfer (7526073972).jpg | Tobias Nordhausen from Sondershausen, Deutschland | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:VW_K%C3%A4fer_(7526073972).jpg
+m6.jpg | VW Käfer (8073618718).jpg | Tobias Nordhausen from Sondershausen, Deutschland | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:VW_K%C3%A4fer_(8073618718).jpg
+m7.jpg | Brezelkäfer Bj.1950.jpg | Lothar Spurzem | CC BY-SA 2.0 de | https://commons.wikimedia.org/wiki/File:Brezelk%C3%A4fer_Bj.1950.jpg
+
+Éléments dessinés en code (compteur, bâche, plan technique, silhouette d'officier, tampon, bon de commande, graphiques) : création FORGE.
+Bruitages : .claude/skills/media-use/audio/assets/sfx (voir CREDITS.md). Musique : banque FORGE (licence Envato).
