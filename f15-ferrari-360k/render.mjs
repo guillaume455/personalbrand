@@ -8,7 +8,7 @@ const a = process.argv.slice(2); const STILLS = a[0] === '--stills';
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 p.on('pageerror', (e) => console.error('PAGEERR', e.message));
 p.on('response', (r) => { if (r.status() >= 400) console.error('HTTP', r.status(), r.url()); });
-await p.goto('http://127.0.0.1:8770/reel.html?capture'); await p.evaluate(() => window.ready);
+await p.goto('http://127.0.0.1:8770/reel.html?capture' + (process.env.V ? '&v=' + process.env.V : '')); await p.evaluate(() => window.ready);
 const D = await p.evaluate(() => window.DURATION);
 const shot = async (t) => { await p.evaluate((x) => window.renderAt(x), t); return p.locator('#c').screenshot({ type: 'jpeg', quality: 93 }); };
 if (STILLS) { fs.mkdirSync(a[1], { recursive: true }); for (const t of a[2].split(',').map(Number)) fs.writeFileSync(`${a[1]}/f_${t.toFixed(2)}.jpg`, await shot(t)); }

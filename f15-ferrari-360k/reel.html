@@ -13,6 +13,7 @@ const W = 1080, H = 1920, END_HOLD = 1.5;
 const C = { bg: '#0A0A0A', cream: '#F8F6F3', bronze: '#8B7355', bronzeL: '#B39674', bronzeD: '#5E4D39', ink: '#0A0A0A',
   muted: 'rgba(248,246,243,0.55)', panel: '#15130F', panel2: '#1E1B17', line: '#2C2823' };
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const VAR = new URLSearchParams(location.search).get('v');   // variante d'accroche (hooks.py), sinon le reel validé
 let T = null, WORDS = [], VEND = 0, DUR = 0;
 const logoFull = new Image(); logoFull.src = 'assets/logo/forge-entete-fond-sombre.svg';
 const PHOTOS = { cta: 'input/photos/cta.jpg', achat: 'input/photos/achat.jpg', profil: 'input/photos/ph-profil.jpg',
@@ -20,7 +21,7 @@ const PHOTOS = { cta: 'input/photos/cta.jpg', achat: 'input/photos/achat.jpg', p
 const PH = {};
 const ff = (w, f) => new FontFace('Fujecka', `url(assets/fonts/${f})`, { weight: String(w) });
 window.ready = Promise.all([
-  fetch('timings.json').then((r) => r.json()).then((j) => { T = j; WORDS = j.words; VEND = j.voice_end; DUR = VEND + END_HOLD; window.DURATION = DUR; }),
+  fetch(VAR ? `timings-v${VAR}.json` : 'timings.json').then((r) => r.json()).then((j) => { T = j; WORDS = j.words; VEND = j.voice_end; DUR = VEND + END_HOLD; window.DURATION = DUR; }),
   ...[ff(700, 'FUJECKA-Bold.ttf'), ff(800, 'FUJECKA-ExtraBold.ttf')].map((f) => f.load().then((x) => document.fonts.add(x))),
   new Promise((r) => { logoFull.onload = r; logoFull.onerror = r; }),
   ...Object.entries(PHOTOS).map(([n, src]) => new Promise((r) => { const i = new Image(); i.onload = () => { PH[n] = i; r(); }; i.onerror = r; i.src = src; })),
@@ -132,7 +133,8 @@ function tones(parts, y, size, t, t0, o = {}) { if (t < t0) return; const p = po
   const ws = parts.map(([s]) => ctx.measureText(s).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (parts.length - 1); let x = W / 2 - tot / 2;
   ctx.save(); ctx.globalAlpha *= p.a; scaled(W / 2, y, p.k, () => { parts.forEach(([s, col], i) => { text(s, x, y, size, { align: 'left', color: col, shadow: SH, stroke: Math.max(5, size * 0.06), strokeColor: 'rgba(0,0,0,.6)' }); x += ws[i] + sp; }); }); ctx.restore(); }
 // ---------- découpage : une scène par ligne de script.txt ----------
-function sceneAt(t) { let s = 0; for (let k = 0; k < T.lines.length; k++) if (t >= S0(k) - 0.12) s = k; return s; }
+let ORD = null; const order = () => ORD || (ORD = [...new Set(WORDS.map((w) => w.s))].sort((a, b) => S0(a) - S0(b)));
+function sceneAt(t) { const o = order(); let s = o[0]; for (const k of o) if (t >= S0(k) - 0.12) s = k; return s; }
 const eur = (n) => bigNum(n) + '\u202F€';
 
 // ---------- éléments propres à ce reel ----------
@@ -248,22 +250,54 @@ function subtitles(t) {
     ctx.fillStyle = said && key ? C.bronzeL : C.cream; ctx.fillText(o.s, x, SUB_Y); ctx.restore(); x += ctx.measureText(o.s + ' ').width; }
   ctx.restore(); }
 
+// ---------- variantes d'accroche (plans 19 à 21, reel.html?v=N) ----------
+function meCut(t, t0, y = 640, k = 1.02) { const im = PH.me; if (!im || t < t0) return; const p = eOut(prog(t, t0, 0.5)), sw = 800, sh = 1480, dw = sw * k, dh = sh * k, dx = W / 2 - dw / 2 - 10, dy = y + (1 - p) * 160;
+  ctx.save(); ctx.globalAlpha = p; ctx.shadowColor = 'rgba(0,0,0,.7)'; ctx.shadowBlur = 60; ctx.filter = 'saturate(0.82) contrast(1.04)'; ctx.drawImage(im, 80, 0, sw, sh, dx, dy, dw, dh); ctx.restore();
+  const g = ctx.createLinearGradient(0, 1450, 0, H); g.addColorStop(0, 'rgba(10,10,10,0)'); g.addColorStop(1, 'rgba(10,10,10,.92)'); ctx.fillStyle = g; ctx.fillRect(0, 1450, W, 470); }
+const HV = {
+  1: { shake: [19, /^200/], sub: [], sc: [
+    (t) => { darkPhoto(t, 'cta', 19, { fx: 0.55, dark: 0.3 }); scrim(620, 1200, 0.7); tag('PRÈS DE', t, at(19, /^près/i), 840, 84, C.cream, { shadow: SH });
+      slam('200\u202F000\u202F€', W / 2, 1040, 190, t, at(19, /^200/) - 0.06); },
+    (t) => { bgBase(t); glow(W / 2, 1150, 700, '139,115,85', 0.3); meCut(t, A(20), 600); ctx.save(); ctx.globalAlpha = 0.9; text('200\u202F000\u202F€', W / 2, 470, 150, { color: C.bronzeL, shadow: SH, stroke: 6, strokeColor: 'rgba(0,0,0,.5)' }); ctx.restore(); hline(520, t, A(20), 520, 0.4); } ] },
+  2: { shake: [19, /^360/], sub: [[20, /^49/]], sc: [
+    (t) => { bgBase(t); slam('360\u202F000\u202F€', W / 2, 900, 190, t, at(19, /^360/) - 0.06); tag('SANS STOCK', t, at(19, /^sans/i), 1060, 90, C.cream, { shadow: SH });
+      [0, 1, 2].forEach((k) => lineCar(W / 2 + (k - 1) * 230, 1300, 0.8, t, at(19, /^voiture/i) - 0.1 + k * 0.07, C.cream)); strike(W / 2 - 360, W / 2 + 360, 1270, t, at(19, /^voiture/i) + 0.2); },
+    (t) => { const t49 = at(20, /^49/), tf = at(20, /^ferrari/i);
+      if (t < t49) { bgBase(t); glow(W / 2, 1150, 700, '139,115,85', 0.3); meCut(t, A(20), 600); return; }
+      darkPhoto(t, 'achat', 20, { fy: 0.42, dark: 0.5 }); scrim(420, 1320, 0.7); tag(eur(49000), t, t49, 660, 160, C.cream, { shadow: SH });
+      if (t >= tf - 0.3) { const p = popIn(t, tf - 0.3); ctx.save(); ctx.globalAlpha *= p.a; padlock(W / 2, 830, 1.05 * p.k, eOut(prog(t, tf, 0.25)), C.cream); ctx.restore(); } } ] },
+  3: { shake: [19, /^200/], sub: [], sc: [
+    (t) => { bgBase(t); slam('200\u202F000\u202F€', W / 2, 1000, 210, t, at(19, /^200/) - 0.06); },
+    (t) => { darkPhoto(t, 'cta', 20, { fx: 0.55, dark: 0.35 }); scrim(500, 1000, 0.7); text('200\u202F000\u202F€', W / 2, 800, 170, { color: C.bronzeL, shadow: SH, stroke: 6, strokeColor: 'rgba(0,0,0,.5)' });
+      hline(860, t, at(20, /^coûté/i), 560, 0.4); },
+    (t) => { const tp = at(21, /^prix/i), ta = at(21, /^d'achat/i); darkPhoto(t, 'achat', 21, { fy: 0.42, dark: 0.55, filter: 'grayscale(1) contrast(1.05) brightness(0.85)' }); scrim(700, 1200, 0.75);
+      tag('PRIX D\u2019ACHAT', t, tp, 980, 120, C.cream, { shadow: SH }); F(800, 120); const w = ctx.measureText('PRIX D\u2019ACHAT').width; strike(W / 2 - w / 2 - 20, W / 2 + w / 2 + 20, 940, t, ta + 0.2); } ] },
+  4: { shake: [19, /^360/], sub: [[20, /^perdu/i]], sc: [
+    (t) => { bgBase(t); slam('360\u202F000\u202F€', W / 2, 900, 190, t, at(19, /^360/) - 0.06);
+      [0, 1, 2].forEach((k) => lineCar(W / 2 + (k - 1) * 230, 1260, 0.8, t, A(19) + k * 0.07, C.cream)); strike(W / 2 - 360, W / 2 + 360, 1230, t, at(19, /^voiture/i) + 0.2); },
+    (t) => { const tp = at(20, /^perdu/i);
+      if (t < tp) { bgBase(t); glow(W / 2, 1150, 700, '139,115,85', 0.3); meCut(t, A(20), 600); return; }
+      darkPhoto(t, 'achat', 20, { fy: 0.42, dark: 0.4 }); } ] },
+};
+const HVV = VAR ? HV[VAR] : null;
+
 // ---------- image ----------
 const SCENES = [hook, erreur, bloque, deux, (t) => scenarioCard(t, 4, 1), cinq, rotation, cent80, auLieu, (t) => scenarioCard(t, 9, 2), zero, dix, cent360, fou, parking, immob, compare, moi, logo];
-const KW = [[0, /^16/], [2, /^49/], [2, /^trois/i], [5, /^cinq/i], [6, /^45/], [7, /^180/], [10, /^aucune/i], [11, /^dix/i], [12, /^360/], [14, /^parking/i], [16, /^gagner/i]];
-const SUB = [[13, /^ventes/i], [2, /^trois/i], [6, /^1$/], [11, /^1$/], [16, /^gagner/i], [15, /^vendre/i]];
+const KW = [...(HVV ? [HVV.shake] : []), [0, /^16/], [2, /^49/], [2, /^trois/i], [5, /^cinq/i], [6, /^45/], [7, /^180/], [10, /^aucune/i], [11, /^dix/i], [12, /^360/], [14, /^parking/i], [16, /^gagner/i]];
+const SUB = [[13, /^ventes/i], [2, /^trois/i], [6, /^1$/], [11, /^1$/], [16, /^gagner/i], [15, /^vendre/i], ...(HVV ? HVV.sub : [])];
+if (HVV) HVV.sc.forEach((f, k) => { SCENES[19 + k] = f; });
 function subAt(s, re) { const w = wf(s, re); return w ? w.start - 0.06 : 1e9; }
 let SC = null; const SUBCUTS = () => SC || (SC = SUB.map(([s, re]) => subAt(s, re)));
-let KC = null; const KICKS = () => KC || (KC = KW.map(([s, re]) => (wf(s, re) || wd(s, -1)).start));
+let KC = null; const KICKS = () => KC || (KC = KW.filter(([s]) => wd(s, 0)).map(([s, re]) => (wf(s, re) || wd(s, -1)).start));
 async function renderAt(t) {
   if (!T) return; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
   const s = sceneAt(t), a = A(s); const sc = SUBCUTS().filter((x) => x <= t && x > a).pop(), a2 = sc || a;
-  const punch = s !== 0 ? 0.08 * (1 - eOut(prog(t, a2, 0.28))) : 0; let kick = 0;
+  const first = order()[0], punch = s !== first ? 0.08 * (1 - eOut(prog(t, a2, 0.28))) : 0; let kick = 0;
   for (const tk of KICKS()) { const d = t - tk; if (d >= 0 && d < 0.35) kick = Math.max(kick, 0.04 * Math.sin(Math.PI * d / 0.35)); }
-  const [sx, sy] = s === 0 ? shakeAt(t, at(0, /^16/) - 0.02, 0.45, 20) : s === 12 ? shakeAt(t, at(12, /^360/) + 1.15, 0.35, 10) : [0, 0];
+  const [sx, sy] = HVV && s === HVV.shake[0] ? shakeAt(t, at(...HVV.shake) - 0.02, 0.45, 20) : s === 0 ? shakeAt(t, at(0, /^16/) - 0.02, 0.45, 20) : s === 12 ? shakeAt(t, at(12, /^360/) + 1.15, 0.35, 10) : [0, 0];
   const z = 1 + punch + kick; ctx.save(); ctx.translate(W / 2 + sx, H / 2 + sy); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
   SCENES[s](t); ctx.restore();
-  if (s > 0) { const p = prog(t, a2, 0.1); if (p < 1) { ctx.fillStyle = `rgba(248,246,243,${([3, 4, 9].includes(s) ? 0.35 : 0.14) * (1 - p)})`; ctx.fillRect(0, 0, W, H); } }
+  if (s !== first) { const p = prog(t, a2, 0.1); if (p < 1) { ctx.fillStyle = `rgba(248,246,243,${([3, 4, 9].includes(s) ? 0.35 : 0.14) * (1 - p)})`; ctx.fillRect(0, 0, W, H); } }
   subtitles(t); grain(t, 0.07);
 }
 window.renderAt = renderAt;

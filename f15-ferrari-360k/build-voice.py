@@ -10,13 +10,16 @@ Usage : ../scratchpad-venv/bin/python build-voice.py [--python-whisper VENV_PYTH
 import difflib, json, re, subprocess, sys
 import numpy as np
 
-SRC, OUT = "assets/audio/voix.mp3", "assets/audio/voix-montage.wav"
+import os
+SRC = os.environ.get("VB_SRC", "assets/audio/voix.mp3"); OUT = os.environ.get("VB_OUT", "assets/audio/voix-montage.wav")
+SCRIPT, TIMINGS = os.environ.get("VB_SCRIPT", "script.txt"), os.environ.get("VB_TIMINGS", "timings.json")   # variantes d'accroche : hooks.py
 SPEED, GAP = 1.2, 0.15
 SUSP, PRE = 0.45, 0.13                         # pause après « … », marge gardée avant chaque mot                          # GAP en secondes de voix brute
 HOLD = set()
 EXTRA = {2: 0.3, 3: 0.3, 8: 0.35, 12: 0.4, 15: 0.3, 16: 0.4}   # respirations en fin de plan
+if os.environ.get("VB_EXTRA"): EXTRA = {int(k): v for k, v in json.loads(os.environ["VB_EXTRA"]).items()}
 
-lines = [l.strip() for l in open("script.txt", encoding="utf-8") if l.strip()]
+lines = [l.strip() for l in open(SCRIPT, encoding="utf-8") if l.strip()]
 script = []
 for s, line in enumerate(lines):
     for i, w in enumerate(line.replace(" ?", " ?").replace(" :", " :").split(" ")):
@@ -120,5 +123,5 @@ g = ";".join(parts) + ";" + "".join(f"[p{i}]" for i in range(len(keep))) + f"con
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-filter_complex", g, "-map", "[out]", "-ar", "48000", "-ac", "1", OUT], check=True)
 words = [{**w, "start": round(mapt(w["start"]) / SPEED, 3), "end": round(mapt(w["end"]) / SPEED, 3)} for w in script]
 vend = round((sum(b - a for a, b in keep) + sum(pad)) / SPEED, 3)
-json.dump({"voice_end": vend, "estimated": False, "lines": lines, "words": words}, open("timings.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump({"voice_end": vend, "estimated": False, "lines": lines, "words": words}, open(TIMINGS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"{len(keep)} morceaux, voix montée {vend:.2f} s, vidéo {vend + 1.5:.2f} s")
