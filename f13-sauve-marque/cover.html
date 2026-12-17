@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0A0A0A}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Couverture ép. 1 : Peugeot 205 en haut, Porsche Boxster en bas (Wikimedia Commons, voir credits-images.txt),
+// titre au centre, tout l'essentiel dans le recadrage 4:5 central (y 285 à 1635).
+const W = 1080, H = 1920, ctx = document.getElementById('c').getContext('2d');
+const C = { bg: '#0A0A0A', cream: '#F8F6F3', bronze: '#8B7355', bronzeL: '#B39674', ink: '#0A0A0A' };
+const GRADE = 'saturate(0.86) contrast(1.06) brightness(1.03) sepia(0.08)';
+const img = (s) => { const i = new Image(); i.src = s; return i; };
+const up = img('assets/photos/205-rouge.jpg'), bot = img('assets/photos/boxster-rouge.jpg');
+const f = new FontFace('Fujecka', 'url(assets/fonts/FUJECKA-ExtraBold.ttf)', { weight: '800' });
+const load = (i) => new Promise((r) => { i.onload = r; i.onerror = r; });
+window.ready = Promise.all([f.load().then((x) => document.fonts.add(x)), load(up), load(bot)]).then(draw);
+function cover(i, x, y, w, h, fx = 0.5, fy = 0.5, z = 1) { const s = Math.max(w / i.width, h / i.height) * z, iw = i.width * s, ih = i.height * s;
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.filter = GRADE; ctx.drawImage(i, x + (w - iw) * fx, y + (h - ih) * fy, iw, ih); ctx.restore(); }
+function txt(s, y, size, col, o = {}) { ctx.font = `800 ${size}px Fujecka`; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+  ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 34; ctx.lineWidth = o.stroke || 0; ctx.strokeStyle = 'rgba(0,0,0,.6)'; if (o.stroke) ctx.strokeText(s, W / 2, y); ctx.fillStyle = col; ctx.fillText(s, W / 2, y); ctx.shadowBlur = 0; }
+function draw() {
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.filter = 'blur(40px) brightness(0.5)'; ctx.drawImage(up, -200, -100, W + 400, 1100); ctx.drawImage(bot, -200, 900, W + 400, 1100); ctx.restore();
+  cover(up, 0, 130, W, 680, 0.45, 0.62); cover(bot, 0, 1150, W, 680, 0.5, 0.66);
+  ctx.save(); ctx.fillStyle = 'rgba(10,10,10,.86)'; ctx.beginPath(); ctx.moveTo(0, 800); ctx.lineTo(W, 760); ctx.lineTo(W, 1160); ctx.lineTo(0, 1200); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = C.bronze; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 800); ctx.lineTo(W, 760); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, 1200); ctx.lineTo(W, 1160); ctx.stroke(); ctx.restore();
+  const v = ctx.createLinearGradient(0, 0, 0, 330); v.addColorStop(0, 'rgba(10,10,10,.55)'); v.addColorStop(1, 'rgba(10,10,10,0)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, 330);
+  txt('ELLES ONT', 900, 110, C.cream, { stroke: 6 }); txt('SAUVÉ LEUR', 1030, 140, C.cream, { stroke: 7 }); txt('MARQUE', 1150, 140, C.bronzeL, { stroke: 7 });
+  ctx.fillStyle = C.bronzeL; ctx.fillRect(W / 2 - 150, 1170, 300, 6);
+  // puces modèle dans la zone 4:5
+  chip('PEUGEOT 205', 110, 350); chip('PORSCHE BOXSTER', 110, 1570);
+  chip('ÉP. 1', W - 110, 350, true);
+}
+function chip(s, x, y, right) { ctx.font = '800 44px Fujecka'; const w = ctx.measureText(s).width + 56; const x0 = right ? x - w : x;
+  ctx.fillStyle = 'rgba(10,10,10,.85)'; ctx.beginPath(); ctx.roundRect(x0, y - 40, w, 80, 40); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C.bronze; ctx.stroke();
+  ctx.fillStyle = C.cream; ctx.textAlign = 'left'; ctx.fillText(s, x0 + 28, y + 16); }
+</script></body></html>

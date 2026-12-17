@@ -1,0 +1,22 @@
+Crédits images, reel « La voiture qui a sauvé la marque », épisode 1
+Source : Wikimedia Commons (fichiers téléchargés en 1280 px). Fichier local | titre | auteur | licence | URL
+
+205-blanche.jpg | 1990 Peugeot 205 GTi 1.6 Front.jpg | Vauxford | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1990_Peugeot_205_GTi_1.6_Front.jpg
+205-bleue.jpg | 1992 Peugeot 205 GTi.jpg | Calreyn88 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1992_Peugeot_205_GTi.jpg
+205-bordeaux.jpg | 1983 Peugeot 205 GL.jpg | Niels | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:1983_Peugeot_205_GL.jpg
+205-bordeaux2.jpg | Peugeot 205 GLD (9407807161).jpg | Dennis Elzinga | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Peugeot_205_GLD_(9407807161).jpg
+205-creme.jpg | Peugeot 205 GTi 1.6 1989.jpg | Calreyn88 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Peugeot_205_GTi_1.6_1989.jpg
+205-grise.jpg | Peugeot 205 GR (14928735454).jpg | Dennis Elzinga | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Peugeot_205_GR_(14928735454).jpg
+205-noire.jpg | 1988 Peugeot 205 GTi 1.6.jpg | Calreyn88 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1988_Peugeot_205_GTi_1.6.jpg
+205-rouge.jpg | Peugeot 205 front 20080121.jpg | Rudolf Stricker | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Peugeot_205_front_20080121.jpg
+911-964.jpg | Porsche 911 Carrera (964), Bauzeit 1989-94 (2018-06-30 Sp).jpg | Lothar Spurzem | CC BY-SA 2.0 de | https://commons.wikimedia.org/wiki/File:Porsche_911_Carrera_(964),_Bauzeit_1989-94_(2018-06-30_Sp).jpg
+bmw1500-musee.jpg | BMW 1500 (22022010260).jpg | 先従隗始 | CC0 | https://commons.wikimedia.org/wiki/File:BMW_1500_(22022010260).jpg
+bmw1500-plaque.jpg | 1963 BMW 1500 Sedan.jpg | Coolalabright | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:1963_BMW_1500_Sedan.jpg
+boxster-gris.jpg | 1999 Porsche Boxster (986) convertible (26250645992).jpg | Jeremy from Sydney, Australia | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:1999_Porsche_Boxster_(986)_convertible_(26250645992).jpg
+boxster-rouge.jpg | 1997 Porsche 986 Boxster (3).jpg | Damian B Oh | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1997_Porsche_986_Boxster_(3).jpg
+boxster-vert.jpg | Porsche 986 Boxster roadster green (1).jpg | Ethan Llamas | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Porsche_986_Boxster_roadster_green_(1).jpg
+caravan-84-porte.jpg | 1984 Dodge Caravan LE (31774813455).jpg | Greg Gjerdingen from Willmar, USA | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:1984_Dodge_Caravan_LE_(31774813455).jpg
+caravan-84.jpg | 1984 Dodge Caravan LE (31402563930) (cropped).jpg | Greg Gjerdingen from Willmar, USA | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:1984_Dodge_Caravan_LE_(31402563930)_(cropped).jpg
+
+Éléments dessinés en code (compteur, graphiques, jauge, drapeau stylisé, bouton) : création FORGE.
+Bruitages : .claude/skills/media-use/audio/assets/sfx (voir CREDITS.md). Musique : banque FORGE (licence Envato).
