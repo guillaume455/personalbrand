@@ -17,5 +17,5 @@ m5.jpg | VW Käfer (7526073972).jpg | Tobias Nordhausen from Sondershausen, Deut
 m6.jpg | VW Käfer (8073618718).jpg | Tobias Nordhausen from Sondershausen, Deutschland | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:VW_K%C3%A4fer_(8073618718).jpg
 m7.jpg | Brezelkäfer Bj.1950.jpg | Lothar Spurzem | CC BY-SA 2.0 de | https://commons.wikimedia.org/wiki/File:Brezelk%C3%A4fer_Bj.1950.jpg
 
-Éléments dessinés en code (compteur, bâche, plan technique, silhouette d'officier, tampon, bon de commande, graphiques) : création FORGE.
+Éléments dessinés en code (compteur, ruines 1945, bâche, plan technique, silhouette d'officier, tampon, bon de commande, graphiques) : création FORGE.
 Bruitages : .claude/skills/media-use/audio/assets/sfx (voir CREDITS.md). Musique : banque FORGE (licence Envato).

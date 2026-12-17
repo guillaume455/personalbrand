@@ -83,13 +83,26 @@ print("mots Whisper", len(hyp), "| script", len(script), "| écarts", sum(1 for 
 # 3. Montage : garder [début du mot - marge, fin + marge], blancs ramenés à GAP
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", SRC], capture_output=True, text=True).stdout)
 keep, cur = [], max(0.0, script[0]["start"] - 0.12)
+THR = max(0.02, 0.15 * float(np.percentile(en, 95)))      # seuil d'énergie parole
+print("THR", round(THR, 4))
+def snap(e, n):  # recale fin / début sur l'énergie réelle : Whisper rate souvent l'attaque (« mille » de 1945)
+    fe, fn = int(e * SR / fr), int(n * SR / fr)
+    q, k = 0, fn - 1
+    while k > fe and q < 3: q = q + 1 if en[k] < THR else 0; k -= 1
+    on = (k + 1 + q) * fr / SR if k > fe else n
+    q, k = 0, fe
+    while k < fn and q < 3: q = q + 1 if en[k] < THR else 0; k += 1
+    off = (k - q) * fr / SR if k < fn else e
+    return (max(e, off), min(n, on)) if off < on else (e, n)
 for k in range(len(script) - 1):
-    e, n = script[k]["end"], script[k + 1]["start"]
+    e, n = snap(script[k]["end"], script[k + 1]["start"])
+    if abs(e - script[k]["end"]) + abs(n - script[k + 1]["start"]) > 0.12: print(f"  snap {script[k]['w']} / {script[k + 1]['w']}: fin {e - script[k]['end']:+.2f} début {n - script[k + 1]['start']:+.2f}")
     want = GAP if script[k]["s"] == script[k + 1]["s"] else EXTRA.get(script[k]["s"], GAP)
     if script[k]["s"] == script[k + 1]["s"] and not re.search(r"[.,?:…]$", script[k]["w"]): want = min(GAP, max(n - e, 0))
     if script[k]["w"].endswith("…"): want = max(want, SUSP)          # points de suspension : vraie pause
     if n - e > want + 0.02:
         pre = min(want, max(PRE, want / 2))                             # Whisper place souvent le début du mot trop tard : marge avant
+        if n < script[k + 1]["start"] - 0.05: pre = min(pre, 0.05)   # attaque recalée sur l'énergie : petite marge suffit
         keep.append((cur, e + want - pre)); cur = n - pre
 keep.append((cur, min(dur, script[-1]["end"] + 0.35)))
 def mapt(t):  # temps brut -> temps monté (avant vitesse)
