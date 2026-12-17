@@ -11,7 +11,8 @@ import difflib, json, re, subprocess, sys
 import numpy as np
 
 SRC, OUT = "assets/audio/voix.mp3", "assets/audio/voix-montage.wav"
-SPEED, GAP = 1.15, 0.18                          # GAP en secondes de voix brute
+SPEED, GAP = 1.15, 0.18
+SUSP, PRE = 0.45, 0.13                         # pause après « … », marge gardée avant chaque mot                          # GAP en secondes de voix brute
 EXTRA = {3: 0.3, 8: 0.35, 15: 0.35, 21: 0.65, 22: 0.4, 29: 0.3, 30: 0.3}   # respirations ; 21 : silence 0,5 s avant « Et le dernier » (musique coupée)
 
 lines = [l.strip() for l in open("script.txt", encoding="utf-8") if l.strip()]
@@ -85,9 +86,11 @@ keep, cur = [], max(0.0, script[0]["start"] - 0.12)
 for k in range(len(script) - 1):
     e, n = script[k]["end"], script[k + 1]["start"]
     want = GAP if script[k]["s"] == script[k + 1]["s"] else EXTRA.get(script[k]["s"], GAP)
-    if script[k]["s"] == script[k + 1]["s"] and not re.search(r"[.,?:]$", script[k]["w"]): want = min(GAP, max(n - e, 0))
+    if script[k]["s"] == script[k + 1]["s"] and not re.search(r"[.,?:…]$", script[k]["w"]): want = min(GAP, max(n - e, 0))
+    if script[k]["w"].endswith("…"): want = max(want, SUSP)          # points de suspension : vraie pause
     if n - e > want + 0.02:
-        keep.append((cur, e + want / 2)); cur = n - want / 2
+        pre = min(want, max(PRE, want / 2))                             # Whisper place souvent le début du mot trop tard : marge avant
+        keep.append((cur, e + want - pre)); cur = n - pre
 keep.append((cur, min(dur, script[-1]["end"] + 0.35)))
 def mapt(t):  # temps brut -> temps monté (avant vitesse)
     acc = 0.0
