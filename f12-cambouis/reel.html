@@ -92,9 +92,10 @@ function loadImg(src) { if (IMG.has(src)) return IMG.get(src); const pr = new Pr
 async function prepBg(t) { const s = sceneAt(t), c = CUTS[String(s)]; BGS = s; if (!c) { BG = null; return; }
   const k = clamp(Math.floor((t - c[0]) * 30 + 1e-6) + 1, 1, c[1]); BG = await loadImg(`assets/bg/s${String(s).padStart(2, '0')}/${String(k).padStart(4, '0')}.jpg`);
   for (let d = 1; d <= 3 && t + d / 30 < DUR; d++) loadImg(`assets/bg/s${String(s).padStart(2, '0')}/${String(clamp(k + d, 1, c[1])).padStart(4, '0')}.jpg`); }
+const ARCH = new Set([3, 4, 5, 6, 7, 8, 9, 10, 11, 16, 18, 19]);   // fonds = photo d'archive ou portrait (build-bg.py)
 function photo(t, s, o = {}) { // clip plein cadre, léger zoom, voile et dégradés de lisibilité
   ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); if (!BG) return; const c = CUTS[String(s)] || [0];
-  const kb = eIO(prog(t, c[0], 3.2)), dir = o.still ? 0 : s % 2 ? 1 : -1; const z = o.z !== undefined ? o.z : 1.08 + 0.12 * (s % 3 === 1 ? 1 - kb : kb);
+  const kb = eIO(prog(t, c[0], 3.2)), dir = o.still || ARCH.has(s) ? 0 : s % 2 ? 1 : -1; const z = o.z !== undefined ? o.z : ARCH.has(s) ? 1.0 + 0.035 * kb : 1.08 + 0.12 * (s % 3 === 1 ? 1 - kb : kb);   // photos d'archive : zoom très lent, cadre stable
   ctx.save(); ctx.translate(W / 2 + dir * (kb - 0.5) * 60, H / 2); ctx.scale(z, z); ctx.drawImage(BG, -W / 2, -H / 2, W, H); ctx.restore();
   if (o.tint) { ctx.save(); ctx.globalCompositeOperation = 'color'; ctx.globalAlpha = o.tint; ctx.fillStyle = C.bronze; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   ctx.fillStyle = `rgba(10,10,10,${(o.dark !== undefined ? o.dark : 0.18) * 0.35})`; ctx.fillRect(0, 0, W, H);
@@ -143,13 +144,16 @@ function stamp(str, x, y, t, t0, o = {}) { if (t < t0) return; const p = prog(t,
 function strike(x0, x1, y, t, t0, col = C.red) { if (t < t0) return; const p = eOut(prog(t, t0, 0.25)); ls(col, 14); ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + (x1 - x0) * p, y - 18 * p); ctx.stroke(); }
 function at(s, re, k) { return wt(s, re, k) - 0.06; }
 // carte de chapitre : « n/4 » puis le nom
-function chapter(t, s, n, first, last, lastSize = 150) { const a = S0(s) - 0.12; photo(t, s, { dark: 0.35 });
+function chapter(t, s, n, first, last, lastSize = 150) { const a = S0(s) - 0.12; photo(t, s, { dark: 0.12, low: 1100 });   // portrait de la personne en haut
   const tn = a, p = eOut(prog(t, tn, 0.3)), k = 1.5 - 0.5 * p;
-  ctx.save(); ctx.globalAlpha = clamp((t - tn) / 0.08); scaled(W / 2, 760, k, () => { F(800, 400); const wn = ctx.measureText(String(n)).width; F(800, 150); const ws = ctx.measureText('/4').width;
-    const x = W / 2 - (wn + ws) / 2; text(String(n), x, 820, 400, { align: 'left', color: C.bronzeL, shadow: SH }); text('/4', x + wn + 6, 820, 150, { align: 'left', color: C.cream, shadow: SH }); }); ctx.restore();
-  const tf = wd(s, 2).start - 0.06; tag(first, t, tf, 960, 72, C.cream, { shadow: SH, track: 4 });
-  tag(last, t, tf + 0.12, 960 + lastSize * 0.95, lastSize, C.cream, { shadow: SH, stroke: 6, strokeColor: 'rgba(0,0,0,.5)' });
-  if (t >= tf + 0.12) { const q = eOut(prog(t, tf + 0.2, 0.4)); ctx.fillStyle = C.bronze; ctx.fillRect(W / 2 - 200 * q, 960 + lastSize * 0.95 + 40, 400 * q, 7); } }
+  ctx.save(); ctx.globalAlpha = clamp((t - tn) / 0.08); scaled(W / 2, 1180, k, () => { F(800, 260); const wn = ctx.measureText(String(n)).width; F(800, 100); const ws = ctx.measureText('/4').width;
+    const x = W / 2 - (wn + ws) / 2; text(String(n), x, 1230, 260, { align: 'left', color: C.bronzeL, shadow: SH }); text('/4', x + wn + 6, 1230, 100, { align: 'left', color: C.cream, shadow: SH }); }); ctx.restore();
+  const tf = wd(s, 2).start - 0.06, Y = 1340; tag(first, t, tf, Y, 64, C.cream, { shadow: SH, track: 4 });
+  tag(last, t, tf + 0.12, Y + lastSize * 0.85, lastSize * 0.8, C.cream, { shadow: SH, stroke: 6, strokeColor: 'rgba(0,0,0,.5)' });
+  if (t >= tf + 0.12) { const q = eOut(prog(t, tf + 0.2, 0.4)); ctx.fillStyle = C.bronze; ctx.fillRect(W / 2 - 200 * q, Y + lastSize * 0.85 + 34, 400 * q, 7); } }
+// cadre bronze autour d'une photo d'archive en bandeau (haut 330, largeur 1080) + légende
+function archive(t, s, h, label) { const a = S0(s) - 0.12; ls(C.bronze, 5); ctx.beginPath(); ctx.moveTo(0, 330); ctx.lineTo(W, 330); ctx.moveTo(0, 330 + h); ctx.lineTo(W, 330 + h); ctx.stroke();
+  if (label) { F(800, 28); chip(label, W - 50 - (ctx.measureText(label).width + 70) / 2, 330 + h - 40, t, a + 0.2, { size: 28, bg: C.ink, color: C.cream }); } }
 function cards(t, s, t0, reveal) { // quatre cartes 1 2 3 ?, la dernière en bronze
   for (let k = 0; k < 4; k++) { const tk = t0 + k * 0.1; if (t < tk) continue; const p = eOut(prog(t, tk, 0.3)), x = 135 + k * 210, y = 760;
     const last = k === 3, pulse = last && reveal !== undefined && t >= reveal ? 1 + 0.06 * Math.sin((t - reveal) * 12) * Math.exp(-(t - reveal) * 2) : 1;
@@ -177,25 +181,25 @@ function resteBout(t) { photo(t, 2, { dark: 0.25 }); const a = S0(2);
   ctx.fillStyle = C.cream; ctx.beginPath(); ctx.arc(140 + 800 * p, 958, 20, 0, 7); ctx.fill(); }
 
 // ---------- 4 à 5. Honda ----------
-function honda(t, s) { if (s === 4) { photo(t, 4, { dark: 0.25 });
-    tag('15 ANS', t, at(4, /^quinze/i, 0), 640, 220, C.bronzeL, { shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.5)' });
-    chip('APPRENTI MÉCANICIEN', W / 2, 800, t, at(4, /^apprenti/i, 2), { size: 56 });
-    chip('TOKYO, 1922', W / 2, 930, t, at(4, /^tokyo/i, -1), { size: 50, bg: C.ink, color: C.cream }); }
-  else { photo(t, 5, { dark: 0.3 }); tag('AVANT DE FABRIQUER', t, at(5, /^fabriquer/i, 2), 560, 92, C.cream, { shadow: SH }); tag('DES VOITURES,', t, at(5, /^voitures/i, 4), 670, 92, C.cream, { shadow: SH });
-    stamp('IL LES RÉPARAIT', W / 2, 880, t, at(5, /^réparait/i, -1), { size: 100 }); } }
+function honda(t, s) { if (s === 4) { photo(t, 4, { dark: 0.1 }); archive(t, 4, 719, 'GARAGE ART SHOKAI, 1934');
+    tag('15 ANS', t, at(4, /^quinze/i, 0), 1250, 170, C.bronzeL, { shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.5)' });
+    chip('APPRENTI MÉCANICIEN', W / 2, 1370, t, at(4, /^apprenti/i, 2), { size: 50 });
+    chip('TOKYO, 1922', 270, 420, t, at(4, /^tokyo/i, -1), { size: 44, bg: C.ink, color: C.cream }); }
+  else { photo(t, 5, { dark: 0.1 }); archive(t, 5, 719, 'ART SHOKAI, 1935'); tag('AVANT DE FABRIQUER', t, at(5, /^fabriquer/i, 2), 1200, 84, C.cream, { shadow: SH }); tag('DES VOITURES,', t, at(5, /^voitures/i, 4), 1300, 84, C.cream, { shadow: SH });
+    stamp('IL LES RÉPARAIT', W / 2, 900, t, at(5, /^réparait/i, -1), { size: 96, fill: 'rgba(10,10,10,.7)' }); } }
 
 // ---------- 7 à 10. Lamborghini ----------
-function lambo(t, s) { if (s === 7) { photo(t, 7, { dark: 0.3 }); chip('APRÈS LA GUERRE', W / 2, 520, t, at(7, /^guerre/i, 2), { size: 52 });
-    tag('SURPLUS MILITAIRES', t, at(7, /^surplus/i, 5), 700, 90, C.cream, { shadow: SH });
-    if (t >= at(7, /^tracteurs/i, -1) - 0.1) { const p = eOut(prog(t, at(7, /^tracteurs/i, -1) - 0.1, 0.3)); ls(C.bronzeL, 10); ctx.beginPath(); ctx.moveTo(W / 2, 750); ctx.lineTo(W / 2, 750 + 90 * p); ctx.moveTo(W / 2 - 26, 750 + 90 * p - 26); ctx.lineTo(W / 2, 750 + 90 * p); ctx.lineTo(W / 2 + 26, 750 + 90 * p - 26); ctx.stroke(); }
-    tag('TRACTEURS', t, at(7, /^tracteurs/i, -1), 1000, 170, C.bronzeL, { shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.5)' }); }
-  else if (s === 8) { photo(t, 8, { dark: 0.3 }); chip('RICHE', W / 2, 520, t, at(8, /^riche/i, 2), { size: 58 }); chip('UNE FERRARI', W / 2, 660, t, at(8, /^ferrari/i, 5), { size: 58 });
-    chip("L'EMBRAYAGE", W / 2, 800, t, at(8, /^embrayage/i, -2), { size: 58, bg: C.ink, color: C.cream }); stamp('NUL', W / 2, 990, t, at(8, /^nul/i, -1), { size: 150, color: '#C0574F', rot: -0.12 }); }
-  else if (s === 9) { photo(t, 9, { dark: 0.35 }); tag('ENZO', t, S0(9) - 0.06, 640, 230, C.cream, { shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.5)' });
-    tag("L'AURAIT ENVOYÉ BALADER", t, at(9, /^envoyé/i, 2), 790, 74, C.bronzeL, { shadow: SH }); tag('SELON LA LÉGENDE', t, at(9, /^balader/i, -1), 870, 38, C.muted, { shadow: SH, track: 4 }); }
-  else { photo(t, 10, { dark: 0.25 }); tag('RÉSULTAT', t, S0(10) - 0.06, 560, 96, C.muted, { shadow: SH, track: 6 });
-    tag('SA PROPRE', t, at(10, /^propre/i, -2), 720, 140, C.cream, { shadow: SH }); tag('MARQUE', t, at(10, /^marque/i, -1), 880, 190, C.bronzeL, { shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.5)' });
-    chip('1963', W / 2, 1040, t, at(10, /^marque/i, -1) + 0.25, { size: 54 }); } }
+function lambo(t, s) { if (s === 7) { photo(t, 7, { dark: 0.1 }); archive(t, 7, 806, 'LAMBORGHINI TRATTORI'); chip('APRÈS LA GUERRE', W / 2, 410, t, at(7, /^guerre/i, 2), { size: 48, bg: C.ink, color: C.cream });
+    tag('SURPLUS MILITAIRES', t, at(7, /^surplus/i, 5), 1230, 76, C.cream, { shadow: SH });
+    tag('TRACTEURS', t, at(7, /^tracteurs/i, -1), 1380, 150, C.bronzeL, { shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.5)' }); }
+  else if (s === 8) { photo(t, 8, { dark: 0.1 }); archive(t, 8, 810, 'SA FERRARI 250 GTE'); chip('RICHE', 200, 410, t, at(8, /^riche/i, 2), { size: 50 });
+    chip('UNE FERRARI', W / 2, 1220, t, at(8, /^ferrari/i, 5), { size: 56 });
+    chip("L'EMBRAYAGE", W / 2, 1340, t, at(8, /^embrayage/i, -2), { size: 56, bg: C.ink, color: C.cream }); stamp('NUL', 800, 930, t, at(8, /^nul/i, -1), { size: 150, color: '#C0574F', rot: -0.12, fill: 'rgba(10,10,10,.7)' }); }
+  else if (s === 9) { photo(t, 9, { dark: 0.1 }); archive(t, 9, 737, 'ENZO FERRARI, 1953'); tag('ENZO', t, S0(9) - 0.06, 1240, 160, C.cream, { shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.5)' });
+    tag("L'AURAIT ENVOYÉ BALADER", t, at(9, /^envoyé/i, 2), 1340, 68, C.bronzeL, { shadow: SH }); tag('SELON LA LÉGENDE', t, at(9, /^balader/i, -1), 1410, 36, C.muted, { shadow: SH, track: 4 }); }
+  else { photo(t, 10, { dark: 0.1 }); archive(t, 10, 810, 'FERRUCCIO ET LA 350 GTV'); chip('RÉSULTAT', W / 2, 410, t, S0(10) - 0.06, { size: 48, bg: C.ink, color: C.cream });
+    tag('SA PROPRE', t, at(10, /^propre/i, -2), 1240, 100, C.cream, { shadow: SH }); tag('MARQUE', t, at(10, /^marque/i, -1), 1390, 150, C.bronzeL, { shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.5)' });
+    chip('1963', 880, 1060, t, at(10, /^marque/i, -1) + 0.25, { size: 50 }); } }
 
 // ---------- 12 à 14. Bourbon : extrait d'interview en fenêtre ----------
 function itwFrame(t, s) { const a = S0(s) - 0.12, p = eOut(prog(t, a, 0.3)); ls(C.bronze, 6); rrect(90, 360, 900, 733, 24); ctx.stroke();
@@ -218,13 +222,13 @@ function hilfiger(t, s) { if (s === 17) { photo(t, 17, { dark: 0.35 }); tag('OUI
     tag('LA MARQUE DE VÊTEMENTS', t, at(17, /^marque/i, 2), 790, 80, C.cream, { shadow: SH });
     const th = at(17, /^vêtements/i, -1); if (t >= th) { const p = eOut(prog(t, th, 0.35)); ctx.save(); ctx.translate(W / 2, 960); ctx.globalAlpha = p; ctx.scale(0.8 + 0.2 * p, 0.8 + 0.2 * p); ls(C.cream, 9);
       ctx.beginPath(); ctx.arc(0, -40, 22, Math.PI, Math.PI * 2.3); ctx.lineTo(0, -10); ctx.moveTo(0, -10); ctx.lineTo(-150, 70); ctx.lineTo(150, 70); ctx.closePath(); ctx.stroke(); ctx.restore(); } }
-  else if (s === 18) { photo(t, 18, { dark: 0.3 }); const tc = at(18, /^cambouis/i, 2);
-    if (t >= tc) { tag('CAMBOUIS', t, tc, 540, 140, C.cream, { shadow: SH }); strike(W / 2 - 330, W / 2 + 330, 520, t, tc + 0.25); }
-    chip('SA PREMIÈRE BOUTIQUE', W / 2, 700, t, at(18, /^première/i, 6), { size: 54, bg: C.ink, color: C.cream });
-    tag('LE COFFRE', t, at(18, /^coffre/i, -3), 900, 170, C.bronzeL, { shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.5)' });
-    tag('DE SA COCCINELLE', t, at(18, /^coccinelle/i, -1), 1030, 84, C.cream, { shadow: SH }); }
-  else { photo(t, 19, { dark: 0.3 }); tag('IL Y VENDAIT', t, S0(19) - 0.06, 580, 100, C.cream, { shadow: SH });
-    stamp('DES JEANS', W / 2, 780, t, at(19, /^jeans/i, -1), { size: 140 }); chip('1969', W / 2, 980, t, at(19, /^jeans/i, -1) + 0.3, { size: 54 }); } }
+  else if (s === 18) { photo(t, 18, { dark: 0.1 }); archive(t, 18, 810, 'COCCINELLE, ANNÉES 60'); const tc = at(18, /^cambouis/i, 2);
+    if (t >= tc) { tag('CAMBOUIS', t, tc, 470, 110, C.cream, { shadow: SH }); strike(W / 2 - 270, W / 2 + 270, 452, t, tc + 0.25); }
+    chip('SA PREMIÈRE BOUTIQUE', W / 2, 1210, t, at(18, /^première/i, 6), { size: 50, bg: C.ink, color: C.cream });
+    tag('LE COFFRE', t, at(18, /^coffre/i, -3), 1360, 140, C.bronzeL, { shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.5)' });
+    tag('DE SA COCCINELLE', t, at(18, /^coccinelle/i, -1), 1450, 66, C.cream, { shadow: SH }); }
+  else { photo(t, 19, { dark: 0.1 }); archive(t, 19, 810); tag('IL Y VENDAIT', t, S0(19) - 0.06, 1240, 96, C.cream, { shadow: SH });
+    stamp('DES JEANS', W / 2, 880, t, at(19, /^jeans/i, -1), { size: 130, fill: 'rgba(10,10,10,.7)' }); chip('1969', W / 2, 1360, t, at(19, /^jeans/i, -1) + 0.3, { size: 54 }); } }
 
 // ---------- 20 à 21. morale ----------
 function morale(t, s) { if (s === 20) { photo(t, 20, { dark: 0.3 }); tag('LA VOITURE', t, S0(20) - 0.06, 600, 140, C.cream, { shadow: SH });
