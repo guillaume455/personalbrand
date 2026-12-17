@@ -11,10 +11,10 @@ import difflib, json, re, subprocess, sys
 import numpy as np
 
 SRC, OUT = "assets/audio/voix.mp3", "assets/audio/voix-montage.wav"
-SPEED, GAP = 1.15, 0.18
+SPEED, GAP = 1.22, 0.14
 SUSP, PRE = 0.45, 0.13                         # pause après « … », marge gardée avant chaque mot                          # GAP en secondes de voix brute
 HOLD = {12, 21}   # plans modèle (DB7, Audi 100) : on allonge le silence pour laisser voir la voiture
-EXTRA = {2: 0.3, 8: 0.35, 12: 0.9, 13: 0.35, 21: 1.0, 22: 0.65, 23: 0.4, 31: 0.3, 32: 0.3}   # respirations ; 22 : silence 0,5 s avant « Et la dernière » (musique coupée)
+EXTRA = {2: 0.22, 8: 0.25, 12: 0.95, 13: 0.25, 21: 1.05, 22: 0.65, 23: 0.35, 31: 0.25, 32: 0.3}   # respirations ; 22 : silence 0,5 s avant « Et la dernière » (musique coupée)
 
 lines = [l.strip() for l in open("script.txt", encoding="utf-8") if l.strip()]
 script = []
