@@ -1,0 +1,108 @@
+{
+ "src": "assets/itw/bourbon-itw.mp4",
+ "a0": 0.0,
+ "a1": 5.0,
+ "scene": 13,
+ "words": [
+  {
+   "w": "Quand",
+   "start": 0.0,
+   "end": 0.22
+  },
+  {
+   "w": "j'achetais",
+   "start": 0.22,
+   "end": 0.58
+  },
+  {
+   "w": "des",
+   "start": 0.58,
+   "end": 0.66
+  },
+  {
+   "w": "voitures",
+   "start": 0.66,
+   "end": 1.04
+  },
+  {
+   "w": "pour",
+   "start": 1.04,
+   "end": 1.22
+  },
+  {
+   "w": "les",
+   "start": 1.22,
+   "end": 1.38
+  },
+  {
+   "w": "revendre,",
+   "start": 1.38,
+   "end": 1.66
+  },
+  {
+   "w": "je",
+   "start": 1.92,
+   "end": 2.04
+  },
+  {
+   "w": "cherchais",
+   "start": 2.04,
+   "end": 2.44
+  },
+  {
+   "w": "pas",
+   "start": 2.44,
+   "end": 2.56
+  },
+  {
+   "w": "un",
+   "start": 2.56,
+   "end": 2.74
+  },
+  {
+   "w": "bon",
+   "start": 2.74,
+   "end": 2.88
+  },
+  {
+   "w": "coup",
+   "start": 2.88,
+   "end": 3.02
+  },
+  {
+   "w": "sur",
+   "start": 3.02,
+   "end": 3.18
+  },
+  {
+   "w": "Leboncoin.",
+   "start": 3.18,
+   "end": 3.5
+  },
+  {
+   "w": "Non,",
+   "start": 3.64,
+   "end": 3.74
+  },
+  {
+   "w": "je",
+   "start": 4.02,
+   "end": 4.08
+  },
+  {
+   "w": "cherchais",
+   "start": 4.08,
+   "end": 4.38
+  },
+  {
+   "w": "des",
+   "start": 4.38,
+   "end": 4.6
+  },
+  {
+   "w": "Audi.",
+   "start": 4.6,
+   "end": 4.9
+  }
+ ]
+}

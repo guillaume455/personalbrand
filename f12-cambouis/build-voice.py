@@ -5,9 +5,11 @@
 3. Chaque blanc entre deux mots est ramené à GAP (coupé au milieu du silence, fondus de 5 ms), sauf les respirations
    voulues (EXTRA, en fin de scène), puis la voix est accélérée x SPEED (hauteur conservée).
 4. Les temps des mots sont recalculés sur la voix montée : timings.json (même format que estimate.py).
+Scène 13 = Bourbon lui-même : absente de la voix (texte à coller : voix-elevenlabs.txt), extrait inséré par itwlib.py.
 Usage : ../scratchpad-venv/bin/python build-voice.py [--python-whisper VENV_PYTHON]"""
 import difflib, json, re, subprocess, sys
 import numpy as np
+from itwlib import insert, splice
 
 SRC, OUT = "assets/audio/voix.mp3", "assets/audio/voix-montage.wav"
 SPEED, GAP = 1.15, 0.30                          # GAP en secondes de voix brute
@@ -16,6 +18,7 @@ EXTRA = {0: 0.2, 2: 0.5, 5: 0.45, 10: 0.45, 14: 0.45, 15: 0.55, 19: 0.4}   # res
 lines = [l.strip() for l in open("script.txt", encoding="utf-8") if l.strip()]
 script = []
 for s, line in enumerate(lines):
+    if s == 13: continue        # scène 13 : Bourbon lui-même, extrait inséré après coup (itwlib.py)
     for i, w in enumerate(line.replace(" ?", " ?").replace(" :", " :").split(" ")):
         script.append({"w": w.replace(" ", " "), "s": s, "i": i})
 norm = lambda w: re.sub(r"[^a-z0-9àâçéèêëîïôûùüÿœ]", "", w.lower().replace("’", "'"))
@@ -81,8 +84,11 @@ def mapt(t):  # temps brut -> temps monté (avant vitesse)
     return acc
 parts = [f"[0]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.005,afade=t=out:st={b - a - 0.005:.3f}:d=0.005[p{i}]" for i, (a, b) in enumerate(keep)]
 g = ";".join(parts) + ";" + "".join(f"[p{i}]" for i in range(len(keep))) + f"concat=n={len(keep)}:v=0:a=1,atempo={SPEED}[out]"
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-filter_complex", g, "-map", "[out]", "-ar", "48000", "-ac", "1", OUT], check=True)
+TMP = OUT.replace(".wav", "-sans-itw.wav")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-filter_complex", g, "-map", "[out]", "-ar", "48000", "-ac", "1", TMP], check=True)
 words = [{**w, "start": round(mapt(w["start"]) / SPEED, 3), "end": round(mapt(w["end"]) / SPEED, 3)} for w in script]
-vend = round(sum(b - a for a, b in keep) / SPEED, 3)
-json.dump({"voice_end": vend, "estimated": False, "lines": lines, "words": words}, open("timings.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+words, ins, itw = insert(words)
+gain = splice(TMP, OUT, itw); print(f"extrait Bourbon inséré à {itw['at']:.2f} s ({ins:.2f} s, gain {gain:+.1f} dB)")
+vend = round(sum(b - a for a, b in keep) / SPEED + ins, 3)
+json.dump({"voice_end": vend, "estimated": False, "lines": lines, "words": words, "itw": itw}, open("timings.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"{len(keep)} morceaux, voix montée {vend:.2f} s, vidéo {vend + 2:.2f} s")
