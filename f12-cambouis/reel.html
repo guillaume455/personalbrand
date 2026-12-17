@@ -51,7 +51,7 @@ function popIn(t, t0, d = 0.3) { return { a: clamp((t - t0) / 0.08), k: 0.84 + 0
 function scaled(x, y, k, fn) { ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.translate(-x, -y); fn(); ctx.restore(); }
 function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 function ls(col = C.cream, lw = 7) { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; }
-function tag(str, t, t0, y, size, col, o = {}) { if (t < t0) return; const p = popIn(t, t0); ctx.save(); ctx.globalAlpha *= p.a; scaled(W / 2, y, p.k, () => text(str, o.x || W / 2, y, size, { color: col, ...o })); ctx.restore(); }
+function tag(str, t, t0, y, size, col, o = {}) { if (t < t0) return; const p = popIn(t, t0); if (!o.stroke) o = { stroke: Math.max(5, size * 0.06), strokeColor: 'rgba(0,0,0,.6)', ...o }; ctx.save(); ctx.globalAlpha *= p.a; scaled(W / 2, y, p.k, () => text(str, o.x || W / 2, y, size, { color: col, ...o })); ctx.restore(); }
 function chip(str, x, y, t, t0, o = {}) { // étiquette pilule (crème, texte encre, filet bronze)
   if (t < t0) return; const p = popIn(t, t0); F(800, o.size || 50); const w = ctx.measureText(str).width + 70, h = (o.size || 50) * 1.6;
   ctx.save(); ctx.globalAlpha *= p.a; scaled(x, y, p.k, () => { ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
@@ -94,12 +94,13 @@ async function prepBg(t) { const s = sceneAt(t), c = CUTS[String(s)]; BGS = s; i
   for (let d = 1; d <= 3 && t + d / 30 < DUR; d++) loadImg(`assets/bg/s${String(s).padStart(2, '0')}/${String(clamp(k + d, 1, c[1])).padStart(4, '0')}.jpg`); }
 function photo(t, s, o = {}) { // clip plein cadre, léger zoom, voile et dégradés de lisibilité
   ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); if (!BG) return; const c = CUTS[String(s)] || [0];
-  const z = o.z !== undefined ? o.z : 1.06 + 0.06 * prog(t, c[0], 4); ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.drawImage(BG, -W / 2, -H / 2, W, H); ctx.restore();
+  const kb = eIO(prog(t, c[0], 3.2)), dir = o.still ? 0 : s % 2 ? 1 : -1; const z = o.z !== undefined ? o.z : 1.08 + 0.12 * (s % 3 === 1 ? 1 - kb : kb);
+  ctx.save(); ctx.translate(W / 2 + dir * (kb - 0.5) * 60, H / 2); ctx.scale(z, z); ctx.drawImage(BG, -W / 2, -H / 2, W, H); ctx.restore();
   if (o.tint) { ctx.save(); ctx.globalCompositeOperation = 'color'; ctx.globalAlpha = o.tint; ctx.fillStyle = C.bronze; ctx.fillRect(0, 0, W, H); ctx.restore(); }
-  ctx.fillStyle = `rgba(10,10,10,${o.dark !== undefined ? o.dark : 0.18})`; ctx.fillRect(0, 0, W, H);
-  const gt = ctx.createLinearGradient(0, 0, 0, 420); gt.addColorStop(0, 'rgba(10,10,10,0.7)'); gt.addColorStop(1, 'rgba(10,10,10,0)'); ctx.fillStyle = gt; ctx.fillRect(0, 0, W, 420);
-  const y0 = o.low || 1150; const gb = ctx.createLinearGradient(0, y0, 0, H); gb.addColorStop(0, 'rgba(10,10,10,0)'); gb.addColorStop(0.45, `rgba(10,10,10,${o.lowA || 0.75})`); gb.addColorStop(1, 'rgba(10,10,10,0.92)'); ctx.fillStyle = gb; ctx.fillRect(0, y0, W, H - y0);
-  vignette(0.5); }
+  ctx.fillStyle = `rgba(10,10,10,${(o.dark !== undefined ? o.dark : 0.18) * 0.35})`; ctx.fillRect(0, 0, W, H);
+  const gt = ctx.createLinearGradient(0, 0, 0, 420); gt.addColorStop(0, 'rgba(10,10,10,0.45)'); gt.addColorStop(1, 'rgba(10,10,10,0)'); ctx.fillStyle = gt; ctx.fillRect(0, 0, W, 420);
+  const y0 = o.low || 1380; const gb = ctx.createLinearGradient(0, y0, 0, H); gb.addColorStop(0, 'rgba(10,10,10,0)'); gb.addColorStop(1, 'rgba(10,10,10,0.6)'); ctx.fillStyle = gb; ctx.fillRect(0, y0, W, H - y0);
+  vignette(0.28); }
 const SH = 'rgba(0,0,0,.85)';
 
 // ---------- dessins de base ----------
@@ -196,18 +197,17 @@ function lambo(t, s) { if (s === 7) { photo(t, 7, { dark: 0.3 }); chip('APRÈS L
     tag('SA PROPRE', t, at(10, /^propre/i, -2), 720, 140, C.cream, { shadow: SH }); tag('MARQUE', t, at(10, /^marque/i, -1), 880, 190, C.bronzeL, { shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.5)' });
     chip('1963', W / 2, 1040, t, at(10, /^marque/i, -1) + 0.25, { size: 54 }); } }
 
-// ---------- 12 à 14. Bourbon ----------
-function bourbon(t, s) { if (s === 12) { photo(t, 12, { dark: 0.35 }); tag('ÉTUDIANT', t, S0(12) - 0.06, 580, 150, C.cream, { shadow: SH });
-    tag('SANS UN ROND', t, at(12, /^rond/i, -1) - 0.15, 720, 92, C.bronzeL, { shadow: SH });
-    if (t >= at(12, /^rond/i, -1)) { const p = eOut(prog(t, at(12, /^rond/i, -1), 0.3)); scaled(W / 2, 960, 1.4 - 0.4 * p, () => text('0 €', W / 2, 1020, 260, { color: C.cream, shadow: SH, a: clamp(p * 3) })); } }
-  else if (s === 13) { photo(t, 13, { dark: 0.25 }); chip("POUR S'EN SORTIR", W / 2, 520, t, S0(13) - 0.06, { size: 50, bg: C.ink, color: C.cream });
-    tag('IL ACHÈTE', t, at(13, /^achète/i, 4), 700, 130, C.cream, { shadow: SH }); tag('ET REVEND', t, at(13, /^revend/i, 6), 840, 130, C.bronzeL, { shadow: SH });
-    const tr = at(13, /^revend/i, 6); if (t >= tr) { const r = (t - tr) * 2.4; ctx.save(); ctx.translate(W / 2, 1020); ctx.globalAlpha = clamp((t - tr) * 4); ls(C.bronzeL, 9);
-      for (const o of [0, Math.PI]) { ctx.beginPath(); ctx.arc(0, 0, 60, r + o, r + o + 2.4); ctx.stroke(); const ex = Math.cos(r + o + 2.4) * 60, ey = Math.sin(r + o + 2.4) * 60, a2 = r + o + 2.4 + Math.PI / 2;
-        ctx.beginPath(); ctx.moveTo(ex + Math.cos(a2 - 2.5) * 22, ey + Math.sin(a2 - 2.5) * 22); ctx.lineTo(ex, ey); ctx.lineTo(ex + Math.cos(a2 + 2.5) * 22, ey + Math.sin(a2 + 2.5) * 22); ctx.stroke(); } ctx.restore(); }
-    chip('DES VOITURES', W / 2, 1180, t, at(13, /^voitures/i, -1), { size: 54 }); }
-  else { photo(t, 14, { dark: 0.35 }); chip('QUELQUES ANNÉES PLUS TARD', W / 2, 540, t, S0(14) - 0.06, { size: 48, bg: C.ink, color: C.cream });
-    tag('IL LANCE', t, at(14, /^lance/i, -2), 720, 96, C.cream, { shadow: SH }); stamp('FEED', W / 2, 920, t, at(14, /^feed/i, -1), { size: 200, rot: -0.04 }); } }
+// ---------- 12 à 14. Bourbon : extrait d'interview en fenêtre ----------
+function itwFrame(t, s) { const a = S0(s) - 0.12, p = eOut(prog(t, a, 0.3)); ls(C.bronze, 6); rrect(90, 360, 900, 733, 24); ctx.stroke();
+  chip("EXTRAIT D'INTERVIEW", 300, 400, t, a + 0.15, { size: 30, bg: C.ink, color: C.cream }); }
+function bourbon(t, s) { photo(t, s, { dark: 0.1, z: 1, still: true }); itwFrame(t, s);
+  if (s === 12) { tag('ÉTUDIANT', t, S0(12) - 0.06, 1200, 130, C.cream, { shadow: SH }); tag('SANS UN ROND', t, at(12, /^rond/i, -1) - 0.15, 1310, 84, C.bronzeL, { shadow: SH });
+    stamp('0 €', 800, 960, t, at(12, /^rond/i, -1), { size: 130, fill: 'rgba(10,10,10,.75)' }); }
+  else if (s === 13) { tag('IL ACHÈTE', t, at(13, /^achète/i, 4), 1230, 120, C.cream, { shadow: SH }); tag('ET REVEND', t, at(13, /^revend/i, 6), 1350, 120, C.bronzeL, { shadow: SH });
+    chip('DES VOITURES', W / 2, 1095, t, at(13, /^voitures/i, -1), { size: 46 }); }
+  else { chip('QUELQUES ANNÉES PLUS TARD', W / 2, 1150, t, S0(14) - 0.06, { size: 42, bg: C.ink, color: C.cream });
+    tag('IL LANCE', t, at(14, /^lance/i, -2), 1265, 90, C.cream, { shadow: SH }); stamp('FEED', W / 2, 1390, t, at(14, /^feed/i, -1), { size: 120, rot: -0.04, fill: 'rgba(10,10,10,.6)' });
+    chip("AUJOURD'HUI OKR", 790, 1040, t, at(14, /^feed/i, -1) + 0.45, { size: 38 }); } }
 
 // ---------- 15. le dernier ----------
 function dernier(t) { photo(t, 15, { dark: 0.45 }); const a = S0(15); cards(t, 15, a - 0.4, at(15, /^personne/i, 3));
@@ -259,18 +259,21 @@ function subtitles(t) {
   let tot = toks.reduce((m, o) => m + ctx.measureText(o.s).width, 0) + ctx.measureText(' ').width * (toks.length - 1); let size = 76;
   if (tot > 880) { size = 76 * 880 / tot; F(800, size); tot = toks.reduce((m, o) => m + ctx.measureText(o.s).width, 0) + ctx.measureText(' ').width * (toks.length - 1); }
   let x = W / 2 - tot / 2; ctx.save(); ctx.textAlign = 'left'; ctx.lineJoin = 'round';
-  if (wld === 'cream') { ctx.fillStyle = 'rgba(10,10,10,0.9)'; rrect(W / 2 - tot / 2 - 34, SUB_Y - size * 0.95, tot + 68, size * 1.35, 22); ctx.fill(); }
-  for (const o of toks) { const said = t >= o.w.start - 0.03; ctx.globalAlpha = said ? 1 : 0.35;
-    if (wld !== 'cream') { ctx.strokeStyle = '#000'; ctx.lineWidth = 10; ctx.strokeText(o.s, x, SUB_Y); }
-    ctx.fillStyle = o.w.start >= bronzeFrom - 0.01 ? C.bronzeL : C.cream; ctx.fillText(o.s, x, SUB_Y); x += ctx.measureText(o.s + ' ').width; }
+  { ctx.fillStyle = 'rgba(10,10,10,0.62)'; rrect(W / 2 - tot / 2 - 34, SUB_Y - size * 0.95, tot + 68, size * 1.35, 22); ctx.fill(); }
+  for (const o of toks) { const said = t >= o.w.start - 0.03, cur = said && t < o.w.end + 0.05; ctx.globalAlpha = said ? 1 : 0.45;
+    const ww = ctx.measureText(o.s).width, k = cur ? 1 + 0.1 * (1 - eOut(prog(t, o.w.start - 0.03, 0.18))) : 1;
+    ctx.save(); ctx.translate(x + ww / 2, SUB_Y - size * 0.35); ctx.scale(k, k); ctx.translate(-(x + ww / 2), -(SUB_Y - size * 0.35));
+    ctx.fillStyle = cur ? C.bronzeL : C.cream; ctx.fillText(o.s, x, SUB_Y); ctx.restore(); x += ctx.measureText(o.s + ' ').width; }
   ctx.restore(); }
 
 // ---------- image ----------
+let KC = null; const KICKS = () => KC || (KC = [[0, /^cambouis/i], [1, /^surprendre/i], [5, /^réparait/i], [7, /^tracteurs/i], [8, /^nul/i], [10, /^marque/i], [12, /^rond/i], [14, /^feed/i], [17, /^oui/i], [18, /^coffre/i], [19, /^jeans/i], [21, /^départ/i]].map(([s, re]) => (wf(s, re) || wd(s, -1)).start));
 async function renderAt(t) {
   if (!T) return; await prepBg(t); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
   const s = sceneAt(t), a = s === 22 ? END_T() : S0(s) - 0.12;
-  const push = 1 + 0.025 * prog(t, a, 4), slide = (1 - eOut(prog(t, a, 0.22))) * 50;
-  ctx.save(); if (s !== 0) { ctx.translate(W / 2, H / 2 + slide); ctx.scale(push, push); ctx.translate(-W / 2, -H / 2); }
+  const punch = s !== 0 ? 0.1 * (1 - eOut(prog(t, a, 0.3))) : 0; let kick = 0;
+  for (const tk of KICKS()) { const d = t - tk; if (d >= 0 && d < 0.35) kick = Math.max(kick, 0.045 * Math.sin(Math.PI * d / 0.35)); }
+  const z = 1 + punch + kick; ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
   const CH = { 3: [1, 'SOICHIRO', 'HONDA'], 6: [2, 'FERRUCCIO', 'LAMBORGHINI', 120], 11: [3, 'ANTHONY', 'BOURBON'], 16: [4, 'TOMMY', 'HILFIGER'] };
   if (s === 0) hook(t); else if (s === 1) teaser(t); else if (s === 2) resteBout(t); else if (CH[s]) chapter(t, s, ...CH[s]);
   else if (s <= 5) honda(t, s); else if (s <= 10) lambo(t, s); else if (s <= 14) bourbon(t, s); else if (s === 15) dernier(t); else if (s <= 19) hilfiger(t, s);
