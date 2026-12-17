@@ -278,6 +278,19 @@ const HV = {
     (t) => { const tp = at(20, /^perdu/i);
       if (t < tp) { bgBase(t); glow(W / 2, 1150, 700, '139,115,85', 0.3); meCut(t, A(20), 600); return; }
       darkPhoto(t, 'achat', 20, { fy: 0.42, dark: 0.4 }); } ] },
+  5: { shake: [19, /^16/], sub: [[20, /^200/]], sc: [
+    (t) => { darkPhoto(t, 'cta', 19, { fx: 0.55, dark: 0.25 }); scrim(560, 1180, 0.7); slam('−16\u202F800\u202F€', W / 2, 960, 200, t, at(19, /^16/) - 0.12); },
+    (t) => { const t2 = at(20, /^200/);
+      if (t < t2) { bgBase(t); glow(W / 2, 1150, 700, '139,115,85', 0.3); meCut(t, A(20), 600); ctx.save(); ctx.globalAlpha = 0.9; text('−16\u202F800\u202F€', W / 2, 470, 130, { color: C.cream, shadow: SH, stroke: 6, strokeColor: 'rgba(0,0,0,.5)' }); ctx.restore(); return; }
+      bgBase(t); ctx.save(); ctx.globalAlpha = 0.35; text('−16\u202F800\u202F€', W / 2, 700, 110, { color: C.cream }); ctx.restore();
+      tag('PRÈS DE', t, t2 - 0.3, 860, 84, C.cream, { shadow: SH }); slam('200\u202F000\u202F€', W / 2, 1060, 200, t, t2); } ] },
+  7: { shake: [20, /^chiffres/i], sub: [[19, /^erreurs/i]], sc: [
+    (t) => { const te = at(19, /^erreurs/i);
+      if (t < te) { darkPhoto(t, 'profil', 19, { dark: 0.3 }); return; }
+      bgBase(t); glow(W / 2, 1150, 700, '139,115,85', 0.3); meCut(t, te, 600); },
+    (t) => { bgBase(t); const tc = at(20, /^chiffres/i);
+      [['−16\u202F800\u202F€', C.cream], ['180\u202F000\u202F€', C.cream], ['360\u202F000\u202F€', C.bronzeL]].forEach(([v, col], k) => tag(v, t, tc + k * 0.28, 640 + k * 210, 140, col, { shadow: SH }));
+      hline(1320, t, tc + 0.9, 560, 0.4); } ] },
 };
 const HVV = VAR ? HV[VAR] : null;
 

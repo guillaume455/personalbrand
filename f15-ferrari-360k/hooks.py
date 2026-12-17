@@ -37,7 +37,8 @@ T["lines"] = body + hook; T["hook"] = list(range(19, 19 + nh)); T["skip"] = skip
 json.dump(T, open(f"timings-v{N}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 # mix : impact sur le chiffre de l'accroche, fin du compteur 360 000, logo ; -14 LUFS
 W = T["words"]; DUR = T["voice_end"] + 1.5
-num = next((w for w in W if w["s"] >= 19 and w["w"][:1].isdigit()), next(w for w in W if w["s"] >= 19))
+IMP = {7: "chiffres"}   # mot qui porte l'impact quand l'accroche n'a pas de chiffre
+num = next((w for w in W if w["s"] >= 19 and (w["w"].startswith(IMP[N]) if N in IMP else w["w"][:1].isdigit())), next(w for w in W if w["s"] >= 19))
 t_imp = max(0.0, num["start"] - 0.12)
 t_360 = next(w for w in W if w["s"] == 12 and w["w"].startswith("360"))["start"] + 1.13
 t_logo = min(w["start"] for w in W if w["s"] == 18) - 0.22
