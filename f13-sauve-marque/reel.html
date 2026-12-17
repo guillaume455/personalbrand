@@ -9,7 +9,7 @@
  * barre de progression, graphiques et jauge dessinés en code. Charte : #0A0A0A, crème #F8F6F3, bronze #8B7355, Fujecka.
  * Safe zone Instagram : rien d'important dans les 250 px du haut, les 420 px du bas, les 120 px de droite. Minutage : timings.json.
  */
-const W = 1080, H = 1920, END_HOLD = 3.0;
+const W = 1080, H = 1920, END_HOLD = 2.2;
 const C = { bg: '#0A0A0A', cream: '#F8F6F3', bronze: '#8B7355', bronzeL: '#B39674', bronzeD: '#5E4D39', ink: '#0A0A0A',
   muted: 'rgba(248,246,243,0.55)', panel: '#15130F', panel2: '#1E1B17', line: '#2C2823', red: '#8B7355' };
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
@@ -229,8 +229,9 @@ function pret(t) { bgBase(t); flag(t); tag('PRÊT GARANTI', t, at(18, /^prêt/i,
   tag("PAR L'ÉTAT", t, at(18, /État/i, 1), 840, 120, C.bronzeL, { shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.6)' });
   chip('AMÉRICAIN', W / 2, 950, t, at(18, /^américain/i, -1), { size: 46, bg: C.ink, color: C.cream });
   stamp('1,5 MILLIARD $', W / 2, 1150, t, at(18, /^américain/i, -1) + 0.25, { size: 92, color: C.cream, rot: -0.06, fill: 'rgba(10,10,10,.7)' }); }
-function an1984(t) { bgBase(t); const a = A(19); dateDrop('1984', t, at(19, /^1984/i, 2) - 0.2, 640, 280);
-  pic('caravan-84', 60, 720 + (1 - eOut(prog(t, a + 0.15, 0.4))) * 900, 960, 560, { fy: 0.62, z: 1.02 + 0.05 * prog(t, a, 3) }); }
+function an1984(t) { bgBase(t); const a = A(19), tn = subAt(19, /^nouveau/i); dateDrop('1984', t, at(19, /^1984/i, 2) - 0.2, 640, 280);
+  pic('caravan-84', 60, 720 + (1 - eOut(prog(t, a + 0.15, 0.4))) * 900, 960, 560, { fy: 0.62, z: (t < tn ? 1.02 : 1.14) + 0.05 * prog(t, a, 3) });
+  chip('UN NOUVEAU TYPE DE VOITURE', W / 2, 1200, t, tn + 0.05, { size: 44, bg: C.ink, color: C.cream }); }
 function monospace(t) { bgBase(t); const a = A(20); pic('caravan-84-porte', 60, 430, 960, 700, { z: 1.0 + 0.04 * prog(t, a, 2), fy: 0.6 });
   const p = eOut(prog(t, a + 0.15, 0.5)); if (p > 0) { ls(C.bronzeL, 9); ctx.beginPath(); ctx.moveTo(560, 950); ctx.lineTo(560 + 150 * p, 950); ctx.stroke(); ctx.beginPath(); ctx.moveTo(560, 950); ctx.lineTo(560, 950 - 270 * p); ctx.stroke(); }
   chip('PORTE LATÉRALE', 300, 500, t, a + 0.4, { size: 36, bg: C.ink, color: C.cream });
@@ -243,8 +244,11 @@ function dernier(t) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); const a 
   tag("PERSONNE NE S'EN DOUTE", t, at(22, /^personne/i, -4), 1040, 66, C.bronzeL, { shadow: SH }); }
 
 // ---------- 23 à 29 : BMW ----------
-function archiveBg(t, s, dark = 0.55) { fullPic(t, s, 'bmw1500-musee', { filter: BW + ' sepia(0.25)', dark }); vignette(0.75); grain(t, 0.16); }
-function an1959(t) { archiveBg(t, 24); dateDrop('1959', t, A(24) + 0.05, 820); tag('RACHETÉE PAR…', t, at(24, /^rachetée/i, -2), 1080, 110, C.cream, { shadow: SH }); }
+function archiveBg(t, s, dark = 0.55, name = 'bmw1500-musee') { fullPic(t, s, name, { filter: BW + ' sepia(0.25)', dark }); vignette(0.75); grain(t, 0.16); }
+function an1959(t) { const td = subAt(24, /^deux/i);
+  if (t < td) { archiveBg(t, 24); dateDrop('1959', t, A(24) + 0.05, 820); return; }
+  archiveBg(t, 24, 0.6, 'bmw1500-plaque'); text('1959', W / 2, 640, 120, { color: C.bronzeL, shadow: SH });
+  tag('À DEUX DOIGTS', t, td + 0.02, 900, 110, C.cream, { shadow: SH }); tag("D'ÊTRE RACHETÉE PAR…", t, at(24, /^rachetée/i, -2), 1060, 84, C.bronzeL, { shadow: SH }); }
 function mercedes(t) { archiveBg(t, 25, 0.75); const t0 = at(25, /^mercedes/i, 0) + 0.04, q = popIn(t, t0, 0.25); ctx.save(); ctx.globalAlpha = q.a;
   scaled(W / 2, 900, q.k * 1.05, () => text('MERCEDES', W / 2, 990, 210, { color: C.bronzeL, shadow: SH, stroke: 9, strokeColor: 'rgba(0,0,0,.6)' })); ctx.restore(); }
 const GAUGE = { x: 140, y: 880, w: 800, h: 96 };
@@ -304,6 +308,9 @@ function subtitles(t) {
 // ---------- image ----------
 const KW = [[1, /^disparu/i], [2, /^ennemi/i], [6, /^205/i], [7, /^millions/i], [8, /^sauvé/i], [10, /effondrent/i], [12, /^faillite/i], [12, /^rachat/i], [14, /^boxster/i],
   [15, /^repart/i], [17, /^faillite/i], [18, /^américain/i], [20, /^monospace/i], [21, /^total/i], [25, /^mercedes/i], [27, /^bloquent/i], [28, /^1500/i], [29, /^sauvée/i], [30, /^changer/i], [31, /^abonne/i]];
+const SUB = [[2, /^pire/i], [6, /^citadine/i], [10, /^ventes/i], [19, /^nouveau/i], [24, /^deux/i]];
+function subAt(s, re) { const w = wf(s, re); return w ? w.start - 0.06 : 1e9; }
+let SC = null; const SUBCUTS = () => SC || (SC = SUB.map(([s, re]) => subAt(s, re)));
 let KC = null; const KICKS = () => KC || (KC = KW.map(([s, re]) => (wf(s, re) || wd(s, -1)).start));
 const CHAP = { 4: [1, 'PEUGEOT', '205-rouge'], 9: [2, 'PORSCHE', 'boxster-gris'], 16: [3, 'CHRYSLER', 'caravan-84'], 23: [4, 'BMW', 'bmw1500-musee'] };
 function scene(t, s) { if (CHAP[s]) return chapter(t, s, ...CHAP[s]);
@@ -312,12 +319,13 @@ function scene(t, s) { if (CHAP[s]) return chapter(t, s, ...CHAP[s]);
 async function renderAt(t) {
   if (!T) return; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
   const s = sceneAt(t), a = A(s), black = s === 22 || (s === 21 && t >= S1(21) + 0.15);
-  const punch = s !== 0 && !black ? 0.08 * (1 - eOut(prog(t, a, 0.28))) : 0; let kick = 0;
+  const sc = SUBCUTS().filter((x) => x <= t && x > a).pop(), a2 = sc || a;
+  const punch = s !== 0 && !black ? 0.08 * (1 - eOut(prog(t, a2, 0.28))) : 0; let kick = 0;
   for (const tk of KICKS()) { const d = t - tk; if (d >= 0 && d < 0.35) kick = Math.max(kick, 0.04 * Math.sin(Math.PI * d / 0.35)); }
   const [sx, sy] = s === 25 ? shakeAt(t, at(25, /^mercedes/i, 0), 0.5, 18) : s === 12 ? shakeAt(t, at(12, /^rachat/i, -1), 0.3, 10) : [0, 0];
   const z = 1 + punch + kick; ctx.save(); ctx.translate(W / 2 + sx, H / 2 + sy); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
   scene(t, s); ctx.restore();
-  if (s > 0 && !black) { const p = prog(t, a, 0.1); if (p < 1) { ctx.fillStyle = `rgba(248,246,243,${(CHAP[s] ? 0.4 : 0.14) * (1 - p)})`; ctx.fillRect(0, 0, W, H); } }
+  if (s > 0 && !black) { const p = prog(t, a2, 0.1); if (p < 1) { ctx.fillStyle = `rgba(248,246,243,${(CHAP[s] ? 0.4 : 0.14) * (1 - p)})`; ctx.fillRect(0, 0, W, H); } }
   if (CHAP[s]) { const p = prog(t, a, 0.28); if (p < 1) { ctx.fillStyle = C.bronze; ctx.fillRect(0, H * eIO(p) - 36, W, 36); } }
   counter(t, s); progressBar(t, s); subtitles(t); grain(t, 0.07);
 }

@@ -5,7 +5,7 @@ qui reprend sur BMW et monte sur l'abonnement, puis bruitages calés sur les mot
 Musique (licence Envato, hors dépôt) : assets/music/tendu.mp3 (banque/musiques/running-night.mp3).
 Bruitages : ../.claude/skills/media-use/audio/assets/sfx/."""
 import re, os, json, subprocess
-T = json.load(open("timings.json", encoding="utf-8")); WORDS = T["words"]; VEND = T["voice_end"]; DUR = VEND + 3.0   # END_HOLD de reel.html
+T = json.load(open("timings.json", encoding="utf-8")); WORDS = T["words"]; VEND = T["voice_end"]; DUR = VEND + 2.2   # END_HOLD de reel.html
 S0 = lambda s: next(w for w in WORDS if w["s"] == s)["start"]
 S1 = lambda s: [w for w in WORDS if w["s"] == s][-1]["end"]
 A = lambda s: S0(s) - 0.12

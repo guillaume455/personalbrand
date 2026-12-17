@@ -4,7 +4,7 @@
 import json, re
 lines = [l.strip() for l in open("script.txt", encoding="utf-8") if l.strip()]
 TARGET = 52.0
-EXTRA = {3: 0.3, 8: 0.35, 15: 0.35, 21: 0.6, 22: 0.4, 29: 0.3, 30: 0.3}   # respirations ; 21 : silence 0,5 s avant « Et le dernier » (musique coupée)
+EXTRA = {3: 0.3, 8: 0.35, 15: 0.35, 21: 0.65, 22: 0.4, 29: 0.3, 30: 0.3}   # respirations ; 21 : silence 0,5 s avant « Et le dernier » (musique coupée)
 words, t = [], 0.15
 for s, line in enumerate(lines):
     toks = line.replace(" ?", " ?").replace(" :", " :").split(" ")

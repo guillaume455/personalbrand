@@ -11,8 +11,8 @@ import difflib, json, re, subprocess, sys
 import numpy as np
 
 SRC, OUT = "assets/audio/voix.mp3", "assets/audio/voix-montage.wav"
-SPEED, GAP = 1.15, 0.30                          # GAP en secondes de voix brute
-EXTRA = {3: 0.3, 8: 0.35, 15: 0.35, 21: 0.6, 22: 0.4, 29: 0.3, 30: 0.3}   # respirations ; 21 : silence 0,5 s avant « Et le dernier » (musique coupée)
+SPEED, GAP = 1.15, 0.18                          # GAP en secondes de voix brute
+EXTRA = {3: 0.3, 8: 0.35, 15: 0.35, 21: 0.65, 22: 0.4, 29: 0.3, 30: 0.3}   # respirations ; 21 : silence 0,5 s avant « Et le dernier » (musique coupée)
 
 lines = [l.strip() for l in open("script.txt", encoding="utf-8") if l.strip()]
 script = []
@@ -53,6 +53,22 @@ for tag, i1, i2, j1, j2 in sm.get_opcodes():
     elif j2 > j1:  # remplacement : on répartit l'intervalle Whisper sur les mots du script
         t0, t1 = hyp[j1]["start"], hyp[j2 - 1]["end"]; n = i2 - i1
         for k in range(n): script[i1 + k].update(start=t0 + (t1 - t0) * k / max(n, 1), end=t0 + (t1 - t0) * (k + 1) / max(n, 1))
+# 2 bis. Mots sautés par Whisper (ex. « Numéro 2. Porsche. ») : on retranscrit seulement le trou entre les voisins trouvés
+k = 0
+while k < len(script):
+    if "start" in script[k]: k += 1; continue
+    k2 = k
+    while k2 < len(script) and "start" not in script[k2]: k2 += 1
+    a0 = script[k - 1]["end"] if k else 0.0; a1 = script[k2]["start"] if k2 < len(script) else len(audio) / SR
+    segs, _ = model.transcribe(audio[int(a0 * SR):int(a1 * SR)], language="fr", word_timestamps=True, condition_on_previous_text=False)
+    loc = [{"w": x.word.strip(), "start": x.start + a0, "end": min(x.end + a0, a1)} for sg in segs for x in sg.words if x.word.strip()]
+    sub = difflib.SequenceMatcher(None, [norm(w["w"]) for w in script[k:k2]], [norm(x["w"]) for x in loc], autojunk=False)
+    for tag, i1, i2, j1, j2 in sub.get_opcodes():
+        if j2 > j1 and tag in ("equal", "replace"):
+            t0, t1, n = loc[j1]["start"], loc[j2 - 1]["end"], i2 - i1
+            for q in range(n): script[k + i1 + q].update(start=t0 + (t1 - t0) * q / n, end=t0 + (t1 - t0) * (q + 1) / n)
+    print("  retranscrit", [w["w"] for w in script[k:k2]], "->", [x["w"] for x in loc])
+    k = k2
 miss = [w["w"] for w in script if "start" not in w]
 for k, w in enumerate(script):  # mots sans équivalent : interpolés entre voisins
     if "start" not in w:
@@ -86,4 +102,4 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-filter_complex", g, 
 words = [{**w, "start": round(mapt(w["start"]) / SPEED, 3), "end": round(mapt(w["end"]) / SPEED, 3)} for w in script]
 vend = round(sum(b - a for a, b in keep) / SPEED, 3)
 json.dump({"voice_end": vend, "estimated": False, "lines": lines, "words": words}, open("timings.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print(f"{len(keep)} morceaux, voix montée {vend:.2f} s, vidéo {vend + 3:.2f} s")
+print(f"{len(keep)} morceaux, voix montée {vend:.2f} s, vidéo {vend + 2.2:.2f} s")
