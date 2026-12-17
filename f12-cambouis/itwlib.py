@@ -18,8 +18,8 @@ def lufs(path, extra=()):
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
 
 def splice(voice, out, info):
-    """Coupe la voix montée à info['at'] et y insère l'extrait (niveau aligné sur la voix)."""
-    gain = lufs(voice) - lufs(info["src"], ("-ss", str(info["a0"]), "-t", str(info["a1"] - info["a0"])))
+    """Coupe la voix montée à info['at'] et y insère l'extrait (niveau aligné sur la voix, -1.5 dB : sa prise est plus dense)."""
+    gain = -1.5 + lufs(voice) - lufs(info["src"], ("-ss", str(info["a0"]), "-t", str(info["a1"] - info["a0"])))
     D = info["a1"] - info["a0"]; P = info["at"]
     g = (f"[0]atrim=0:{P:.3f},asetpts=PTS-STARTPTS[a];[0]atrim={P:.3f},asetpts=PTS-STARTPTS[c];"
          f"[1]atrim={info['a0']:.3f}:{info['a1']:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=mono,volume={gain:.2f}dB,"
