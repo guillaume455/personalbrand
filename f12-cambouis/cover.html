@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0A0A0A}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Couverture « cambouis » : mécanicien sous une voiture (banque FORGE, clip dessous), titre dans le carré central, cartes 1 2 3 ?.
+const W = 1080, H = 1920, ctx = document.getElementById('c').getContext('2d');
+const C = { bg: '#0A0A0A', cream: '#F8F6F3', bronze: '#8B7355', bronzeL: '#B39674', ink: '#0A0A0A' };
+const head = new Image(); head.src = 'assets/logo/forge-entete-fond-sombre.svg';
+const bg = new Image(); bg.src = 'assets/bg/s00/0030.jpg';
+const f = new FontFace('Fujecka', 'url(assets/fonts/FUJECKA-ExtraBold.ttf)', { weight: '800' });
+const load = (i) => new Promise((r) => { i.onload = r; i.onerror = r; });
+window.ready = Promise.all([f.load().then((x) => document.fonts.add(x)), load(head), load(bg)]).then(draw);
+function txt(s, y, size, col, o = {}) { ctx.font = `800 ${size}px Fujecka`; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+  ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 34; ctx.lineWidth = o.stroke || 0; ctx.strokeStyle = 'rgba(0,0,0,.6)'; if (o.stroke) ctx.strokeText(s, W / 2, y); ctx.fillStyle = col; ctx.fillText(s, W / 2, y); ctx.shadowBlur = 0; }
+function draw() {
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); if (bg.width) ctx.drawImage(bg, -60, -100, W + 120, H + 200);
+  ctx.fillStyle = 'rgba(10,10,10,.42)'; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createLinearGradient(0, 1250, 0, H); g.addColorStop(0, 'rgba(10,10,10,0)'); g.addColorStop(1, 'rgba(10,10,10,.9)'); ctx.fillStyle = g; ctx.fillRect(0, 1250, W, H - 1250);
+  txt("AVANT D'ÊTRE", 620, 130, C.cream, { stroke: 7 }); txt('RICHES', 790, 210, C.cream, { stroke: 8 });
+  txt('LES MAINS DANS', 930, 100, C.cream, { stroke: 6 }); txt('LE CAMBOUIS', 1100, 170, C.bronzeL, { stroke: 8 });
+  for (let k = 0; k < 4; k++) { const x = 255 + k * 150, y = 1270, last = k === 3; ctx.fillStyle = last ? C.bronze : 'rgba(16,14,12,.85)'; ctx.beginPath(); ctx.roundRect(x - 60, y - 85, 120, 170, 14); ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = last ? C.cream : 'rgba(248,246,243,.35)'; ctx.stroke(); ctx.font = '800 100px Fujecka'; ctx.textAlign = 'center'; ctx.fillStyle = last ? C.ink : C.cream; ctx.fillText(last ? '?' : String(k + 1), x, y + 36); }
+  if (head.width) { ctx.globalAlpha = 0.85; ctx.drawImage(head, W / 2 - 90, 190, 180, 180 * 820 / 3774); }
+}
+</script></body></html>

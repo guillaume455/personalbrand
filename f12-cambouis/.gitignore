@@ -1,0 +1,8 @@
+# médias régénérables ou sous licence : jamais dans le dépôt public
+assets/audio/
+assets/music/
+assets/sfx/
+renders/
+captures/
+node_modules
+assets/bg/

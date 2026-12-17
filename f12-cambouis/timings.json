@@ -1,0 +1,1066 @@
+{
+ "voice_end": 45.0,
+ "estimated": true,
+ "lines": [
+  "Avant d'être riches, ils mettaient les mains dans le cambouis.",
+  "Le quatrième va te surprendre.",
+  "Reste jusqu'au bout.",
+  "Numéro un. Soichiro Honda.",
+  "Quinze ans, apprenti mécanicien dans un garage à Tokyo.",
+  "Avant de fabriquer des voitures, il les réparait.",
+  "Numéro deux. Ferruccio Lamborghini.",
+  "Après la guerre, il transforme des surplus militaires en tracteurs.",
+  "Il devient riche, s'achète une Ferrari, trouve l'embrayage nul.",
+  "Enzo l'aurait envoyé balader.",
+  "Résultat : il crée sa propre marque.",
+  "Numéro trois. Anthony Bourbon.",
+  "Étudiant, sans un rond.",
+  "Pour s'en sortir, il achète et revend des voitures.",
+  "Quelques années plus tard, il lance Feed.",
+  "Et le dernier, personne ne s'y attend.",
+  "Numéro quatre. Tommy Hilfiger.",
+  "Oui, la marque de vêtements.",
+  "Pas de cambouis pour lui : sa première boutique, c'était le coffre de sa Coccinelle.",
+  "Il y vendait des jeans.",
+  "La voiture n'est pas toujours la destination.",
+  "Mais pour beaucoup, ça a été le point de départ."
+ ],
+ "words": [
+  {
+   "w": "Avant",
+   "s": 0,
+   "i": 0,
+   "start": 0.102,
+   "end": 0.345
+  },
+  {
+   "w": "d'être",
+   "s": 0,
+   "i": 1,
+   "start": 0.345,
+   "end": 0.589
+  },
+  {
+   "w": "riches,",
+   "s": 0,
+   "i": 2,
+   "start": 0.589,
+   "end": 0.875
+  },
+  {
+   "w": "ils",
+   "s": 0,
+   "i": 3,
+   "start": 0.956,
+   "end": 1.116
+  },
+  {
+   "w": "mettaient",
+   "s": 0,
+   "i": 4,
+   "start": 1.116,
+   "end": 1.528
+  },
+  {
+   "w": "les",
+   "s": 0,
+   "i": 5,
+   "start": 1.528,
+   "end": 1.688
+  },
+  {
+   "w": "mains",
+   "s": 0,
+   "i": 6,
+   "start": 1.688,
+   "end": 1.932
+  },
+  {
+   "w": "dans",
+   "s": 0,
+   "i": 7,
+   "start": 1.932,
+   "end": 2.134
+  },
+  {
+   "w": "le",
+   "s": 0,
+   "i": 8,
+   "start": 2.134,
+   "end": 2.251
+  },
+  {
+   "w": "cambouis.",
+   "s": 0,
+   "i": 9,
+   "start": 2.251,
+   "end": 2.621
+  },
+  {
+   "w": "Le",
+   "s": 1,
+   "i": 0,
+   "start": 2.973,
+   "end": 3.091
+  },
+  {
+   "w": "quatrième",
+   "s": 1,
+   "i": 1,
+   "start": 3.091,
+   "end": 3.503
+  },
+  {
+   "w": "va",
+   "s": 1,
+   "i": 2,
+   "start": 3.503,
+   "end": 3.621
+  },
+  {
+   "w": "te",
+   "s": 1,
+   "i": 3,
+   "start": 3.621,
+   "end": 3.739
+  },
+  {
+   "w": "surprendre.",
+   "s": 1,
+   "i": 4,
+   "start": 3.739,
+   "end": 4.193
+  },
+  {
+   "w": "Reste",
+   "s": 2,
+   "i": 0,
+   "start": 4.409,
+   "end": 4.653
+  },
+  {
+   "w": "jusqu'au",
+   "s": 2,
+   "i": 1,
+   "start": 4.653,
+   "end": 4.981
+  },
+  {
+   "w": "bout.",
+   "s": 2,
+   "i": 2,
+   "start": 4.981,
+   "end": 5.183
+  },
+  {
+   "w": "Numéro",
+   "s": 3,
+   "i": 0,
+   "start": 5.738,
+   "end": 6.024
+  },
+  {
+   "w": "un.",
+   "s": 3,
+   "i": 1,
+   "start": 6.024,
+   "end": 6.142
+  },
+  {
+   "w": "Soichiro",
+   "s": 3,
+   "i": 2,
+   "start": 6.359,
+   "end": 6.728
+  },
+  {
+   "w": "Honda.",
+   "s": 3,
+   "i": 3,
+   "start": 6.728,
+   "end": 6.972
+  },
+  {
+   "w": "Quinze",
+   "s": 4,
+   "i": 0,
+   "start": 7.189,
+   "end": 7.475
+  },
+  {
+   "w": "ans,",
+   "s": 4,
+   "i": 1,
+   "start": 7.475,
+   "end": 7.635
+  },
+  {
+   "w": "apprenti",
+   "s": 4,
+   "i": 2,
+   "start": 7.716,
+   "end": 8.086
+  },
+  {
+   "w": "mécanicien",
+   "s": 4,
+   "i": 3,
+   "start": 8.086,
+   "end": 8.539
+  },
+  {
+   "w": "dans",
+   "s": 4,
+   "i": 4,
+   "start": 8.539,
+   "end": 8.741
+  },
+  {
+   "w": "un",
+   "s": 4,
+   "i": 5,
+   "start": 8.741,
+   "end": 8.859
+  },
+  {
+   "w": "garage",
+   "s": 4,
+   "i": 6,
+   "start": 8.859,
+   "end": 9.145
+  },
+  {
+   "w": "à",
+   "s": 4,
+   "i": 7,
+   "start": 9.145,
+   "end": 9.221
+  },
+  {
+   "w": "Tokyo.",
+   "s": 4,
+   "i": 8,
+   "start": 9.221,
+   "end": 9.465
+  },
+  {
+   "w": "Avant",
+   "s": 5,
+   "i": 0,
+   "start": 9.681,
+   "end": 9.925
+  },
+  {
+   "w": "de",
+   "s": 5,
+   "i": 1,
+   "start": 9.925,
+   "end": 10.043
+  },
+  {
+   "w": "fabriquer",
+   "s": 5,
+   "i": 2,
+   "start": 10.043,
+   "end": 10.455
+  },
+  {
+   "w": "des",
+   "s": 5,
+   "i": 3,
+   "start": 10.455,
+   "end": 10.615
+  },
+  {
+   "w": "voitures,",
+   "s": 5,
+   "i": 4,
+   "start": 10.615,
+   "end": 10.984
+  },
+  {
+   "w": "il",
+   "s": 5,
+   "i": 5,
+   "start": 11.066,
+   "end": 11.184
+  },
+  {
+   "w": "les",
+   "s": 5,
+   "i": 6,
+   "start": 11.184,
+   "end": 11.343
+  },
+  {
+   "w": "réparait.",
+   "s": 5,
+   "i": 7,
+   "start": 11.343,
+   "end": 11.713
+  },
+  {
+   "w": "Numéro",
+   "s": 6,
+   "i": 0,
+   "start": 12.235,
+   "end": 12.521
+  },
+  {
+   "w": "deux.",
+   "s": 6,
+   "i": 1,
+   "start": 12.521,
+   "end": 12.722
+  },
+  {
+   "w": "Ferruccio",
+   "s": 6,
+   "i": 2,
+   "start": 12.939,
+   "end": 13.351
+  },
+  {
+   "w": "Lamborghini.",
+   "s": 6,
+   "i": 3,
+   "start": 13.351,
+   "end": 13.847
+  },
+  {
+   "w": "Après",
+   "s": 7,
+   "i": 0,
+   "start": 14.064,
+   "end": 14.307
+  },
+  {
+   "w": "la",
+   "s": 7,
+   "i": 1,
+   "start": 14.307,
+   "end": 14.425
+  },
+  {
+   "w": "guerre,",
+   "s": 7,
+   "i": 2,
+   "start": 14.425,
+   "end": 14.711
+  },
+  {
+   "w": "il",
+   "s": 7,
+   "i": 3,
+   "start": 14.792,
+   "end": 14.91
+  },
+  {
+   "w": "transforme",
+   "s": 7,
+   "i": 4,
+   "start": 14.91,
+   "end": 15.364
+  },
+  {
+   "w": "des",
+   "s": 7,
+   "i": 5,
+   "start": 15.364,
+   "end": 15.524
+  },
+  {
+   "w": "surplus",
+   "s": 7,
+   "i": 6,
+   "start": 15.524,
+   "end": 15.852
+  },
+  {
+   "w": "militaires",
+   "s": 7,
+   "i": 7,
+   "start": 15.852,
+   "end": 16.305
+  },
+  {
+   "w": "en",
+   "s": 7,
+   "i": 8,
+   "start": 16.305,
+   "end": 16.423
+  },
+  {
+   "w": "tracteurs.",
+   "s": 7,
+   "i": 9,
+   "start": 16.423,
+   "end": 16.835
+  },
+  {
+   "w": "Il",
+   "s": 8,
+   "i": 0,
+   "start": 17.052,
+   "end": 17.17
+  },
+  {
+   "w": "devient",
+   "s": 8,
+   "i": 1,
+   "start": 17.17,
+   "end": 17.497
+  },
+  {
+   "w": "riche,",
+   "s": 8,
+   "i": 2,
+   "start": 17.497,
+   "end": 17.741
+  },
+  {
+   "w": "s'achète",
+   "s": 8,
+   "i": 3,
+   "start": 17.823,
+   "end": 18.15
+  },
+  {
+   "w": "une",
+   "s": 8,
+   "i": 4,
+   "start": 18.15,
+   "end": 18.31
+  },
+  {
+   "w": "Ferrari,",
+   "s": 8,
+   "i": 5,
+   "start": 18.31,
+   "end": 18.638
+  },
+  {
+   "w": "trouve",
+   "s": 8,
+   "i": 6,
+   "start": 18.719,
+   "end": 19.005
+  },
+  {
+   "w": "l'embrayage",
+   "s": 8,
+   "i": 7,
+   "start": 19.005,
+   "end": 19.459
+  },
+  {
+   "w": "nul.",
+   "s": 8,
+   "i": 8,
+   "start": 19.459,
+   "end": 19.619
+  },
+  {
+   "w": "Enzo",
+   "s": 9,
+   "i": 0,
+   "start": 19.835,
+   "end": 20.037
+  },
+  {
+   "w": "l'aurait",
+   "s": 9,
+   "i": 1,
+   "start": 20.037,
+   "end": 20.365
+  },
+  {
+   "w": "envoyé",
+   "s": 9,
+   "i": 2,
+   "start": 20.365,
+   "end": 20.651
+  },
+  {
+   "w": "balader.",
+   "s": 9,
+   "i": 3,
+   "start": 20.651,
+   "end": 20.979
+  },
+  {
+   "w": "Résultat :",
+   "s": 10,
+   "i": 0,
+   "start": 21.196,
+   "end": 21.565
+  },
+  {
+   "w": "il",
+   "s": 10,
+   "i": 1,
+   "start": 21.714,
+   "end": 21.832
+  },
+  {
+   "w": "crée",
+   "s": 10,
+   "i": 2,
+   "start": 21.832,
+   "end": 22.034
+  },
+  {
+   "w": "sa",
+   "s": 10,
+   "i": 3,
+   "start": 22.034,
+   "end": 22.152
+  },
+  {
+   "w": "propre",
+   "s": 10,
+   "i": 4,
+   "start": 22.152,
+   "end": 22.438
+  },
+  {
+   "w": "marque.",
+   "s": 10,
+   "i": 5,
+   "start": 22.438,
+   "end": 22.724
+  },
+  {
+   "w": "Numéro",
+   "s": 11,
+   "i": 0,
+   "start": 23.245,
+   "end": 23.531
+  },
+  {
+   "w": "trois.",
+   "s": 11,
+   "i": 1,
+   "start": 23.531,
+   "end": 23.775
+  },
+  {
+   "w": "Anthony",
+   "s": 11,
+   "i": 2,
+   "start": 23.991,
+   "end": 24.319
+  },
+  {
+   "w": "Bourbon.",
+   "s": 11,
+   "i": 3,
+   "start": 24.319,
+   "end": 24.647
+  },
+  {
+   "w": "Étudiant,",
+   "s": 12,
+   "i": 0,
+   "start": 24.864,
+   "end": 25.234
+  },
+  {
+   "w": "sans",
+   "s": 12,
+   "i": 1,
+   "start": 25.315,
+   "end": 25.517
+  },
+  {
+   "w": "un",
+   "s": 12,
+   "i": 2,
+   "start": 25.517,
+   "end": 25.635
+  },
+  {
+   "w": "rond.",
+   "s": 12,
+   "i": 3,
+   "start": 25.635,
+   "end": 25.836
+  },
+  {
+   "w": "Pour",
+   "s": 13,
+   "i": 0,
+   "start": 26.053,
+   "end": 26.255
+  },
+  {
+   "w": "s'en",
+   "s": 13,
+   "i": 1,
+   "start": 26.255,
+   "end": 26.415
+  },
+  {
+   "w": "sortir,",
+   "s": 13,
+   "i": 2,
+   "start": 26.415,
+   "end": 26.701
+  },
+  {
+   "w": "il",
+   "s": 13,
+   "i": 3,
+   "start": 26.782,
+   "end": 26.9
+  },
+  {
+   "w": "achète",
+   "s": 13,
+   "i": 4,
+   "start": 26.9,
+   "end": 27.186
+  },
+  {
+   "w": "et",
+   "s": 13,
+   "i": 5,
+   "start": 27.186,
+   "end": 27.303
+  },
+  {
+   "w": "revend",
+   "s": 13,
+   "i": 6,
+   "start": 27.303,
+   "end": 27.589
+  },
+  {
+   "w": "des",
+   "s": 13,
+   "i": 7,
+   "start": 27.589,
+   "end": 27.749
+  },
+  {
+   "w": "voitures.",
+   "s": 13,
+   "i": 8,
+   "start": 27.749,
+   "end": 28.119
+  },
+  {
+   "w": "Quelques",
+   "s": 14,
+   "i": 0,
+   "start": 28.336,
+   "end": 28.705
+  },
+  {
+   "w": "années",
+   "s": 14,
+   "i": 1,
+   "start": 28.705,
+   "end": 28.991
+  },
+  {
+   "w": "plus",
+   "s": 14,
+   "i": 2,
+   "start": 28.991,
+   "end": 29.193
+  },
+  {
+   "w": "tard,",
+   "s": 14,
+   "i": 3,
+   "start": 29.193,
+   "end": 29.395
+  },
+  {
+   "w": "il",
+   "s": 14,
+   "i": 4,
+   "start": 29.476,
+   "end": 29.594
+  },
+  {
+   "w": "lance",
+   "s": 14,
+   "i": 5,
+   "start": 29.594,
+   "end": 29.838
+  },
+  {
+   "w": "Feed.",
+   "s": 14,
+   "i": 6,
+   "start": 29.838,
+   "end": 30.04
+  },
+  {
+   "w": "Et",
+   "s": 15,
+   "i": 0,
+   "start": 30.561,
+   "end": 30.679
+  },
+  {
+   "w": "le",
+   "s": 15,
+   "i": 1,
+   "start": 30.679,
+   "end": 30.797
+  },
+  {
+   "w": "dernier,",
+   "s": 15,
+   "i": 2,
+   "start": 30.797,
+   "end": 31.125
+  },
+  {
+   "w": "personne",
+   "s": 15,
+   "i": 3,
+   "start": 31.206,
+   "end": 31.576
+  },
+  {
+   "w": "ne",
+   "s": 15,
+   "i": 4,
+   "start": 31.576,
+   "end": 31.694
+  },
+  {
+   "w": "s'y",
+   "s": 15,
+   "i": 5,
+   "start": 31.694,
+   "end": 31.812
+  },
+  {
+   "w": "attend.",
+   "s": 15,
+   "i": 6,
+   "start": 31.812,
+   "end": 32.097
+  },
+  {
+   "w": "Numéro",
+   "s": 16,
+   "i": 0,
+   "start": 32.687,
+   "end": 32.972
+  },
+  {
+   "w": "quatre.",
+   "s": 16,
+   "i": 1,
+   "start": 32.972,
+   "end": 33.258
+  },
+  {
+   "w": "Tommy",
+   "s": 16,
+   "i": 2,
+   "start": 33.475,
+   "end": 33.719
+  },
+  {
+   "w": "Hilfiger.",
+   "s": 16,
+   "i": 3,
+   "start": 33.719,
+   "end": 34.089
+  },
+  {
+   "w": "Oui,",
+   "s": 17,
+   "i": 0,
+   "start": 34.305,
+   "end": 34.465
+  },
+  {
+   "w": "la",
+   "s": 17,
+   "i": 1,
+   "start": 34.547,
+   "end": 34.664
+  },
+  {
+   "w": "marque",
+   "s": 17,
+   "i": 2,
+   "start": 34.664,
+   "end": 34.95
+  },
+  {
+   "w": "de",
+   "s": 17,
+   "i": 3,
+   "start": 34.95,
+   "end": 35.068
+  },
+  {
+   "w": "vêtements.",
+   "s": 17,
+   "i": 4,
+   "start": 35.068,
+   "end": 35.48
+  },
+  {
+   "w": "Pas",
+   "s": 18,
+   "i": 0,
+   "start": 35.697,
+   "end": 35.856
+  },
+  {
+   "w": "de",
+   "s": 18,
+   "i": 1,
+   "start": 35.856,
+   "end": 35.974
+  },
+  {
+   "w": "cambouis",
+   "s": 18,
+   "i": 2,
+   "start": 35.974,
+   "end": 36.344
+  },
+  {
+   "w": "pour",
+   "s": 18,
+   "i": 3,
+   "start": 36.344,
+   "end": 36.546
+  },
+  {
+   "w": "lui :",
+   "s": 18,
+   "i": 4,
+   "start": 36.546,
+   "end": 36.706
+  },
+  {
+   "w": "sa",
+   "s": 18,
+   "i": 5,
+   "start": 36.855,
+   "end": 36.973
+  },
+  {
+   "w": "première",
+   "s": 18,
+   "i": 6,
+   "start": 36.973,
+   "end": 37.342
+  },
+  {
+   "w": "boutique,",
+   "s": 18,
+   "i": 7,
+   "start": 37.342,
+   "end": 37.712
+  },
+  {
+   "w": "c'était",
+   "s": 18,
+   "i": 8,
+   "start": 37.793,
+   "end": 38.079
+  },
+  {
+   "w": "le",
+   "s": 18,
+   "i": 9,
+   "start": 38.079,
+   "end": 38.197
+  },
+  {
+   "w": "coffre",
+   "s": 18,
+   "i": 10,
+   "start": 38.197,
+   "end": 38.483
+  },
+  {
+   "w": "de",
+   "s": 18,
+   "i": 11,
+   "start": 38.483,
+   "end": 38.601
+  },
+  {
+   "w": "sa",
+   "s": 18,
+   "i": 12,
+   "start": 38.601,
+   "end": 38.719
+  },
+  {
+   "w": "Coccinelle.",
+   "s": 18,
+   "i": 13,
+   "start": 38.719,
+   "end": 39.172
+  },
+  {
+   "w": "Il",
+   "s": 19,
+   "i": 0,
+   "start": 39.389,
+   "end": 39.507
+  },
+  {
+   "w": "y",
+   "s": 19,
+   "i": 1,
+   "start": 39.507,
+   "end": 39.583
+  },
+  {
+   "w": "vendait",
+   "s": 19,
+   "i": 2,
+   "start": 39.583,
+   "end": 39.911
+  },
+  {
+   "w": "des",
+   "s": 19,
+   "i": 3,
+   "start": 39.911,
+   "end": 40.071
+  },
+  {
+   "w": "jeans.",
+   "s": 19,
+   "i": 4,
+   "start": 40.071,
+   "end": 40.314
+  },
+  {
+   "w": "La",
+   "s": 20,
+   "i": 0,
+   "start": 40.802,
+   "end": 40.92
+  },
+  {
+   "w": "voiture",
+   "s": 20,
+   "i": 1,
+   "start": 40.92,
+   "end": 41.248
+  },
+  {
+   "w": "n'est",
+   "s": 20,
+   "i": 2,
+   "start": 41.248,
+   "end": 41.45
+  },
+  {
+   "w": "pas",
+   "s": 20,
+   "i": 3,
+   "start": 41.45,
+   "end": 41.609
+  },
+  {
+   "w": "toujours",
+   "s": 20,
+   "i": 4,
+   "start": 41.609,
+   "end": 41.979
+  },
+  {
+   "w": "la",
+   "s": 20,
+   "i": 5,
+   "start": 41.979,
+   "end": 42.097
+  },
+  {
+   "w": "destination.",
+   "s": 20,
+   "i": 6,
+   "start": 42.097,
+   "end": 42.593
+  },
+  {
+   "w": "Mais",
+   "s": 21,
+   "i": 0,
+   "start": 42.81,
+   "end": 43.011
+  },
+  {
+   "w": "pour",
+   "s": 21,
+   "i": 1,
+   "start": 43.011,
+   "end": 43.213
+  },
+  {
+   "w": "beaucoup,",
+   "s": 21,
+   "i": 2,
+   "start": 43.213,
+   "end": 43.583
+  },
+  {
+   "w": "ça",
+   "s": 21,
+   "i": 3,
+   "start": 43.664,
+   "end": 43.782
+  },
+  {
+   "w": "a",
+   "s": 21,
+   "i": 4,
+   "start": 43.782,
+   "end": 43.858
+  },
+  {
+   "w": "été",
+   "s": 21,
+   "i": 5,
+   "start": 43.858,
+   "end": 44.018
+  },
+  {
+   "w": "le",
+   "s": 21,
+   "i": 6,
+   "start": 44.018,
+   "end": 44.136
+  },
+  {
+   "w": "point",
+   "s": 21,
+   "i": 7,
+   "start": 44.136,
+   "end": 44.38
+  },
+  {
+   "w": "de",
+   "s": 21,
+   "i": 8,
+   "start": 44.38,
+   "end": 44.497
+  },
+  {
+   "w": "départ.",
+   "s": 21,
+   "i": 9,
+   "start": 44.497,
+   "end": 44.783
+  }
+ ]
+}
