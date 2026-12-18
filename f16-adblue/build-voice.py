@@ -13,10 +13,10 @@ import numpy as np
 import os
 SRC = os.environ.get("VB_SRC", "assets/audio/voix.mp3"); OUT = os.environ.get("VB_OUT", "assets/audio/voix-montage.wav")
 SCRIPT, TIMINGS = os.environ.get("VB_SCRIPT", "script.txt"), os.environ.get("VB_TIMINGS", "timings.json")   # variantes d'accroche : hooks.py
-SPEED, GAP = 1.2, 0.15
+SPEED, GAP = 1.0, 0.15
 SUSP, PRE = 0.45, 0.13                         # pause après « … », marge gardée avant chaque mot                          # GAP en secondes de voix brute
 HOLD = set()
-EXTRA = {2: 0.3, 3: 0.3, 8: 0.35, 12: 0.4, 15: 0.3, 16: 0.4}   # respirations en fin de plan
+EXTRA = {1: 0.35, 2: 0.3, 6: 0.4, 7: 0.35, 9: 0.4, 13: 0.4, 14: 0.25}   # respirations en fin de plan (voix non accélérée, brief)
 if os.environ.get("VB_EXTRA"): EXTRA = {int(k): v for k, v in json.loads(os.environ["VB_EXTRA"]).items()}
 
 lines = [l.strip() for l in open(SCRIPT, encoding="utf-8") if l.strip()]
