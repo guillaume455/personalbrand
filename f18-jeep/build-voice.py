@@ -16,11 +16,11 @@ SCRIPT, TIMINGS = os.environ.get("VB_SCRIPT", "script.txt"), os.environ.get("VB_
 SPEED, GAP = 1.15, 0.15   # rythme +15 %, comme les autres Reels (demande de Guillaume)
 END_HOLD_NOTE = "écran de fin : END_HOLD de reel.html"
 SUSP, PRE = 0.45, 0.13                         # pause après « … », marge gardée avant chaque mot                          # GAP en secondes de voix brute
-HOLD = {0, 3, 4, 5, 7, 8, 9, 10}
-NATURAL = {7}   # lignes dont les blancs internes sont gardés tels quels (« Moins 350 de révision : 8 150 TTC » sonnait précipité)
+HOLD = {0, 2, 3, 4, 5, 6, 7, 10, 11, 12}
+NATURAL = set()   # lignes dont les blancs internes sont gardés tels quels (« Moins 350 de révision : 8 150 TTC » sonnait précipité)
 SLOW = {7}      # lignes laissées à vitesse naturelle (la voix les dit déjà vite)
 COLON = 0.35    # pause gardée après « : » à l'intérieur d'une ligne   # lignes dont la pause de fin est imposée même si la voix enchaîne (4 : silence du compte à rebours)
-EXTRA = {0: 0.3, 3: 0.25, 4: 3.85, 5: 0.35, 7: 0.4, 8: 0.3, 9: 0.25, 10: 0.35}   # 4 : silence du compte à rebours (3,85 s brutes = 3,35 s après accélération) ; ailleurs, respirations en fin de plan (voix non accélérée)
+EXTRA = {0: 0.3, 2: 0.25, 3: 0.25, 4: 3.85, 5: 0.35, 6: 0.25, 7: 0.35, 10: 0.4, 11: 0.3, 12: 0.35}   # 4 : silence du compte à rebours (3,85 s brutes = 3,35 s après accélération) ; ailleurs, respirations en fin de plan (voix non accélérée)
 if os.environ.get("VB_EXTRA"): EXTRA = {int(k): v for k, v in json.loads(os.environ["VB_EXTRA"]).items()}
 
 lines = [l.strip() for l in open(SCRIPT, encoding="utf-8") if l.strip()]

@@ -211,3 +211,11 @@ function pSansAchat(t) { bgBase(t); const a = A(12), tz = ts(12, 1), tr = ts(12,
   compareCol(555, 465, t, ts(12, 0), [["SANS L'ACHETER", 90, 44, C.cream], ['0\u202F€', 330, 150, C.bronzeL, tz], ['SORTI', 440, 50, C.cream, tz], ['ZÉRO RISQUE', 660, 58, C.bronzeL, tr]], { hot: true }); }
 
 window.DLM = { pAchat, pEtat, pEcart, pCalcTva, pSortis, pSansAchat,  pIntro, pNeuf, pVendu, pDevine, pReveal, pCalc, pDebutant, pMetier, pImmo, pInterm };
+
+// 12 (épisode 2) : la somme sortie rétrécit, tampon « pas quand on débute » (EP.re[12] = [débute, immobiliser])
+function pPasDebut(t) { bgBase(t); const a = A(12), mv = eIO(prog(t, a, 0.5)), td = ts(12, 0), ti = ts(12, 1);
+  ctx.save(); ctx.globalAlpha = 1 - 0.3 * mv; text(eur(EP.achat), W / 2, 1010 - 380 * mv, 220 - 80 * mv, { color: C.cream, shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.5)' });
+  text("SORTIS D'ABORD", W / 2, 1170 - 420 * mv, 120 - 64 * mv, { color: C.bronzeL, shadow: SH }); ctx.restore();
+  stamp(EP.debutStamp, W / 2, 1010, t, td, { size: 74, color: C.cream, fill: 'rgba(139,115,85,.94)', rot: -0.07 });
+  chip('À IMMOBILISER', W / 2, 1260, t, ti, { size: 48 }); }
+window.DLM.pPasDebut = pPasDebut;

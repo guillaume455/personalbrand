@@ -23,7 +23,7 @@ EV = [  # (son, instant, volume) : mêmes mots que les animations de reel.html (
   ("pop", at(8, "1"), 0.22), ("pop", at(9, "150"), 0.22),                                                     # TVA, transport
   ("sparkle", at(10, "8"), 0.2),                                                                              # il reste 8 179 €
   ("impact-bass-2", at(11, "43"), 0.26),                                                                      # 43 500 € SORTIS D'ABORD
-  ("pop", at(12, "zéro"), 0.22),                                                                              # 0 € sorti
+  ("impact-bass-1", at(12, "débute"), 0.24),                                                                  # tampon PAS QUAND ON DÉBUTE
   ("whoosh-cinematic", S0(13), 0.3),                                                                          # écran de fin
 ]
 fmt = "aformat=sample_rates=48000:channel_layouts=stereo"

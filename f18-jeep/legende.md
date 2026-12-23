@@ -8,8 +8,8 @@ Mais l'écart n'est pas la marge. La TVA sur la marge : 1 665 €. Le transport 
 
 Et pour les gagner, il a fallu sortir 43 500 € d'abord.
 
-C'est pour ça qu'on peut aussi vendre des voitures sans les acheter.
+Quand on débute, rares sont ceux qui peuvent immobiliser une somme pareille.
 
-Abonne-toi pour apprendre le métier. Le kit pour démarrer est en bio.
+Suis-moi si tu veux plus de contenu comme celui-ci. Et pour apprendre les bases des métiers de l'automobile, c'est FORGE. Le kit pour démarrer est en bio.
 
 #jeep #wrangler #jeepwrangler #achatrevente #voitureoccasion #venteautomobile #vendresansacheter #forge

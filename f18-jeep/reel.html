@@ -16,10 +16,10 @@ window.EP = {
   clip: { prefix: 'c', n: 26, fps: 10 },                          // roue et portes arrière, ralenti (vidéo 15 i/s jouée à 10)
   specs: ['2.0 T', '272 CH', '11/2018'],
   achat: 43500, vente: 53494, tva: 1665, frais: 150, fraisLabel: 'TRANSPORT', marge: 8179,
-  jours: 21, dureeLabel: '21 JOURS', dureeChip: 'EN 3 SEMAINES', pasGagne: 'PAS GAGNÉ',
+  jours: 21, dureeLabel: '21 JOURS', dureeChip: 'EN 3 SEMAINES', pasGagne: 'PAS GAGNÉ', debutStamp: 'PAS QUAND ON DÉBUTE',
   etat: [['RÉVISION' + N + ':', 'FAITE'], ['PNEUS' + N + ':', 'COMME NEUFS'], ['REMISE EN ÉTAT' + N + ':', '0' + '\u202F€']],
   re: { 0: [/^turbo/i, /^272/, /^2018/], 1: [/^43/], 2: [/^révision/i, /^pneus/i, /^rien/i], 3: [/^vendu/i], 5: [/^53/], 6: [/^10/, /^trois/i],
-    7: [/^gagné/i], 8: [/^1\u00a0665/], 9: [/^150/], 10: [/^8/], 11: [/^43/], 12: [/^sans/i, /^zéro/i, /^risque/i] },
+    7: [/^gagné/i], 8: [/^1\u00a0665/], 9: [/^150/], 10: [/^8/], 11: [/^43/], 12: [/^débute/i, /^immobiliser/i] },
 };
 window.REEL = {
   photos: { atelier: 'input/jeep-atelier-masque.jpg', trois4: 'input/jeep-34-avant.jpg', avant: 'input/jeep-avant-video.jpg', me: 'input/guillaume-detoure-propre.png',
@@ -52,14 +52,15 @@ window.REEL = {
   hooks: { A: [[['43\u202F500\u202F€', B]], [['CE JEEP WRANGLER', CR]], [['DEVINE LA', CR], ['MARGE', B]]],
     B: [[['10\u202F000\u202F€', B], ["D'ÉCART", CR]], [['EN', CR], ['21 JOURS', B]], [["DEVINE CE QU'IL", CR]], [['ME RESTE', B]]],
     C: [[['ACHETÉ, REVENDU', CR]], [['EN', CR], ['21 JOURS', B]], [['COMBIEN', CR]], [["J'AI GAGNÉ" + N + '?', B]]] },
-  keyw: /^(\d|jeep|wrangler|turbo|chevaux|payé|révision|pneus|rien|vendu|combien|écart|semaines|gagné|tva|marge|transport|reste|sortir|vendre|zéro|risque|forge)/i,
+  keyw: /^(\d|jeep|wrangler|turbo|chevaux|payé|révision|pneus|rien|vendu|combien|écart|semaines|gagné|tva|marge|transport|reste|sortir|débute|rares|immobiliser|somme|suis|contenu|bases|métiers|forge)/i,
   kicks: [[0, /^272/], [1, /^43/], [3, /^vendu/i], [5, /^53/], [10, /^8/], [11, /^43/]],
-  cont: new Set([5, 7, 9, 10]), hideSubs: new Set([13]), finLine: 13, endHold: 1.2,
-  shake: (t, s) => s === 7 ? shakeAt(t, at(7, /^gagné/i) + 0.1, 0.35, 9) : [0, 0],
+  cont: new Set([5, 7, 9, 10, 12]), hideSubs: new Set([13]), finLine: 13, endHold: 1.2,
+  finCta: [['SUIS-MOI POUR PLUS DE CONTENU', /^suis/i], ["APPRENDS LES BASES DES MÉTIERS DE L'AUTO", /^apprendre/i]],
+  shake: (t, s) => s === 7 ? shakeAt(t, at(7, /^gagné/i) + 0.1, 0.35, 9) : s === 12 ? shakeAt(t, at(12, /^débute/i) + 0.15, 0.35, 9) : [0, 0],
 };
 </script>
 <script src="lib/forge-core.js"></script>
 <script src="lib/devine-la-marge.js"></script>
 <script>
-REEL.scenes = [pIntro, pAchat, pEtat, pVendu, pDevine, pReveal, pEcart, pEcart, pCalcTva, pCalcTva, pCalcTva, pSortis, pSansAchat, fin];
+REEL.scenes = [pIntro, pAchat, pEtat, pVendu, pDevine, pReveal, pEcart, pEcart, pCalcTva, pCalcTva, pCalcTva, pSortis, pPasDebut, fin];
 </script></body></html>
