@@ -5,10 +5,10 @@ import json, re
 SPOKEN = {"2009.": "deux mille neuf", "6.2,": "six deux", "400": "quatre cents", "3": "trois", "100\u00a0000": "cent mille",
   "28\u00a0250.": "vingt-huit mille deux cent cinquante", "28\u00a0250": "vingt-huit mille deux cent cinquante",
   "36\u00a0750": "trente-six mille sept cent cinquante", "8\u00a0500": "huit mille cinq cents", "350": "trois cent cinquante",
-  "8\u00a0150.": "huit mille cent cinquante", "V8": "vé huit"}
+  "8\u00a0150": "huit mille cent cinquante", "V8": "vé huit"}
 lines = [l.strip() for l in open("script.txt", encoding="utf-8") if l.strip()]
 K = 0.80
-EXTRA = {0: 0.25, 3: 0.2, 4: 3.3, 5: 0.35, 7: 0.3, 8: 0.25, 9: 0.3, 10: 0.35}   # 4 : silence du compte à rebours 3, 2, 1
+EXTRA = {0: 0.25, 3: 0.2, 4: 3.3, 5: 0.35, 7: 0.3, 8: 0.25, 9: 0.2, 10: 0.35, 11: 0.3}   # 4 : silence du compte à rebours 3, 2, 1
 words, t = [], 0.1
 for s, line in enumerate(lines):
     for i, w in enumerate(line.split(" ")):

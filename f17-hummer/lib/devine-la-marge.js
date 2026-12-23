@@ -7,8 +7,9 @@
  * calcRow (calcul posé ligne par ligne), compareCols (deux colonnes).
  *
  * Le texte de la voix suit toujours le même squelette (une ligne de script.txt par rôle) :
- *   0 intro (fiche technique)  1 neuf  2 achat  3 vendu  4 devine (+ silence 3, 2, 1)  5 révélation  6 écart  7 révision
- *   8 sortie d'argent  9 risque  10 comparaison sans achat  11 signature (écran de fin)
+ *   0 intro (fiche technique)  1 neuf  2 achat  3 vendu  4 devine (+ silence 3, 2, 1)  5 révélation  6 écart  7 révision et marge
+ *   8 « pas une affaire de débutant »  9 ce qu'il faut (métier, réseau)  10 l'argent à immobiliser  11 l'intermédiation avec FORGE
+ *   12 signature (écran de fin)
  * EP.re donne, par ligne, les mots qui déclenchent les animations (expressions régulières sur les mots de timings.json).
  */
 const EP = window.EP;
@@ -122,30 +123,41 @@ function pReveal(t) { bgBase(t); const a = A(5), tr = ts(5, 0); framedPhoto('int
 function pCalc(t) { bgBase(t); const a = A(6), tr = ts(7, 0), tf = ts(7, 1);
   calcRow('VENTE', eur(EP.vente), 470, t, a - 0.02); calcRow('ACHAT', '\u2212\u202F' + eur(EP.achat), 600, t, a + 0.18);
   calcLine(650, t, a + 0.32); calcRow('ÉCART', eur(EP.vente - EP.achat), 770, t, a + 0.42, { col: C.bronzeL, lcol: C.cream, size: 96 });
-  chip(EP.dureeChip, W / 2, 880, t, ts(6, 0), { size: 42 });
-  calcRow('RÉVISION', '\u2212\u202F' + eur(EP.frais), 1010, t, tr); calcLine(1060, t, tf - 0.25);
+  calcRow('RÉVISION', '\u2212\u202F' + eur(EP.frais), 900, t, tr); calcLine(950, t, tr + 0.3);
   if (t >= tf - 0.15) { const v = rollNum(EP.vente - EP.achat, EP.marge, t, tf, 0.55), done = t >= tf + 0.55;
-    if (done) glow(W / 2, 1220, 480, '179,150,116', 0.3 * (1 - prog(t, tf + 0.55, 1.2)));
-    tag('MARGE', t, tf - 0.15, 1140, 44, C.cream, { shadow: SH, track: 3 }); const k = done ? 1 + 0.07 * (1 - eOut(prog(t, tf + 0.55, 0.3))) : 1;
-    scaled(W / 2, 1270, k, () => text(eur(v), W / 2, 1330, 190, { color: C.bronzeL, shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.5)' })); } }
+    if (done) glow(W / 2, 1150, 480, '179,150,116', 0.3 * (1 - prog(t, tf + 0.55, 1.2)));
+    tag('MARGE', t, tf - 0.15, 1050, 44, C.cream, { shadow: SH, track: 3 }); const k = done ? 1 + 0.07 * (1 - eOut(prog(t, tf + 0.55, 0.3))) : 1;
+    scaled(W / 2, 1180, k, () => text(eur(v), W / 2, 1240, 190, { color: C.bronzeL, shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.5)' })); }
+  chip(EP.dureeChip, W / 2, 1370, t, ts(7, 2), { size: 46 }); }
 
-// 8 : belle affaire... mais 28 250 € sortis d'abord
-function pSortie(t) { bgBase(t); const a = A(8), ts1 = ts(8, 0), tx = ts(8, 1), mv = eIO(prog(t, ts1, 0.5));
-  ctx.save(); ctx.globalAlpha = 1 - 0.45 * mv; chip('BELLE AFFAIRE', W / 2, 640 - 380 * mv, t, a + 0.05, { size: 52 - 14 * mv });
-  text(eur(EP.marge), W / 2, 900 - 480 * mv, 220 - 120 * mv, { color: C.bronzeL, shadow: SH }); ctx.restore();
-  if (t >= tx) { const p = prog(t, tx, 0.25), k = 2 - eOut(p); glow(W / 2, 950, 600, '139,115,85', 0.3);
-    ctx.save(); ctx.globalAlpha = clamp(p * 5); scaled(W / 2, 930, k, () => { text(eur(EP.achat), W / 2, 1000, 210, { color: C.cream, shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.5)' }); }); ctx.restore();
-    tag('SORTIS', t, tx + 0.18, 1170, 130, C.bronzeL, { shadow: SH }); tag("D'ABORD", t, tx + 0.3, 1310, 130, C.bronzeL, { shadow: SH }); } }
+// 8 : belle affaire, mais pas une affaire de débutant
+function pDebutant(t) { bgBase(t); const a = A(8), tm = ts(8, 0), td = ts(8, 1), mv = eIO(prog(t, tm, 0.5));
+  ctx.save(); ctx.globalAlpha = 1 - 0.35 * mv; chip('BELLE AFFAIRE', W / 2, 640 - 230 * mv, t, a + 0.05, { size: 52 - 10 * mv });
+  text(eur(EP.marge), W / 2, 900 - 260 * mv, 220 - 70 * mv, { color: C.bronzeL, shadow: SH }); ctx.restore();
+  stamp('PAS POUR UN DÉBUTANT', W / 2, 1020, t, td, { size: 74, color: C.cream, fill: 'rgba(139,115,85,.94)', rot: -0.07 }); }
 
-// 9 : retour sur la photo de nuit, assombrie : le risque
-function pRisque(t) { const p = prog(t, A(9), S1(9) - A(9) + 0.4), H0 = EP.hero;
+// 9 : ce qu'il faut pour la faire (photo de nuit assombrie, conditions qui se cochent)
+function checkRow(l1, l2, y, t, t0) { if (t < t0) return; const x = slide(t, t0, 0.5);
+  ctx.save(); ctx.translate(x, 0); ctx.fillStyle = 'rgba(10,10,10,.72)'; rrect(90, y - 30, 900, 200, 24); ctx.fill(); ls(C.bronze, 4); rrect(90, y - 30, 900, 200, 24); ctx.stroke();
+  ls(C.cream, 7); rrect(130, y + 20, 100, 100, 18); ctx.stroke(); const tk = t0 + 0.25; if (t >= tk) { const q = eOut(prog(t, tk, 0.3)); ls(C.bronzeL, 14); ctx.beginPath(); ctx.moveTo(150, y + 72);
+    if (q < 0.4) ctx.lineTo(150 + 28 * q / 0.4, y + 72 + 28 * q / 0.4); else { ctx.lineTo(178, y + 100); ctx.lineTo(178 + 46 * (q - 0.4) / 0.6, y + 100 - 70 * (q - 0.4) / 0.6); } ctx.stroke(); }
+  text(l1, 270, l2 ? y + 62 : y + 92, 54, { align: 'left', color: C.cream }); if (l2) text(l2, 270, y + 132, 54, { align: 'left', color: C.bronzeL }); ctx.restore(); }
+function pMetier(t) { const p = prog(t, A(9), S1(9) - A(9) + 0.4), H0 = EP.hero;
   heroPhoto('nuit', H0.z1 + 0.15 * eIO(p), H0.fx1 - 0.04 * p, H0.fy, 880, { dark: 0.58, vig: 0.6 });
-  tag(EP.risqueSi, t, ts(9, 0), 600, 84, C.cream, { shadow: SH });
-  tag('LE RISQUE', t, ts(9, 1), 1020, 84, C.cream, { shadow: SH }); tag('100\u202F% POUR MOI', t, ts(9, 2), 1180, 130, C.bronzeL, { shadow: SH }); }
+  tag('IL FAUT', t, A(9) + 0.05, 520, 90, C.cream, { shadow: SH });
+  checkRow('PRO RECONNU', 'DEPUIS DES ANNÉES', 680, t, ts(9, 0)); checkRow('UN RÉSEAU', null, 940, t, ts(9, 1)); }
 
-// 10 : vendre sans acheter
-function pCompare(t) { bgBase(t); const a = A(10), tsans = ts(10, 0), tz = ts(10, 1), tr = ts(10, 2);
-  compareCol(60, 465, t, a + 0.02, [["EN L'ACHETANT", 90, 44, C.muted], [eur(EP.achat), 300, 88, C.cream], ['SORTIS', 400, 52, C.muted], ['RISQUE', 600, 44, C.muted], ['100\u202F%', 710, 96, C.cream]]);
-  compareCol(555, 465, t, tsans, [["SANS L'ACHETER", 90, 44, C.cream], ['0\u202F€', 300, 150, C.bronzeL, tz], ['SORTI', 400, 52, C.cream, tz], ['RISQUE', 600, 44, C.cream, tr], ['0\u202F%', 710, 110, C.bronzeL, tr]], { hot: true }); }
+// 10 : l'argent à immobiliser
+function pImmo(t) { bgBase(t); const ti = ts(10, 0);
+  if (t >= ti) { const p = prog(t, ti, 0.25), k = 2 - eOut(p); glow(W / 2, 950, 600, '139,115,85', 0.3);
+    ctx.save(); ctx.globalAlpha = clamp(p * 5); scaled(W / 2, 930, k, () => text(eur(EP.achat), W / 2, 1000, 210, { color: C.cream, shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.5)' })); ctx.restore();
+    tag('IMMOBILISÉS', t, ti + 0.2, 1170, 120, C.bronzeL, { shadow: SH }); }
+  chip(EP.dureeImmo, W / 2, 1330, t, ts(10, 1), { size: 46 }); }
 
-window.DLM = { pIntro, pNeuf, pVendu, pDevine, pReveal, pCalc, pSortie, pRisque, pCompare };
+// 11 : avec FORGE, l'intermédiation automobile
+function pInterm(t) { bgBase(t); const a = A(11), tf = ts(11, 0), ti = ts(11, 1);
+  tag('AVEC FORGE', t, tf, 330, 64, C.bronzeL, { shadow: SH });
+  compareCol(60, 465, t, a + 0.02, [['ACHAT-REVENTE', 90, 44, C.muted], [eur(EP.achat), 330, 88, C.cream], ['IMMOBILISÉS', 440, 46, C.muted], ['RISQUE', 620, 44, C.muted], ['POUR TOI', 700, 52, C.cream]]);
+  compareCol(555, 465, t, ti, [['INTERMÉDIATION', 90, 44, C.cream], ['0\u202F€', 330, 150, C.bronzeL], ['IMMOBILISÉ', 440, 46, C.cream], ['PAS DE STOCK', 660, 56, C.bronzeL]], { hot: true }); }
+
+window.DLM = { pIntro, pNeuf, pVendu, pDevine, pReveal, pCalc, pDebutant, pMetier, pImmo, pInterm };
