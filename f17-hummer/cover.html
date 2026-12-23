@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>FORGE, cover devine la marge</title>
+<style>html,body{margin:0;background:#0A0A0A}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Cover 1080×1920 de la série « Devine la marge » : photo de nuit, pastille du numéro d'épisode, titre, sous-titre, logo FORGE.
+// Épisodes suivants : changer COVER ci-dessous. Tout le texte tient dans la zone centrale visible sur la grille du profil (y 285 à 1635).
+// Le prix de vente n'apparaît jamais sur la cover.
+const COVER = { photo: 'input/hummer-nuit-masque.jpg', fx: 0.42, fy: 0.52, z: 1.6, num: 'N°1', sub: 'Hummer H2, payé 28\u202F250\u202F€' };
+const W = 1080, H = 1920, C = { bg: '#0A0A0A', cream: '#F8F6F3', bronze: '#8B7355', bronzeL: '#B39674', ink: '#0A0A0A' };
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const load = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = src; });
+const ff = (w, f) => new FontFace('Fujecka', `url(assets/fonts/${f})`, { weight: String(w) });
+window.ready = (async () => {
+  await Promise.all([ff(700, 'FUJECKA-Bold.ttf'), ff(800, 'FUJECKA-ExtraBold.ttf')].map((f) => f.load().then((x) => document.fonts.add(x))));
+  const im = await load(COVER.photo), logo = await load('assets/logo/forge-entete-fond-sombre.svg'), { fx, fy } = COVER;
+  const s = H / im.height * 1.12, bw = im.width * s, bh = im.height * s; ctx.filter = 'blur(28px) brightness(0.5)';
+  ctx.drawImage(im, Math.min(0, Math.max(W - bw, W / 2 - bw * fx)), Math.min(0, Math.max(H - bh, H / 2 - bh * fy)), bw, bh); ctx.filter = 'none';
+  const dw = W * COVER.z, dh = dw * im.height / im.width, cy = 640, dx = Math.min(0, Math.max(W - dw, W / 2 - dw * fx)), dy = cy - dh * fy;
+  const o = document.createElement('canvas'); o.width = W; o.height = H; const oc = o.getContext('2d'); oc.filter = 'contrast(1.06) saturate(1.05) brightness(1.12)'; oc.drawImage(im, dx, dy, dw, dh); oc.filter = 'none';
+  const m = oc.createLinearGradient(0, dy, 0, dy + dh), e = 170 / dh; m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(e, '#000'); m.addColorStop(1 - e, '#000'); m.addColorStop(1, 'rgba(0,0,0,0)');
+  oc.globalCompositeOperation = 'destination-in'; oc.fillStyle = m; oc.fillRect(0, 0, W, H); ctx.drawImage(o, 0, 0);
+  const g = ctx.createLinearGradient(0, 900, 0, 1400); g.addColorStop(0, 'rgba(10,10,10,0)'); g.addColorStop(0.4, 'rgba(10,10,10,.85)'); g.addColorStop(1, 'rgba(10,10,10,.95)'); ctx.fillStyle = g; ctx.fillRect(0, 900, W, H - 900);
+  const T = (str, y, size, col, w = 800) => { ctx.font = `${w} ${size}px Fujecka`; ctx.textAlign = 'center'; ctx.lineJoin = 'round'; ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = 26;
+    ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.strokeText(str, W / 2, y); ctx.fillStyle = col; ctx.fillText(str, W / 2, y); ctx.shadowBlur = 0; };
+  // pastille du numéro d'épisode
+  ctx.font = '800 50px Fujecka'; const nw = ctx.measureText(COVER.num).width + 70; ctx.fillStyle = C.bronze; ctx.beginPath(); ctx.roundRect(W / 2 - nw / 2, 985, nw, 80, 40); ctx.fill();
+  ctx.fillStyle = C.cream; ctx.textAlign = 'center'; ctx.fillText(COVER.num, W / 2, 1043);
+  T('DEVINE', 1230, 170, C.cream); T('LA MARGE', 1395, 170, C.bronzeL);
+  ctx.fillStyle = C.bronze; ctx.fillRect(W / 2 - 150, 1440, 300, 6);
+  T(COVER.sub, 1510, 54, C.cream, 700);
+  const lw = 320, lh = lw * logo.height / logo.width; ctx.drawImage(logo, W / 2 - lw / 2, 1590 - lh / 2, lw, lh);
+  const d = ctx.getImageData(0, 0, W, H); for (let i = 0; i < d.data.length; i += 4) { const n = (Math.random() - 0.5) * 14; d.data[i] += n; d.data[i + 1] += n; d.data[i + 2] += n; } ctx.putImageData(d, 0, 0);
+})();
+</script></body></html>

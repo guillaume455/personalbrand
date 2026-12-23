@@ -1,0 +1,6 @@
+input/
+output/
+captures/
+renders/
+assets/audio/
+node_modules

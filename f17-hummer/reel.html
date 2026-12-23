@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>FORGE, devine la marge n°1 : Hummer H2</title>
+<style>html,body{margin:0;background:#0A0A0A;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/*
+ * Reel FORGE « Devine la marge » n°1, Hummer H2 (brief briefs/reel-hummer-devine-la-marge.md).
+ * Cette page ne contient que les données de l'épisode : le format est dans lib/devine-la-marge.js, le socle FORGE dans lib/forge-core.js.
+ * Photos : vraies photos de la voiture (input/, badges et centres de roues adoucis), Guillaume détouré pour la fin.
+ * reel.html?hook=A|B|C : accroche incrustée sur les 3 premières secondes ; sans paramètre : version de publication.
+ */
+const B = '#B39674', CR = '#F8F6F3';
+window.EP = {
+  hero: { z0: 1.45, z1: 1.8, fx0: 0.5, fx1: 0.3, fy: 0.5 },   // zoom lent vers l'avant de la voiture (à gauche sur la photo)
+  specs: ['V8 6.2', '398 CH', '3 TONNES'],                   // L'argus : H2 SUV 398 ch Luxury
+  neufLabel: 'NEUF EN 2009', neuf: 99290, achat: 28250, vente: 36750, frais: 350, marge: 8150,
+  jours: 21, dureeLabel: '3 SEMAINES', dureeChip: 'EN 3 SEMAINES', risqueSi: 'SI LE V8 LÂCHE',
+  re: { 0: [/^V8$/, /^400$/, /^tonnes/i], 1: [/^100/], 2: [/^28/], 3: [/^vendu/i], 5: [/^36/], 6: [/^trois/i], 7: [/^révision/i, /^reste/i],
+    8: [/^sauf/i, /^sortir/i], 9: [/^lâché/i, /^c'était/i, /^moi/i], 10: [/^sans/i, /^zéro/i, /^risque/i] },
+};
+window.REEL = {
+  photos: { nuit: 'input/hummer-nuit-masque.jpg', jour: 'input/hummer-jour-masque.jpg', interieur: 'input/hummer-interieur-cuir-marron.jpg', me: 'input/guillaume-detoure-propre.png' },
+  hooks: { A: [[['28\u202F250\u202F€', B]], [['CE HUMMER', CR]], [['DEVINE LA', CR], ['MARGE', B]]],
+    B: [[['ACHETÉ, REVENDU', CR]], [['EN', CR], ['3 SEMAINES', B]], [['COMBIEN', CR]], [["J'AI GAGNÉ ?", B]]],
+    C: [[['3 TONNES,', CR]], [['V8 6.2', CR]], [['DEVINE MA', CR], ['MARGE', B]]] },
+  keyw: /^(\d|hummer|v8|chevaux|tonnes|neuf|payé|vendu|combien|écart|révision|reste|affaire|sortir|risque|zéro|acheter|moi$)/i,
+  kicks: [[0, /^V8$/], [2, /^28/], [3, /^vendu/i], [5, /^36/], [8, /^sortir/i], [10, /^zéro/i]],
+  cont: new Set([2, 5, 7]), hideSubs: new Set([11]), finLine: 11, endHold: 1.2,
+  shake: (t, s) => s === 9 ? shakeAt(t, at(9, /^lâché/i), 0.35, 9) : [0, 0],
+};
+</script>
+<script src="lib/forge-core.js"></script>
+<script src="lib/devine-la-marge.js"></script>
+<script>
+REEL.scenes = [pIntro, pNeuf, pNeuf, pVendu, pDevine, pReveal, pCalc, pCalc, pSortie, pRisque, pCompare, fin];
+</script></body></html>
