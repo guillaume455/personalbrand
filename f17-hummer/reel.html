@@ -14,23 +14,24 @@ window.EP = {
   hero: { z0: 1.45, z1: 1.8, fx0: 0.5, fx1: 0.3, fy: 0.5 },   // zoom lent vers l'avant de la voiture (à gauche sur la photo)
   specs: ['V8 6.2', '398 CH', '3 TONNES'],                   // L'argus : H2 SUV 398 ch Luxury
   neufLabel: 'NEUF EN 2009', neuf: 99290, achat: 28250, vente: 36750, frais: 350, marge: 8150,
-  jours: 21, dureeLabel: '3 SEMAINES', dureeChip: 'EN 3 SEMAINES', dureeImmo: 'PENDANT 3 SEMAINES',
-  re: { 0: [/^V8$/, /^400$/, /^tonnes/i], 1: [/^100/], 2: [/^28/], 3: [/^vendu/i], 5: [/^36/], 7: [/^moins/i, /^8/, /^trois/i],
-    8: [/^mais/i, /^débutant/i], 9: [/^pro$/i, /^réseau/i], 10: [/^immobiliser/i, /^milliers/i], 11: [/^FORGE/, /^l'intermédiation/i] },
+  jours: 21, dureeLabel: '3 SEMAINES', dureeChip: 'EN 3 SEMAINES', dureeImmo: 'PENDANT 3 SEMAINES', debutStamp: 'PAS QUAND ON DÉBUTE',
+  re: { 0: [/^V8$/, /^400$/, /^tonnes/i], 1: [/^100/], 2: [/^28/], 3: [/^vendu/i], 5: [/^36/], 7: [/^moins/i, /^8/, /^8/],
+    8: [/^mais/i, /^débute/i], 9: [/^pro$/i, /^réseau/i], 10: [/^immobiliser/i, /^milliers/i] },
 };
 window.REEL = {
   photos: { nuit: 'input/hummer-nuit-masque.jpg', jour: 'input/hummer-jour-masque.jpg', interieur: 'input/hummer-interieur-cuir-marron.jpg', me: 'input/guillaume-detoure-propre.png' },
   hooks: { A: [[['28\u202F250\u202F€', B]], [['CE HUMMER', CR]], [['DEVINE LA', CR], ['MARGE', B]]],
     B: [[['ACHETÉ, REVENDU', CR]], [['EN', CR], ['3 SEMAINES', B]], [['COMBIEN', CR]], [["J'AI GAGNÉ ?", B]]],
     C: [[['3 TONNES,', CR]], [['V8 6.2', CR]], [['DEVINE MA', CR], ['MARGE', B]]] },
-  keyw: /^(\d|hummer|v8|chevaux|tonnes|neuf|payé|vendu|combien|écart|révision|affaire|débutant|pro$|années|réseau|immobiliser|milliers|forge|l'intermédiation|automobile)/i,
-  kicks: [[0, /^V8$/], [2, /^28/], [3, /^vendu/i], [5, /^36/], [10, /^immobiliser/i], [11, /^l'intermédiation/i]],
-  cont: new Set([2, 5, 7]), hideSubs: new Set([12]), finLine: 12, endHold: 1.2,
-  shake: (t, s) => s === 8 ? shakeAt(t, at(8, /^débutant/i) + 0.15, 0.35, 9) : [0, 0],
+  keyw: /^(\d|hummer|v8|chevaux|tonnes|neuf|payé|vendu|combien|écart|révision|affaire|débute|pro$|années|réseau|immobiliser|milliers|suis|contenu|bases|métiers|forge)/i,
+  kicks: [[0, /^V8$/], [2, /^28/], [3, /^vendu/i], [5, /^36/], [10, /^immobiliser/i], [11, /^forge/i]],
+  cont: new Set([2, 5, 7]), hideSubs: new Set([11]), finLine: 11,
+  finCta: [['SUIS-MOI POUR PLUS DE CONTENU', /^suis/i], ["APPRENDS LES BASES DES MÉTIERS DE L'AUTO", /^apprendre/i]], endHold: 1.2,
+  shake: (t, s) => s === 8 ? shakeAt(t, at(8, /^débute/i) + 0.15, 0.35, 9) : [0, 0],
 };
 </script>
 <script src="lib/forge-core.js"></script>
 <script src="lib/devine-la-marge.js"></script>
 <script>
-REEL.scenes = [pIntro, pNeuf, pNeuf, pVendu, pDevine, pReveal, pCalc, pCalc, pDebutant, pMetier, pImmo, pInterm, fin];
+REEL.scenes = [pIntro, pNeuf, pNeuf, pVendu, pDevine, pReveal, pCalc, pCalc, pDebutant, pMetier, pImmo, fin];
 </script></body></html>

@@ -8,8 +8,8 @@
  *
  * Le texte de la voix suit toujours le même squelette (une ligne de script.txt par rôle) :
  *   0 intro (fiche technique)  1 neuf  2 achat  3 vendu  4 devine (+ silence 3, 2, 1)  5 révélation  6 écart  7 révision et marge
- *   8 « pas une affaire de débutant »  9 ce qu'il faut (métier, réseau)  10 l'argent à immobiliser  11 l'intermédiation avec FORGE
- *   12 signature (écran de fin)
+ *   8 « pas quand on débute »  9 ce qu'il faut (métier, réseau)  10 l'argent à immobiliser  11 appel à l'action (écran de fin)
+ * pInterm (deux colonnes achat-revente / intermédiation) reste disponible pour un épisode qui en parle.
  * EP.re donne, par ligne, les mots qui déclenchent les animations (expressions régulières sur les mots de timings.json).
  */
 const EP = window.EP;
@@ -130,11 +130,11 @@ function pCalc(t) { bgBase(t); const a = A(6), tr = ts(7, 0), tf = ts(7, 1);
     scaled(W / 2, 1180, k, () => text(eur(v), W / 2, 1240, 190, { color: C.bronzeL, shadow: SH, stroke: 7, strokeColor: 'rgba(0,0,0,.5)' })); }
   chip(EP.dureeChip, W / 2, 1370, t, ts(7, 2), { size: 46 }); }
 
-// 8 : belle affaire, mais pas une affaire de débutant
+// 8 : belle opération, mais ce genre d'affaire ne vient pas à nous quand on débute
 function pDebutant(t) { bgBase(t); const a = A(8), tm = ts(8, 0), td = ts(8, 1), mv = eIO(prog(t, tm, 0.5));
-  ctx.save(); ctx.globalAlpha = 1 - 0.35 * mv; chip('BELLE AFFAIRE', W / 2, 640 - 230 * mv, t, a + 0.05, { size: 52 - 10 * mv });
+  ctx.save(); ctx.globalAlpha = 1 - 0.35 * mv; chip(EP.belle || 'BELLE OPÉRATION', W / 2, 640 - 230 * mv, t, a + 0.05, { size: 52 - 10 * mv });
   text(eur(EP.marge), W / 2, 900 - 260 * mv, 220 - 70 * mv, { color: C.bronzeL, shadow: SH }); ctx.restore();
-  stamp('PAS POUR UN DÉBUTANT', W / 2, 1020, t, td, { size: 74, color: C.cream, fill: 'rgba(139,115,85,.94)', rot: -0.07 }); }
+  stamp(EP.debutStamp, W / 2, 1020, t, td, { size: 74, color: C.cream, fill: 'rgba(139,115,85,.94)', rot: -0.07 }); }
 
 // 9 : ce qu'il faut pour la faire (photo de nuit assombrie, conditions qui se cochent)
 function checkRow(l1, l2, y, t, t0) { if (t < t0) return; const x = slide(t, t0, 0.5);

@@ -138,7 +138,8 @@ function fin(t) { bgBase(t); const a = TEND(); glow(W / 2, 1400, 700, '139,115,8
     const g = ctx.createLinearGradient(0, 1500, 0, H); g.addColorStop(0, 'rgba(10,10,10,0)'); g.addColorStop(1, 'rgba(10,10,10,.92)'); ctx.fillStyle = g; ctx.fillRect(0, 1500, W, 420); }
   if (logoFull.width) { const lw = 620, la = eOut(prog(t, a, 0.4)); ctx.save(); ctx.globalAlpha = la; scaled(W / 2, 400, 0.92 + 0.08 * la, () => ctx.drawImage(logoFull, W / 2 - lw / 2, 400 - lw * logoFull.height / logoFull.width / 2, lw, lw * logoFull.height / logoFull.width)); ctx.restore(); }
   hline(500, t, a + 0.15, 420, 0.4); tag('GUILLAUME HERBIN', t, a + 0.25, 620, 76, C.cream, { shadow: SH }); tag('FONDATEUR DU PROGRAMME FORGE', t, a + 0.35, 700, 44, C.bronzeL, { shadow: SH, track: 1 });
-  chip('ABONNE-TOI POUR APPRENDRE LE MÉTIER', W / 2, 840, t, a + 0.5, { size: 40 }); }
+  // appel à l'action : R.finCta = [[texte, regex du mot de la voix qui le déclenche], ...] ; par défaut, l'abonnement
+  (R.finCta || [['ABONNE-TOI POUR APPRENDRE LE MÉTIER', null]]).forEach(([str, re], k) => chip(str, W / 2, 840 + k * 110, t, re ? at(R.finLine, re) : a + 0.5 + k * 0.1, { size: 40 })); }
 
 // ---------- accroche incrustée (versions de test : 3 premières secondes, par-dessus le plan 1) ----------
 function fitTones(parts, y, size, t, t0, maxW = 900) { F(800, size); const sp = ctx.measureText(' ').width;
