@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Mix : voix montée + sons courts et discrets (banque du dépôt, pas de musique), -14 LUFS.
-Sons posés sur les mêmes mots que les animations de reel.html. Sortie : assets/audio/mix.wav"""
+Sons posés sur les mêmes mots que les animations de reel.html (gabarit « Devine la marge »). Sortie : assets/audio/mix.wav"""
 import json, subprocess
-T = json.load(open("timings.json", encoding="utf-8")); W = T["words"]; VEND = T["voice_end"]; DUR = VEND + 2.2
+T = json.load(open("timings.json", encoding="utf-8")); W = T["words"]; VEND = T["voice_end"]; DUR = VEND + 1.2   # END_HOLD de reel.html
 def at(s, pre, k=0):
     l = [w for w in W if w["s"] == s and w["w"].lower().startswith(pre)] or [w for w in W if w["s"] == s]
     return l[k]["start"] - 0.06
@@ -10,12 +10,18 @@ last = lambda s: [w for w in W if w["s"] == s][-1]["start"] - 0.06
 S1 = lambda s: [w for w in W if w["s"] == s][-1]["end"]
 S0 = lambda s: [w for w in W if w["s"] == s][0]["start"] - 0.12
 X = "../.claude/skills/media-use/audio/assets/sfx/"
+F0 = lambda s: [w for w in W if w["s"] == s][0]["start"]
+CD = F0(5) - 3.1   # début du compte à rebours (même règle que lib/devine-la-marge.js)
 EV = [  # (son, instant, volume)
-  ("click-soft", at(4, "1"), 0.35), ("click-soft", S1(4) + 0.15, 0.3), ("click-soft", (S0(5) + S1(5)) / 2, 0.3), ("click-soft", at(6, "zéro"), 0.35),   # compte à rebours
-  ("impact-bass-1", at(6, "redémarre"), 0.28),                                                                                                     # démarrage : rien ne se passe
-  ("pop", at(7, "plein"), 0.25),                                                                                                                   # coche « un plein suffit »
-  ("pop", last(11), 0.25), ("pop", last(12), 0.25), ("pop", last(13), 0.25),                                                                       # les 3 vérifications
-  ("whoosh-cinematic", VEND + 0.05, 0.3),                                                                                                          # écran de fin
+  ("pop", at(2, "28"), 0.25),                                                                                 # l'étiquette ACHAT se pose
+  ("impact-bass-2", at(3, "vendu"), 0.26),                                                                    # tampon VENDU
+  ("click", CD, 0.4), ("click", CD + 1.0, 0.4), ("click", CD + 2.0, 0.4),                                     # compte à rebours 3, 2, 1 : un son par chiffre
+  ("impact-bass-1", at(5, "36"), 0.3), ("sparkle", at(5, "36") + 0.75, 0.18),                                 # révélation du prix de vente
+  ("pop", at(7, "8"), 0.25),                                                                                  # la marge 8 150 €
+  ("impact-bass-1", at(8, "débute"), 0.24),                                                                   # tampon PAS QUAND ON DÉBUTE
+  ("pop", at(9, "pro") + 0.25, 0.22), ("pop", at(9, "réseau") + 0.25, 0.22),                                  # les deux conditions cochées
+  ("impact-bass-2", at(10, "immobiliser"), 0.24),                                                             # 28 250 € IMMOBILISÉS
+  ("whoosh-cinematic", S0(11), 0.3),                                                                          # écran de fin
 ]
 fmt = "aformat=sample_rates=48000:channel_layouts=stereo"
 args = ["ffmpeg", "-v", "error", "-y", "-i", "assets/audio/voix-montage.wav"]; fl = [f"[0:a]{fmt}[v]"]; lab = ["[v]"]
