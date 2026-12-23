@@ -13,11 +13,14 @@ import numpy as np
 import os
 SRC = os.environ.get("VB_SRC", "assets/audio/voix.mp3"); OUT = os.environ.get("VB_OUT", "assets/audio/voix-montage.wav")
 SCRIPT, TIMINGS = os.environ.get("VB_SCRIPT", "script.txt"), os.environ.get("VB_TIMINGS", "timings.json")   # variantes d'accroche : hooks.py
-SPEED, GAP = 1.0, 0.15
+SPEED, GAP = 1.15, 0.15   # rythme +15 %, comme les autres Reels (demande de Guillaume)
 END_HOLD_NOTE = "écran de fin : END_HOLD de reel.html"
 SUSP, PRE = 0.45, 0.13                         # pause après « … », marge gardée avant chaque mot                          # GAP en secondes de voix brute
-HOLD = {0, 3, 4, 5, 7, 8, 9, 10}   # lignes dont la pause de fin est imposée même si la voix enchaîne (4 : silence du compte à rebours)
-EXTRA = {0: 0.3, 3: 0.25, 4: 3.25, 5: 0.35, 7: 0.4, 8: 0.3, 9: 0.25, 10: 0.35}   # 4 : silence du compte à rebours 3, 2, 1 ; ailleurs, respirations en fin de plan (voix non accélérée)
+HOLD = {0, 3, 4, 5, 7, 8, 9, 10}
+NATURAL = {7}   # lignes dont les blancs internes sont gardés tels quels (« Moins 350 de révision : 8 150 TTC » sonnait précipité)
+SLOW = {7}      # lignes laissées à vitesse naturelle (la voix les dit déjà vite)
+COLON = 0.35    # pause gardée après « : » à l'intérieur d'une ligne   # lignes dont la pause de fin est imposée même si la voix enchaîne (4 : silence du compte à rebours)
+EXTRA = {0: 0.3, 3: 0.25, 4: 3.85, 5: 0.35, 7: 0.4, 8: 0.3, 9: 0.25, 10: 0.35}   # 4 : silence du compte à rebours (3,85 s brutes = 3,35 s après accélération) ; ailleurs, respirations en fin de plan (voix non accélérée)
 if os.environ.get("VB_EXTRA"): EXTRA = {int(k): v for k, v in json.loads(os.environ["VB_EXTRA"]).items()}
 
 lines = [l.strip() for l in open(SCRIPT, encoding="utf-8") if l.strip()]
@@ -99,11 +102,27 @@ def snap(e, n):  # recale fin / début sur l'énergie réelle : Whisper rate sou
     while k < fn and q < 3: q = q + 1 if en[k] < THR else 0; k += 1
     off = (k - q) * fr / SR if k < fn else e
     return (max(e, off), min(n, on)) if off < on else (e, n)
+# Fin de ligne et début de la suivante collés (mots interpolés, ex. « 36 750 euros, 8 500 euros ») : on cherche le vrai blanc autour
+for k in range(len(script) - 1):
+    if script[k]["s"] == script[k + 1]["s"] or script[k + 1]["start"] - script[k]["end"] > 0.05: continue
+    c = (script[k]["end"] + script[k + 1]["start"]) / 2; f0, f1 = int((c - 0.9) * SR / fr), int((c + 0.9) * SR / fr)
+    best, run0 = (0, None), None
+    for f in range(max(f0, 0), min(f1, len(en))):
+        if en[f] < THR: run0 = f if run0 is None else run0
+        else:
+            if run0 is not None and f - run0 > best[0]: best = (f - run0, run0)
+            run0 = None
+    if best[1] is not None and best[0] >= 3:
+        a0, a1 = best[1] * fr / SR, (best[1] + best[0]) * fr / SR
+        print(f"  blanc retrouvé {script[k]['w']} / {script[k + 1]['w']} : {a0:.2f} à {a1:.2f}")
+        script[k]["end"] = min(max(a0, script[k]["start"] + 0.1), a1); script[k + 1]["start"] = a1
 for k in range(len(script) - 1):
     e, n = snap(script[k]["end"], script[k + 1]["start"])
     if abs(e - script[k]["end"]) + abs(n - script[k + 1]["start"]) > 0.12: print(f"  snap {script[k]['w']} / {script[k + 1]['w']}: fin {e - script[k]['end']:+.2f} début {n - script[k + 1]['start']:+.2f}")
     want = GAP if script[k]["s"] == script[k + 1]["s"] else EXTRA.get(script[k]["s"], GAP)
     if script[k]["s"] == script[k + 1]["s"] and not re.search(r"[.,?:…]$", script[k]["w"]): want = min(GAP, max(n - e, 0))
+    if script[k]["s"] == script[k + 1]["s"] and script[k]["w"].endswith(":"): want = COLON
+    if script[k]["s"] == script[k + 1]["s"] and script[k]["s"] in NATURAL: want = max(want, n - e)
     if script[k]["w"].endswith(("…", "?")): want = max(want, SUSP)          # points de suspension : vraie pause
     if n - e > want + 0.02:
         pre = min(want, max(PRE, want / 2))                             # Whisper place souvent le début du mot trop tard : marge avant
@@ -112,17 +131,21 @@ for k in range(len(script) - 1):
     elif n - e < want - 0.05 and script[k]["s"] != script[k + 1]["s"] and script[k]["s"] in HOLD:  # blanc naturel trop court : on ajoute du silence
         m = (e + n) / 2; keep.append((cur, m)); pad.append(want - (n - e)); cur = m
 keep.append((cur, min(dur, script[-1]["end"] + 0.35))); pad.append(0.0)
-def mapt(t):  # temps brut -> temps monté (avant vitesse)
+if os.environ.get("VB_DEBUG"):
+    for w in script: print(f"    {w['s']:2d} {w['w']:<16} {w['start']:7.2f} {w['end']:7.2f}")
+    print("    keep", [(round(a, 2), round(b, 2)) for a, b in keep], "pad", [round(z, 2) for z in pad])
+TP = [1.0 if any(w["s"] in SLOW and a - 0.05 <= w["start"] < b for w in script) else SPEED for a, b in keep]   # tempo de chaque morceau
+def mapt(t):  # temps brut -> temps monté (après tempo)
     acc = 0.0
-    for (a, b), z in zip(keep, pad):
+    for (a, b), z, tp in zip(keep, pad, TP):
         if t < a: return acc
-        if t <= b: return acc + t - a
-        acc += b - a + z
+        if t <= b: return acc + (t - a) / tp
+        acc += (b - a + z) / tp
     return acc
-parts = [f"[0]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.005,afade=t=out:st={b - a - 0.005:.3f}:d=0.005" + (f",apad=pad_dur={pad[i]:.3f}" if pad[i] else "") + f"[p{i}]" for i, (a, b) in enumerate(keep)]
-g = ";".join(parts) + ";" + "".join(f"[p{i}]" for i in range(len(keep))) + f"concat=n={len(keep)}:v=0:a=1,atempo={SPEED}[out]"
+parts = [f"[0]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.005,afade=t=out:st={b - a - 0.005:.3f}:d=0.005" + (f",apad=pad_dur={pad[i]:.3f}" if pad[i] else "") + (f",atempo={TP[i]}" if TP[i] != 1 else "") + f"[p{i}]" for i, (a, b) in enumerate(keep)]
+g = ";".join(parts) + ";" + "".join(f"[p{i}]" for i in range(len(keep))) + f"concat=n={len(keep)}:v=0:a=1[out]"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-filter_complex", g, "-map", "[out]", "-ar", "48000", "-ac", "1", OUT], check=True)
-words = [{**w, "start": round(mapt(w["start"]) / SPEED, 3), "end": round(mapt(w["end"]) / SPEED, 3)} for w in script]
-vend = round((sum(b - a for a, b in keep) + sum(pad)) / SPEED, 3)
+words = [{**w, "start": round(mapt(w["start"]), 3), "end": round(mapt(w["end"]), 3)} for w in script]
+vend = round(sum((b - a + z) / tp for (a, b), z, tp in zip(keep, pad, TP)), 3)
 json.dump({"voice_end": vend, "estimated": False, "lines": lines, "words": words}, open(TIMINGS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print(f"{len(keep)} morceaux, voix montée {vend:.2f} s, vidéo {vend + 1.5:.2f} s")
+print(f"{len(keep)} morceaux, voix montée {vend:.2f} s, vidéo {vend + 1.2:.2f} s")
