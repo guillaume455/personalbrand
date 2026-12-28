@@ -4,13 +4,13 @@
 <body><canvas id="c"></canvas>
 <script>
 /*
- * V2 « Story Ads » du Reel Résolutions 2027 (Test FORGE), 15 s, 1080x1920. La V1 reste dans ../f19-resolutions-2027.
+ * V2 « Story Ads » du Reel Résolutions 2027 (Test FORGE), 15 s, 1080x1920 (?f=45 : 1080x1350 pour le fil). La V1 reste dans ../f19-resolutions-2027.
  * Rendu déterministe : renderAt(t). ?v=A|B|C|D choisit la variante (seules l'accroche et la chute changent).
  * window.CUES liste les événements sonores, calculés depuis les mêmes timings : mix.py les lit, le son suit l'image.
  * Tout ce qui se règle (textes, timings, couleurs) est dans le bloc RÉGLAGES ci-dessous ; les sons dans mix.py.
  * Zone Meta Stories : rien d'important au-dessus de 270 px ni sous 1500 px (bouton natif en bas).
  */
-const Q = new URLSearchParams(location.search), FMT = '916', VAR = (Q.get('v') || 'A').toUpperCase();
+const Q = new URLSearchParams(location.search), FMT = Q.get('f') === '45' ? '45' : '916', VAR = (Q.get('v') || 'A').toUpperCase();
 
 // ======================= RÉGLAGES =======================
 // Couleurs de la charte FORGE
@@ -45,7 +45,7 @@ const ANS = [                                   // trans : changement d'année ;
 const T_ETSI = 9.0, T_MARK = 9.0, T_CHECK0 = 9.4, T_CHECK1 = 9.85, T_OUT = 10.9, T_CARD = 11.1;
 // ========================================================
 
-const W = 1080, H = 1920, OY = 280;
+const W = 1080, H = FMT === '45' ? 1350 : 1920, OY = FMT === '45' ? 75 : 280;   // ?f=45 : 1080x1350, boîte de contenu de 75 à 1275 px
 const cv = document.getElementById('c'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
 window.DURATION = DURATION;
 
@@ -262,7 +262,7 @@ function camera(t) {
   const fx = 5 * Math.sin(t * 0.9) + 3 * Math.sin(t * 2.3 + 1), fy = 4 * Math.sin(t * 0.7 + 2) + 2 * Math.sin(t * 1.9);
   const fr = 0.25 * Math.sin(t * 0.5);
   const kz = eio(pr(t, T_MARK - 0.3, 1.2)) * (1 - eio(pr(t, T_OUT, 0.3)));
-  const z = 1 + 0.30 * kz + 0.02 * Math.sin(t * 0.6);
+  const z = 1 + (FMT === '45' ? 0.16 : 0.30) * kz + 0.02 * Math.sin(t * 0.6);
   const fx2 = SX + LX + BOX * .5 + 330, fy2 = OY + STOP + LY0 + BOX * .5 + 190;
   return { fx, fy, fr, z, cx: lerp(540, fx2, kz), cy: lerp(OY + 540, fy2, kz) };
 }
@@ -359,7 +359,7 @@ function renderAt(t) {
   const vg = x.createRadialGradient(540, H * .48, H * .3, 540, H * .5, H * .78); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.6)');
   x.fillStyle = vg; x.fillRect(0, 0, W, H);
   x.globalCompositeOperation = 'overlay'; x.drawImage(GRAIN[Math.floor(t * 30) % GRAIN.length], 0, 0, W, H); x.globalCompositeOperation = 'source-over';
-  if (Q.has('safe')) { x.strokeStyle = 'rgba(255,0,0,.7)'; x.lineWidth = 3; x.strokeRect(0, 270, W, 1230); }
+  if (Q.has('safe')) { x.strokeStyle = 'rgba(255,0,0,.7)'; x.lineWidth = 3; FMT === '45' ? x.strokeRect(0, 75, W, 1200) : x.strokeRect(0, 270, W, 1230); }
   x.restore();
 }
 window.renderAt = renderAt;

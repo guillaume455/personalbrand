@@ -7,6 +7,7 @@ La V1 (19 s) reste intacte dans `../f19-resolutions-2027`, pour l'A/B test.
 - `mix.py` : la table **SONS** associe chaque événement à un extrait (fichier, début, durée, niveau).
   Les instants viennent de `window.CUES`, calculés depuis les timings de `reel.html` : le son suit l'image.
 - `bash render.sh` (ou `bash render.sh B`) : rend `../exports/reel-resolutions-2027-v2/forge-resolutions-2027-v2-{A,B,C,D}.mp4`.
+- `FMT=45 bash render.sh` : versions 1080x1350 (suffixe `-4x5`). `COVER=1 bash render.sh` (avec ou sans `FMT=45`) : couvertures, image de l'accroche à 1,2 s.
 - Ajouter une variante : une entrée dans `VARIANTES`, puis `bash render.sh E`.
 
 Sons (dans `assets/audio/`, hors dépôt) : kit Envato FORGE (whoosh, impacts, clic) et enregistrements CC0 de
