@@ -38,6 +38,22 @@ for c in json.load(open(sys.argv[1])):
     for f, ss, dur, db in SONS[c['s']]:
         x = load(f, ss, dur) * 10 ** (db / 20); i = int(c['t'] * SR)
         out[i:i + len(x)] += x[:len(out) - i]
-out = out[:int(DUREE * SR)]; n = int(0.5 * SR); out[-n:] *= np.linspace(1, 0, n)[:, None]
+out = out[:int(DUREE * SR)]
+# Musique optionnelle (MUSIQUE=fichier, MUSIQUE_DEBUT=secondes) : sous les bruitages, coupée net à la coche, relancée sur la chute.
+import os
+if os.environ.get('MUSIQUE'):
+    cmd = ['ffmpeg', '-v', 'error', '-ss', os.environ.get('MUSIQUE_DEBUT', '0'), '-t', str(DUREE), '-i', os.environ['MUSIQUE'], '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-']
+    m = np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()[:len(out)]
+    m = m / max(1e-6, np.abs(m).max()) * 10 ** (float(os.environ.get('MUSIQUE_DB', '-11')) / 20)
+    T = {c['s']: c['t'] for c in json.load(open(sys.argv[1]))}
+    tt = np.arange(len(m)) / SR
+    env = np.ones(len(m), np.float32)
+    env[:int(0.03 * SR)] = np.linspace(0, 1, int(0.03 * SR))
+    cut, back = T['rupture'], T['impact']
+    env[(tt >= cut) & (tt < back)] = 0.04                                   # silence quasi total : la rupture
+    k = (tt >= cut - 0.04) & (tt < cut); env[k] = np.linspace(1, 0.04, k.sum())
+    k = (tt >= back) & (tt < back + 0.03); env[k] = np.linspace(0.04, 1, k.sum())
+    out[:len(m)] += m * env[:, None]
+n = int(0.5 * SR); out[-n:] *= np.linspace(1, 0, n)[:, None]
 raw = np.clip(out, -0.98, 0.98).astype(np.float32).tobytes()
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', str(SR), sys.argv[2]], input=raw, check=True)
