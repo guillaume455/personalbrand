@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>FORGE · Résolutions 2027</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>
+/*
+ * Reel publicitaire « 2027, l'année où tu te lances » (Test FORGE).
+ * Rendu déterministe : renderAt(t) dessine l'image à l'instant t (secondes). render.mjs capture 30 images par seconde.
+ * Formats : ?f=916 (1080x1920, défaut) ou ?f=45 (1080x1350). Le contenu vit dans une boîte 1080x1200 placée
+ * entre 280 et 1480 px en 9:16 (zone lisible au-dessus de l'interface), entre 75 et 1275 px en 4:5.
+ * Charte : noir #0A0A0A, crème #F8F6F3, bronze #8B7355. Fujecka (titres), Inter (phrases), écriture à la main
+ * en Caveat et Permanent Marker (Google Fonts, licence OFL). Logo FORGE en SVG officiel.
+ */
+const Q = new URLSearchParams(location.search), FMT = Q.get('f') === '45' ? '45' : '916';
+const W = 1080, H = FMT === '45' ? 1350 : 1920, OY = FMT === '45' ? 75 : 280;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+const C = { bg: '#0A0A0A', cream: '#F8F6F3', bronze: '#8B7355', bronzeL: '#B39674', ink: '#1C1A18' };
+const DURATION = 19.0; window.DURATION = DURATION;
+
+// ---------- outils ----------
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const pr = (t, t0, d) => cl((t - t0) / d);
+const eo = (x) => 1 - Math.pow(1 - cl(x), 3);
+const eio = (x) => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eback = (x) => { x = cl(x); const c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
+const rng = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+
+// ---------- données ----------
+const LIGNES = ['Lancer enfin mon projet', 'Ne plus subir mon patron', 'Choisir mes horaires', 'Gagner mieux ma vie', 'Vivre de ma passion'];
+// Un bloc par année : arrivée de la feuille (atterrissage), début des lignes, pas entre lignes, phrase.
+const ANS = [
+  { an: 2025, land: 1.00, l0: 1.20, step: 0.30, ph: 2.85, phrase: '« Cette année, je me lance. »' },
+  { an: 2026, trans: 4.0, land: 5.25, l0: 5.35, step: 0.15, ph: 6.15, phrase: '« Bon. Cette année, c\'est la bonne. »' },
+  { an: 2027, trans: 7.1, land: 8.35, l0: 8.45, step: 0.15, ph: 9.2, phrase: '« Cette fois, c\'est promis. »' },
+];
+const T_ETSI = 10.0, T_MARK = 10.8, T_CHECK0 = 11.25, T_CHECK1 = 11.8, T_OUT = 13.0, T_CARD = 13.35;
+
+// ---------- géométrie (boîte de contenu 1080 x 1200) ----------
+const SW = 820, SH = 880, SX = (1080 - SW) / 2, STOP = 125;          // feuille courante
+const PILE = [{ dx: 0, dy: 0, r: 0 }, { dx: -16, dy: -64, r: -2.2 }, { dx: 14, dy: -128, r: 1.9 }];
+const BOX = 58, LX = 70, LY0 = 200, LSTEP = 132;                     // cases (coordonnées locales de la feuille)
+
+// ---------- textures (une fois) ----------
+let TABLE, PAPER, GRAIN = [], LOGO, CK = [];
+function buildTable() {
+  const c = mk(W, H), x = c.getContext('2d'), r = rng(11);
+  x.fillStyle = '#0d0c0b'; x.fillRect(0, 0, W, H);
+  const id = x.getImageData(0, 0, W, H), d = id.data;
+  for (let i = 0; i < d.length; i += 4) {       // grain de bois sombre très discret (veines horizontales + bruit)
+    const px = (i / 4) % W, py = (i / 4 / W) | 0;
+    const v = 3 * Math.sin(py * 0.045 + Math.sin(px * 0.004) * 6) + 2 * Math.sin(py * 0.31 + px * 0.002) + (r() - .5) * 7;
+    d[i] += v + 1; d[i + 1] += v; d[i + 2] += v - 1;
+  }
+  x.putImageData(id, 0, 0);
+  const lg = x.createRadialGradient(W * .42, OY + 420, 60, W * .5, OY + 520, H * .78);   // flaque de lumière chaude
+  lg.addColorStop(0, 'rgba(255,236,205,0.10)'); lg.addColorStop(.45, 'rgba(255,236,205,0.035)'); lg.addColorStop(1, 'rgba(0,0,0,0.55)');
+  x.fillStyle = lg; x.fillRect(0, 0, W, H);
+  TABLE = c;
+}
+function buildPaper() {
+  const c = mk(SW, SH), x = c.getContext('2d'), r = rng(5);
+  // bord haut détaché d'un bloc : légèrement déchiré
+  x.beginPath(); x.moveTo(0, 8);
+  for (let px = 0; px <= SW; px += 6) x.lineTo(px, 4 + r() * 6);
+  x.lineTo(SW, SH); x.lineTo(0, SH); x.closePath(); x.save(); x.clip();
+  x.fillStyle = '#F4F0E8'; x.fillRect(0, 0, SW, SH);
+  const id = x.getImageData(0, 0, SW, SH), d = id.data;
+  for (let i = 0; i < d.length; i += 4) { const v = (r() - .5) * 10 + (r() < .004 ? -18 : 0); d[i] += v; d[i + 1] += v; d[i + 2] += v - 1; }
+  x.putImageData(id, 0, 0);
+  for (let k = 0; k < 260; k++) {                  // fibres
+    x.strokeStyle = `rgba(120,100,80,${0.04 + r() * .05})`; x.lineWidth = .6;
+    const fx = r() * SW, fy = r() * SH, a = r() * 6.28, l = 4 + r() * 12;
+    x.beginPath(); x.moveTo(fx, fy); x.lineTo(fx + Math.cos(a) * l, fy + Math.sin(a) * l); x.stroke();
+  }
+  x.strokeStyle = 'rgba(110,120,135,0.16)'; x.lineWidth = 2;     // lignes du bloc-notes
+  for (let ly = 146; ly < SH - 20; ly += 66) { x.beginPath(); x.moveTo(30, ly); x.lineTo(SW - 30, ly); x.stroke(); }
+  const sh = x.createLinearGradient(0, 0, SW, SH);              // lumière : haut gauche plus clair, coin bas droit plus sombre
+  sh.addColorStop(0, 'rgba(255,255,255,0.10)'); sh.addColorStop(.6, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(60,40,20,0.16)');
+  x.fillStyle = sh; x.fillRect(0, 0, SW, SH);
+  const ed = x.createLinearGradient(0, 0, 0, 30); ed.addColorStop(0, 'rgba(90,70,50,0.18)'); ed.addColorStop(1, 'rgba(90,70,50,0)');
+  x.fillStyle = ed; x.fillRect(0, 0, SW, 30);
+  x.restore();
+  PAPER = c;
+}
+function buildGrain() {
+  for (let k = 0; k < 6; k++) {
+    const c = mk(540, H / 2), x = c.getContext('2d'), r = rng(100 + k), id = x.createImageData(540, H / 2), d = id.data;
+    for (let i = 0; i < d.length; i += 4) { const v = r() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 16; }
+    x.putImageData(id, 0, 0); GRAIN.push(c);
+  }
+}
+// case à cocher dessinée à la main (contour irrégulier, deux passes)
+function drawBox(x, bx, by, seed, s = BOX, lw = 3.4, col = C.ink) {
+  const r = rng(seed); x.strokeStyle = col; x.lineCap = 'round'; x.lineJoin = 'round';
+  for (let pass = 0; pass < 2; pass++) {
+    x.lineWidth = lw * (pass ? .55 : 1); x.globalAlpha = pass ? .55 : .9;
+    const j = () => (r() - .5) * (s * .06);
+    x.beginPath(); x.moveTo(bx + j(), by + j()); x.lineTo(bx + s + j(), by + j()); x.lineTo(bx + s + j(), by + s + j());
+    x.lineTo(bx + j(), by + s + j()); x.closePath(); x.stroke();
+  }
+  x.globalAlpha = 1;
+}
+// image complète d'une feuille (pour la pile)
+function sheetImage(an, nLines = 5) {
+  const c = mk(SW, SH), x = c.getContext('2d'); x.drawImage(PAPER, 0, 0); drawSheetContent(x, an, 99, nLines); return c;
+}
+function drawSheetContent(x, an, t, nLines, Y) {
+  x.save(); x.fillStyle = C.ink; x.textBaseline = 'alphabetic';
+  x.font = '62px "Permanent Marker"'; x.globalAlpha = .93;
+  x.fillText('RÉSOLUTIONS ' + an, 54, 82);
+  x.globalAlpha = 1;
+  for (let i = 0; i < nLines; i++) {
+    const k = Y ? eo(pr(t, Y.l0 + i * Y.step, Y.step * 1.6)) : 1;
+    if (k <= 0) continue;
+    const by = LY0 + i * LSTEP;
+    x.save(); x.globalAlpha = cl(k * 3); drawBox(x, LX, by, 40 + i * 7 + an); x.restore();
+    x.save(); x.beginPath(); x.rect(LX + BOX + 20, by - 40, 640 * k, 140); x.clip();
+    x.font = '700 64px Caveat'; x.fillStyle = C.ink; x.globalAlpha = .92;
+    x.fillText(LIGNES[i], LX + BOX + 30, by + BOX - 6); x.restore();
+  }
+  x.restore();
+}
+
+// ---------- coche au marqueur ----------
+// Tracé en coordonnées locales de la feuille, dans la première case. Encre bronze, épaisseur irrégulière.
+const CK_PTS = (() => { const b = { x: LX, y: LY0 }, P = [[.08, .52], [.22, .62], [.36, .80], [.44, .92], [.55, .70], [.72, .30], [.92, -.08], [1.16, -.42]];
+  const pts = []; for (let i = 0; i < P.length - 1; i++) for (let k = 0; k < 18; k++) { const u = k / 18;
+    pts.push([b.x - BOX * .12 + BOX * 1.3 * lerp(P[i][0], P[i + 1][0], u), b.y - BOX * .2 + BOX * 1.3 * lerp(P[i][1], P[i + 1][1], u)]); }
+  pts.push([b.x - BOX * .12 + BOX * 1.3 * 1.16, b.y - BOX * .2 + BOX * 1.3 * -.42]); return pts; })();
+function drawCheck(x, k) {
+  const n = Math.floor(CK_PTS.length * k), r = rng(3);
+  for (let i = 0; i < n; i++) {
+    const [px, py] = CK_PTS[i], f = i / CK_PTS.length;
+    const rad = 14 * (0.75 + 0.35 * Math.sin(f * 9) + 0.2 * (r() - .5)) * (f > .9 ? lerp(1, .5, (f - .9) * 10) : 1);
+    x.fillStyle = `rgba(120,95,66,${0.55 + r() * .25})`; x.beginPath(); x.arc(px + (r() - .5) * 1.2, py + (r() - .5) * 1.2, rad, 0, 6.283); x.fill();
+  }
+  x.save(); x.globalAlpha = .18; x.strokeStyle = '#E9DCC8'; x.lineWidth = 2;   // reflet humide de l'encre fraîche
+  x.beginPath(); for (let i = 0; i < n; i += 3) { const [px, py] = CK_PTS[i]; i ? x.lineTo(px - 3, py - 3) : x.moveTo(px - 3, py - 3); } x.stroke(); x.restore();
+}
+// le marqueur : corps noir, bague bronze, pointe feutre ; ombre portée sur la feuille
+function drawMarker(x, tipX, tipY, ang, lift) {
+  x.save(); x.translate(tipX, tipY); x.rotate(ang); x.scale(.78, .78);
+  x.save(); x.translate(18 + lift * 40, 26 + lift * 50); x.globalAlpha = .28 * (1 - lift * .5); x.filter = `blur(${8 + lift * 14}px)`;
+  x.fillStyle = '#000'; x.fillRect(10, -24, 470, 48); x.restore();
+  x.translate(0, -lift * 10);
+  const tip = x.createLinearGradient(0, -10, 0, 10); tip.addColorStop(0, '#9c8466'); tip.addColorStop(1, '#5c4a35');
+  x.fillStyle = tip; x.beginPath(); x.moveTo(-4, -4); x.lineTo(30, -11); x.lineTo(30, 11); x.lineTo(-4, 4); x.closePath(); x.fill();
+  const cone = x.createLinearGradient(0, -22, 0, 22); cone.addColorStop(0, '#5a5a5a'); cone.addColorStop(.35, '#2a2a2a'); cone.addColorStop(1, '#0e0e0e');
+  x.fillStyle = cone; x.beginPath(); x.moveTo(28, -12); x.lineTo(70, -26); x.lineTo(70, 26); x.lineTo(28, 12); x.closePath(); x.fill();
+  const body = x.createLinearGradient(0, -30, 0, 30); body.addColorStop(0, '#4a4a4a'); body.addColorStop(.18, '#262626'); body.addColorStop(.55, '#111'); body.addColorStop(1, '#050505');
+  x.fillStyle = body; x.beginPath(); x.roundRect(68, -30, 400, 60, 10); x.fill();
+  const band = x.createLinearGradient(0, -30, 0, 30); band.addColorStop(0, '#C9AE88'); band.addColorStop(.3, '#8B7355'); band.addColorStop(1, '#4d3e2c');
+  x.fillStyle = band; x.fillRect(92, -30, 26, 60); x.fillRect(420, -30, 14, 60);
+  x.fillStyle = 'rgba(255,255,255,0.10)'; x.fillRect(70, -24, 396, 6);
+  x.restore();
+}
+
+// ---------- texte ----------
+function fitFont(x, txt, font, size, maxW) { let s = size; do { x.font = font.replace('$', s); s -= 2; } while (x.measureText(txt).width > maxW && s > 10); return s + 2; }
+function phrase(x, txt, a, y, opt = {}) {
+  if (a <= 0) return; x.save(); x.globalAlpha = a; x.textAlign = 'center'; x.textBaseline = 'middle';
+  const s = fitFont(x, txt, opt.font || '600 $px Inter', opt.size || 54, 940);
+  x.shadowColor = 'rgba(0,0,0,0.85)'; x.shadowBlur = 24; x.fillStyle = opt.col || C.cream;
+  x.fillText(txt, 540, OY + y + (1 - a) * 18); x.restore();
+}
+
+// ---------- grand chiffre de l'année (dernier chiffre qui roule) ----------
+function bigYear(x, from, to, k, a, s = 1, label = true) {
+  if (a <= 0) return; x.save(); x.globalAlpha = a; x.translate(540, OY + 520); x.scale(s, s);
+  x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.font = '800 420px Fujecka';
+  const base = String(from).slice(0, 3), wb = x.measureText(base).width, wd = x.measureText('0').width, tot = wb + wd;
+  x.fillStyle = C.cream; x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = 40;
+  x.fillText(base, -tot / 2, 150);
+  x.save(); x.beginPath(); x.rect(-tot / 2 + wb - 10, -168, wd + 30, 330); x.clip();
+  const e = eio(k), h = 340;
+  x.fillText(String(from).slice(3), -tot / 2 + wb, 150 - e * h);
+  if (to !== from) { x.fillStyle = C.cream; x.fillText(String(to).slice(3), -tot / 2 + wb, 150 + (1 - e) * h); }
+  x.restore();
+  if (label) { x.font = '700 64px Fujecka'; x.textAlign = 'center'; x.fillStyle = C.bronzeL; x.shadowBlur = 0;
+    x.letterSpacing = '14px'; x.fillText('RÉSOLUTIONS', 7, -255); x.letterSpacing = '0px'; }
+  x.restore();
+}
+
+// ---------- état des feuilles à l'instant t ----------
+function sheetsAt(t) {
+  // renvoie la liste des feuilles visibles, du dessous vers le dessus : {an, Y, pos {x,y,r,s}, lift, blurK}
+  const out = [];
+  ANS.forEach((Y, i) => {
+    let born = i === 0 ? 0.6 : Y.trans + 1.0; if (t < born) return;
+    // arrivée (tombe d'en haut en tournant, atterrit à Y.land)
+    const kd = pr(t, born, Y.land - born), drop = eback(kd);
+    let x = SX, y = lerp(-1300, STOP, drop), r = lerp(9, 0, eo(kd)), s = lerp(1.05, 1, eo(kd)), lift = 1 - eo(kd);
+    // descente dans la pile quand une année plus récente arrive
+    ANS.slice(i + 1).forEach((N, j) => {
+      const kp = eio(pr(t, N.trans + 0.2, 0.55)), slot = PILE[Math.min(j + 1, 2)], prev = PILE[Math.min(j, 2)];
+      x += lerp(prev.dx, slot.dx, kp) - prev.dx; y += lerp(prev.dy, slot.dy, kp) - prev.dy; r += lerp(prev.r, slot.r, kp) - prev.r;
+    });
+    out.push({ an: Y.an, Y, x, y, r, s, lift, i });
+  });
+  // sortie finale : toute la pile glisse vers le bas
+  const ko = eio(pr(t, T_OUT, 0.5)); out.forEach((S) => { S.y += ko * 2300; S.r += ko * 4; });
+  return out;
+}
+let SHEET_IMG = {};
+function drawSheet(x, S, t, top) {
+  x.save(); x.translate(S.x + SW / 2, OY + S.y + SH / 2); x.rotate(S.r * Math.PI / 180); x.scale(S.s, S.s); x.translate(-SW / 2, -SH / 2);
+  // ombre portée réaliste : contact serré + ombre diffuse, plus large quand la feuille est en l'air
+  x.save(); x.fillStyle = 'rgba(0,0,0,0.55)'; x.filter = `blur(${6 + S.lift * 30}px)`; x.fillRect(10 + S.lift * 30, 16 + S.lift * 60, SW - 6, SH - 4); x.restore();
+  x.save(); x.fillStyle = 'rgba(0,0,0,0.35)'; x.filter = 'blur(2px)'; x.fillRect(2, 4, SW, SH); x.restore();
+  if (top) { x.drawImage(PAPER, 0, 0); drawSheetContent(x, S.an, t, 5, S.Y); }
+  else { if (!SHEET_IMG[S.an]) SHEET_IMG[S.an] = sheetImage(S.an); x.drawImage(SHEET_IMG[S.an], 0, 0); }
+  if (S.an === 2027) {          // coche au marqueur
+    const kc = pr(t, T_CHECK0, T_CHECK1 - T_CHECK0); if (kc > 0) drawCheck(x, kc);
+  }
+  x.restore();
+}
+function markerAt(t) {          // position de la pointe (coordonnées locales de la feuille), angle, levée
+  const enter = eo(pr(t, T_MARK, 0.4)), leave = eio(pr(t, T_CHECK1 + 0.2, 0.55));
+  const kc = pr(t, T_CHECK0, T_CHECK1 - T_CHECK0), idx = Math.min(CK_PTS.length - 1, Math.floor(CK_PTS.length * kc));
+  let [px, py] = CK_PTS[t < T_CHECK0 ? 0 : idx];
+  const ang = -0.62 + 0.06 * Math.sin(t * 3), pre = t < T_CHECK0 ? 1 - eo(pr(t, T_MARK + 0.2, T_CHECK0 - T_MARK - 0.2)) : 0;
+  px += (1 - enter) * 700 + leave * 600; py += (1 - enter) * 900 + leave * 700 - pre * 30;
+  const lift = t < T_CHECK0 ? pre * .6 + (1 - enter) * .4 : leave * .8;
+  return { px, py, ang, lift, on: t > T_MARK && leave < 1 };
+}
+
+// ---------- caméra : léger flottement, zoom sur la première case ----------
+function camera(t) {
+  const fx = 5 * Math.sin(t * 0.9) + 3 * Math.sin(t * 2.3 + 1), fy = 4 * Math.sin(t * 0.7 + 2) + 2 * Math.sin(t * 1.9);
+  const fr = 0.25 * Math.sin(t * 0.5);
+  const kz = eio(pr(t, T_MARK - 0.2, 0.9)) * (1 - eio(pr(t, T_OUT, 0.4)));
+  const z = 1 + (FMT === '45' ? 0.12 : 0.22) * kz + 0.02 * Math.sin(t * 0.6);
+  const fx2 = SX + LX + BOX * .5 + 300, fy2 = OY + STOP + LY0 + BOX * .5 + 170;   // point visé
+  return { fx, fy, fr, z, cx: lerp(540, fx2, kz), cy: lerp(OY + 540, fy2, kz) };
+}
+function withCam(x, cam, fn) {
+  x.save(); x.translate(540 + cam.fx, OY + 540 + cam.fy); x.rotate(cam.fr * Math.PI / 180); x.scale(cam.z, cam.z); x.translate(-cam.cx, -cam.cy); fn(); x.restore();
+}
+
+// ---------- carton final ----------
+function card(x, t) {
+  const a = eo(pr(t, T_CARD, 0.3)); if (a <= 0) return;
+  x.save(); x.globalAlpha = a;
+  // grande case cochée : le même geste que dans la vidéo
+  const bx = 540 - 85, by = OY + 40, kb = pr(t, T_CARD, 0.25), kc = pr(t, T_CARD + 0.2, 0.35);
+  x.save(); x.globalAlpha = a * cl(kb * 2); drawBox(x, bx, by, 77, 170, 7, C.cream); x.restore();
+  if (kc > 0) { x.save(); x.translate(bx, by); x.scale(170 / BOX, 170 / BOX); x.translate(-LX, -LY0); x.globalCompositeOperation = 'source-over';
+    const n = Math.floor(CK_PTS.length * kc); for (let i = 0; i < n; i++) { const [px, py] = CK_PTS[i], f = i / CK_PTS.length;
+      x.fillStyle = C.bronze; x.beginPath(); x.arc(px, py, 7 * (0.8 + 0.3 * Math.sin(f * 9)), 0, 6.283); x.fill(); } x.restore(); }
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  const r1 = eo(pr(t, T_CARD + 0.35, 0.35)), r2 = eo(pr(t, T_CARD + 0.75, 0.3));
+  x.globalAlpha = a * r1; x.fillStyle = C.cream; fitFont(x, 'LA PREMIÈRE CASE,', '800 $px Fujecka', 112, 960); x.fillText('LA PREMIÈRE CASE,', 540, OY + 372 + (1 - r1) * 30);
+  x.globalAlpha = a * r2; x.fillStyle = C.bronzeL; x.save(); x.translate(540, OY + 500); x.scale(1.15 - .15 * r2, 1.15 - .15 * r2);
+  fitFont(x, "C'EST UN TEST.", '800 $px Fujecka', 138, 980); x.fillText("C'EST UN TEST.", 0, 0); x.restore();
+  const r3 = eo(pr(t, T_CARD + 1.3, 0.4)); x.globalAlpha = a * r3; x.fillStyle = C.cream; x.font = '600 50px Inter';
+  x.fillText('As-tu le profil pour vendre des', 540, OY + 610 + (1 - r3) * 20); x.fillText('voitures sans les acheter ?', 540, OY + 674 + (1 - r3) * 20);
+  const r4 = eo(pr(t, T_CARD + 1.9, 0.35)); x.globalAlpha = a * r4; const bw = 760, bh = 124, byy = OY + 750;
+  x.save(); x.translate(540, byy + bh / 2); x.scale(.92 + .08 * r4, .92 + .08 * r4);
+  x.shadowColor = 'rgba(0,0,0,0.5)'; x.shadowBlur = 30; x.shadowOffsetY = 10; x.fillStyle = C.bronze; x.beginPath(); x.roundRect(-bw / 2, -bh / 2, bw, bh, 16); x.fill();
+  x.shadowColor = 'transparent'; x.fillStyle = C.cream; x.font = '800 60px Fujecka'; x.textBaseline = 'middle'; x.fillText('FAIS LE TEST GRATUIT', 0, 4); x.restore();
+  const r5 = eo(pr(t, T_CARD + 2.3, 0.35)); x.globalAlpha = a * r5; x.fillStyle = 'rgba(248,246,243,0.75)'; x.font = '400 44px Inter'; x.textBaseline = 'alphabetic';
+  x.fillText('13 questions. 3 minutes.', 540, OY + 950);
+  const r6 = eo(pr(t, T_CARD + 2.7, 0.45)); x.globalAlpha = a * r6; const lw = 420, lh = lw * 1331 / 4111;
+  x.drawImage(LOGO, 540 - lw / 2, OY + 1035 + (1 - r6) * 16, lw, lh);
+  x.restore();
+}
+
+// ---------- image à l'instant t ----------
+function renderAt(t) {
+  const x = g; x.save(); x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
+  const cam = camera(t), out = pr(t, T_OUT, 0.5);
+  // flou de mise au point pendant les changements d'année et à l'ouverture
+  let dim = 0, blur = 0;
+  const op = 1 - eo(pr(t, 0.55, 0.45)); dim = Math.max(dim, op); blur = Math.max(blur, op * 10);
+  ANS.forEach((Y) => { if (!Y.trans) return; const k = eio(pr(t, Y.trans, 0.3)) * (1 - eio(pr(t, Y.trans + 1.0, 0.3))); dim = Math.max(dim, k); blur = Math.max(blur, k * 9); });
+  withCam(x, cam, () => {
+    x.drawImage(TABLE, 0, 0);
+    x.save(); if (blur > .3) x.filter = `blur(${blur.toFixed(1)}px)`;
+    const S = sheetsAt(t); S.forEach((s, k) => drawSheet(x, s, t, k === S.length - 1));
+    x.restore();
+    const M = markerAt(t); const top = S[S.length - 1];
+    if (M.on && top && top.an === 2027) { x.save(); x.translate(top.x + SW / 2, OY + top.y + SH / 2); x.rotate(top.r * Math.PI / 180); x.translate(-SW / 2, -SH / 2);
+      drawMarker(x, M.px, M.py, M.ang, M.lift); x.restore(); }
+  });
+  // assombrissement + grand chiffre
+  if (dim > 0) { x.fillStyle = `rgba(6,6,6,${0.78 * dim})`; x.fillRect(0, 0, W, H); }
+  if (t < 1.0) { const a = 1 - eo(pr(t, 0.55, 0.4)); bigYear(x, 2025, 2025, 0, a, lerp(1, 1.12, pr(t, 0.55, 0.4))); }
+  ANS.forEach((Y, i) => { if (!Y.trans) return; const p = ANS[i - 1];
+    const a = eo(pr(t, Y.trans + 0.05, 0.3)) * (1 - eo(pr(t, Y.trans + 1.0, 0.25)));
+    bigYear(x, p.an, Y.an, pr(t, Y.trans + 0.45, 0.42), a, lerp(0.94, 1, eo(pr(t, Y.trans, 0.4))) + 0.12 * eo(pr(t, Y.trans + 1.0, 0.25))); });
+  // bandeau sombre sous les phrases : lisibles même quand la feuille passe dessous
+  const ph = Math.max(...ANS.map((Y, i) => eo(pr(t, Y.ph, 0.3)) * (1 - eo(pr(t, (i < 2 ? ANS[i + 1].trans : T_OUT) - 0.05, 0.2)))));
+  if (ph > 0) { const sg = x.createLinearGradient(0, OY + 930, 0, OY + 1200); sg.addColorStop(0, 'rgba(10,10,10,0)'); sg.addColorStop(.45, `rgba(10,10,10,${0.82 * ph})`); sg.addColorStop(1, `rgba(10,10,10,${0.9 * ph})`);
+    x.fillStyle = sg; x.fillRect(0, OY + 930, W, H - OY - 930); }
+  // phrases (hors caméra, toujours dans la zone lisible)
+  ANS.forEach((Y, i) => { const end = i < 2 ? ANS[i + 1].trans : T_ETSI;
+    phrase(x, Y.phrase, eo(pr(t, Y.ph, 0.3)) * (1 - eo(pr(t, end - 0.05, 0.2))), 1095); });
+  const ae = eo(pr(t, T_ETSI, 0.35)) * (1 - eo(pr(t, T_OUT - 0.1, 0.25)));
+  if (ae > 0) { x.save(); x.globalAlpha = ae; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = 'rgba(0,0,0,0.9)'; x.shadowBlur = 30;
+    x.font = '800 80px Fujecka'; x.fillStyle = C.cream; x.fillText('ET SI CETTE FOIS,', 540, OY + 1065 + (1 - ae) * 20);
+    x.fillStyle = C.bronzeL; x.fillText("C'ÉTAIT VRAI ?", 540, OY + 1152 + (1 - ae) * 20); x.restore(); }
+  // carton final sur fond plus sombre
+  if (t >= T_OUT) { x.fillStyle = `rgba(10,10,10,${0.7 * eo(pr(t, T_OUT + 0.2, 0.4))})`; x.fillRect(0, 0, W, H); card(x, t); }
+  // vignette + grain
+  const vg = x.createRadialGradient(540, H * .48, H * .3, 540, H * .5, H * .78); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.6)');
+  x.fillStyle = vg; x.fillRect(0, 0, W, H);
+  x.globalCompositeOperation = 'overlay'; x.drawImage(GRAIN[Math.floor(t * 30) % GRAIN.length], 0, 0, W, H); x.globalCompositeOperation = 'source-over';
+  if (Q.has('safe')) { x.strokeStyle = 'rgba(255,0,0,.7)'; x.lineWidth = 3; x.strokeRect(0, 250, W, 1250); }
+  x.restore();
+}
+window.renderAt = renderAt;
+
+window.ready = (async () => {
+  const F = [['Fujecka', 'FUJECKA-ExtraBold.ttf', '800'], ['Fujecka', 'FUJECKA-Bold.ttf', '700'], ['Inter', 'inter-latin-400-normal.woff2', '400'],
+    ['Inter', 'inter-latin-600-normal.woff2', '600'], ['Caveat', 'caveat-latin.woff2', '400 700'], ['Permanent Marker', 'permanent-marker.woff2', '400']];
+  await Promise.all(F.map(([f, u, w]) => new FontFace(f, `url(assets/fonts/${u})`, { weight: w }).load().then((ff) => document.fonts.add(ff))));
+  LOGO = new Image(); LOGO.src = 'assets/logo/forge-logo-complet-pour-fond-sombre.svg'; await LOGO.decode();
+  buildTable(); buildPaper(); buildGrain(); renderAt(Number(Q.get('t') || 0));
+})();
+</script></body></html>
