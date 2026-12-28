@@ -255,7 +255,7 @@ function card(x, t) {
   x.globalAlpha = a * r2; x.fillStyle = C.bronzeL; x.save(); x.translate(540, OY + 500); x.scale(1.15 - .15 * r2, 1.15 - .15 * r2);
   fitFont(x, "C'EST UN TEST.", '800 $px Fujecka', 138, 980); x.fillText("C'EST UN TEST.", 0, 0); x.restore();
   const r3 = eo(pr(t, T_CARD + 1.3, 0.4)); x.globalAlpha = a * r3; x.fillStyle = C.cream; x.font = '600 50px Inter';
-  x.fillText('As-tu le profil pour vendre des', 540, OY + 610 + (1 - r3) * 20); x.fillText('voitures sans les acheter ?', 540, OY + 674 + (1 - r3) * 20);
+  x.fillText('As-tu le profil pour', 540, OY + 610 + (1 - r3) * 20); x.fillText("entreprendre dans l'automobile ?", 540, OY + 674 + (1 - r3) * 20);
   const r4 = eo(pr(t, T_CARD + 1.9, 0.35)); x.globalAlpha = a * r4; const bw = 760, bh = 124, byy = OY + 750;
   x.save(); x.translate(540, byy + bh / 2); x.scale(.92 + .08 * r4, .92 + .08 * r4);
   x.shadowColor = 'rgba(0,0,0,0.5)'; x.shadowBlur = 30; x.shadowOffsetY = 10; x.fillStyle = C.bronze; x.beginPath(); x.roundRect(-bw / 2, -bh / 2, bw, bh, 16); x.fill();
