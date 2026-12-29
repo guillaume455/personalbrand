@@ -229,8 +229,8 @@ const VISUELS = {
   barres: (groupes) => `<div class="barres">${groupes.map((g) => `<div class="g"><div class="pile">${g.segments.map((h) =>
     `<i style="height:${h}px" class="${g.on ? 'on' : ''}"></i>`).join('')}</div><span>${g.label}</span></div>`).join('')}</div>`,
   // Cycle de l'argent
-  cycle: (labels) => `<div class="cycle"><svg viewBox="0 0 300 300"><defs><marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#B39674"/></marker></defs>
-    <path d="M150 30 A120 120 0 0 1 254 210" marker-end="url(#fl)"/><path d="M234 236 A120 120 0 0 1 66 236" marker-end="url(#fl)"/><path d="M46 210 A120 120 0 0 1 130 32" marker-end="url(#fl)"/></svg>
+  cycle: (labels) => `<div class="cycle"><svg viewBox="0 0 300 300"><defs><marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#B39674"/></marker></defs>
+    <path d="M150 30 A120 120 0 0 1 254 210"/><path d="M234 236 A120 120 0 0 1 66 236"/><path d="M46 210 A120 120 0 0 1 130 32"/></svg>
     ${labels.map((l, i) => `<span class="c${i}">${l}</span>`).join('')}</div>`,
   // Deux colonnes opposées
   colonnes: (cols) => `<div class="colonnes">${cols.map(([h, t]) => `<div><em>${h}</em><p>${t}</p></div>`).join('')}</div>`,
@@ -238,6 +238,7 @@ const VISUELS = {
 
 function flux(s) {
   const parts = [];
+  if (s.surTitre) parts.push(`<div class="sur-titre">${s.surTitre}</div>`);
   if (s.titre) parts.push(`<div class="titre" style="font-size:${s.taille || 80}px">${s.titre}</div>`);
   if (s.visuelAvant) parts.push(s.visuelAvant);
   if (s.corps) parts.push(`<div class="corps">${paras(s.corps)}</div>`);
@@ -288,10 +289,12 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   .flux.centre { justify-content: center; }
   .flux.bas { top: auto; bottom: 150px; gap: 30px; }
   .flux .note { position: static; }
+  .sur-titre { font: 600 24px/1 Inter; letter-spacing: .22em; text-transform: uppercase; color: var(--bronzeL); margin-bottom: -22px; }
   .bande { position: absolute; left: 0; right: 0; top: 0; z-index: 1; background-size: cover; background-position: center;
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%); }
   .avec-bande .prog { z-index: 6; }
   .decoupe { position: absolute; z-index: 1; bottom: 0; }
+  .pied { z-index: 6; }
   .signet2 { width: 52px; height: 66px; }
   .signet2 path { fill: none; stroke: var(--bronzeL); stroke-width: 5; stroke-linejoin: round; }
 
@@ -312,7 +315,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   .etapes > div { position: relative; width: 25%; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
   .etapes i { width: 42px; height: 42px; border-radius: 50%; background: var(--noir); border: 3px solid var(--bronzeL); }
   .etapes > div:last-child i { background: var(--bronzeL); }
-  .etapes span { font: 600 25px/1.2 Inter; color: var(--creme); padding-right: 10px; }
+  .etapes span { font: 600 30px/1.2 Inter; color: var(--creme); padding-right: 10px; }
 
   .duel { display: flex; gap: 20px; }
   .duel > div { flex: 1; border: 2px solid rgba(248,246,243,.16); border-radius: 18px; padding: 30px; background: rgba(248,246,243,.03); }
@@ -358,5 +361,5 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   .colonnes > div:last-child { border-color: var(--bronzeL); }
   .colonnes em { display: block; font: 600 20px/1.2 Inter; letter-spacing: .16em; text-transform: uppercase; color: var(--bronzeL); font-style: normal; margin-bottom: 16px; }
   .colonnes p { font: 400 33px/1.3 Inter; color: var(--creme); }
-  .colonnes strong { font-family: Fujecka; font-weight: 800; text-transform: uppercase; color: var(--bronzeL); }
+  .colonnes strong { font-weight: 600; color: var(--bronzeL); }
 </style>`);
