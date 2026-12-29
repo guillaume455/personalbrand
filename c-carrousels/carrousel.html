@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carrousel FORGE</title>
+<style>
+  @font-face { font-family: Fujecka; src: url(assets/fonts/FUJECKA-ExtraBold.ttf); font-weight: 800; }
+  @font-face { font-family: Inter; src: url(assets/fonts/inter-latin-400-normal.woff2); font-weight: 400; }
+  @font-face { font-family: Inter; src: url(assets/fonts/inter-latin-600-normal.woff2); font-weight: 600; }
+  @font-face { font-family: Caveat; src: url(assets/fonts/caveat-latin.woff2); font-weight: 400 700; }
+
+  :root {
+    --noir: #0A0A0A; --creme: #F8F6F3; --bronze: #8B7355; --bronzeL: #B39674;
+    --texte: rgba(248, 246, 243, .86); --doux: rgba(248, 246, 243, .55);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #222; }
+  .slide {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    background: var(--noir); color: var(--creme); font-family: Inter, sans-serif;
+  }
+  /* Le dégradé chaud de la série, plus discret, et le grain */
+  .slide::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(120% 70% at 100% 100%, rgba(139, 115, 85, .42), rgba(139, 115, 85, 0) 62%),
+      radial-gradient(80% 50% at 0% 0%, rgba(139, 115, 85, .10), rgba(139, 115, 85, 0) 70%);
+  }
+  .slide::after {
+    content: ""; position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: .09; mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -0.1'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
+  }
+  .z { position: relative; z-index: 2; }
+
+  /* En-tête : barre de progression + rubrique */
+  .prog { position: absolute; left: 80px; right: 80px; top: 72px; display: flex; gap: 8px; z-index: 5; }
+  .prog i { flex: 1; height: 4px; border-radius: 2px; background: rgba(248, 246, 243, .14); }
+  .prog i.on { background: var(--bronzeL); }
+  .kick {
+    position: absolute; left: 80px; top: 108px; z-index: 5;
+    font: 600 22px/1 Inter; letter-spacing: .22em; text-transform: uppercase; color: var(--bronzeL);
+  }
+
+  /* Pied : logo, site, invitation à glisser */
+  .pied { position: absolute; left: 80px; right: 80px; bottom: 64px; height: 46px; display: flex; align-items: center; justify-content: space-between; z-index: 5; }
+  .pied img { height: 44px; }
+  .pied .site { font: 400 22px/1 Inter; color: var(--doux); letter-spacing: .02em; }
+  .pied .glisse { display: flex; align-items: center; gap: 14px; font: 600 20px/1 Inter; letter-spacing: .18em; text-transform: uppercase; color: var(--doux); }
+  .pied .glisse b { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--bronzeL); display: grid; place-items: center; color: var(--bronzeL); font: 400 26px/1 Inter; }
+
+  /* Typographie */
+  .titre { font: 800 84px/1.0 Fujecka; text-transform: uppercase; letter-spacing: .005em; color: var(--creme); }
+  .titre em, .cit em { font-style: normal; color: var(--bronzeL); }
+  .corps { font: 400 37px/1.42 Inter; color: var(--texte); }
+  .corps p + p { margin-top: 26px; }
+  .corps strong { font-weight: 600; color: var(--bronzeL); }
+  .main { font: 700 54px/1.08 Caveat; color: var(--bronzeL); }
+  .bloc { position: absolute; left: 80px; right: 80px; z-index: 3; }
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<script src="contenu.js"></script>
+<script src="gabarits.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const C = CARROUSELS[q.get('c')];
+  const n = Number(q.get('s') || 1);
+  window.NB = C.slides.length;
+  window.ready = (async () => {
+    document.getElementById('scene').innerHTML = rendre(C, n);
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; })));
+    if (window.ajuster) window.ajuster();
+  })();
+</script>
+</body>
+</html>
