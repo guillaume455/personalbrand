@@ -15,7 +15,7 @@ const CARROUSELS = {
         photoStyle: 'background-size:auto 1500px;background-position:-30px -400px;',
         voile: 'background:linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0) 48%, rgba(10,10,10,.9) 64%, #0A0A0A 80%)',
         surPhoto: '<div class="sur-etiquette">?</div>',
-        kick: 'Achat-revente auto',
+        auteur: "16 ans dans l'achat-revente auto",
         top: 850,
         taille: 92,
         titre: 'Combien il faut <em>vraiment</em> pour se lancer ?',
@@ -48,7 +48,7 @@ const CARROUSELS = {
         type: 'modele', num: 3, kick: 'Modèle 3 sur 4',
         titre: "L'enseigne.",
         corps: ['Une franchise avec une marque, des outils, un accompagnement.', "Le même budget qu'un stock en solo, mais tu valorises plus vite et tu évites beaucoup d'erreurs."],
-        main: "Tu n'achètes pas que des voitures. Tu achètes un système.", topMain: 770,
+        main: "Tu n'achètes pas que des voitures. Tu achètes un système.", topMain: 780,
         jauge: ['Capital immobilisé', 3, "Comme un petit stock"],
       },
       {
@@ -58,7 +58,7 @@ const CARROUSELS = {
         voile: 'background:linear-gradient(180deg, rgba(10,10,10,.6), rgba(10,10,10,.2) 40%, rgba(10,10,10,.85) 75%)',
         titre: 'Le grand parc.',
         corps: ["Du volume, des locaux, une équipe. C'est une entreprise complète, pas un lancement.", "On y arrive, on n'y démarre pas."],
-        main: "Le sommet de l'échelle. Pas la première marche.", topMain: 790,
+        main: "Le sommet de l'échelle. Pas la première marche.", topMain: 775,
         jauge: ['Capital immobilisé', 4, 'Une entreprise complète'],
       },
       {
@@ -79,11 +79,13 @@ const CARROUSELS = {
       },
       {
         type: 'citation', kick: 'La phrase honnête',
+        photo: 'assets/img/studio.jpg',
+        photoStyle: 'background-size:auto 800px;background-position:30% 100%;top:auto;height:800px;bottom:0;',
+        voile: 'background:linear-gradient(180deg, #0A0A0A 0, #0A0A0A 600px, rgba(10,10,10,0) 830px, rgba(10,10,10,0) 960px, rgba(10,10,10,.96) 1170px);',
         citation: 'Ton budget définit ton point de départ, <em>pas tes chances de réussite.</em>',
-        topCit: 330, taille: 82,
+        topCit: 290, taille: 78,
         corps: ["Ce qui fait réussir, c'est la méthode : la tienne, apprise sur le terrain, ou celle d'un système qui a fait ses preuves."],
-        topCorps: 820,
-        signature: 'Guillaume', topSig: 1080,
+        topCorps: 1050,
       },
       {
         type: 'cta', kick: 'Avant de partir',
