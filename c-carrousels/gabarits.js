@@ -200,3 +200,163 @@ document.head.insertAdjacentHTML('beforeend', `<style>
     font: 800 40px/1 Fujecka; letter-spacing: .03em; text-transform: uppercase; }
   .rassure { margin-top: 22px; text-align: center; font: 400 25px/1 Inter; color: var(--doux); letter-spacing: .04em; }
 </style>`);
+
+// =====================================================================================
+// Gabarits « en flux » pour les carrousels suivants : le contenu s'empile de haut en bas,
+// plus besoin de positionner chaque bloc à la main.
+// =====================================================================================
+
+const ICONES = { plus: '+', moins: '−', check: '✓', croix: '✕', alerte: '!' };
+
+const VISUELS = {
+  // Liste à puces avec icône ronde
+  puces: (items, icone = 'check') => `<div class="puces">${items.map((t, i) =>
+    `<div><b class="ic ${icone}">${icone === 'num' ? i + 1 : ICONES[icone]}</b><span>${t}</span></div>`).join('')}</div>`,
+  // Pastilles
+  chips: (items) => `<div class="chips">${items.map((t) => `<span>${t}</span>`).join('')}</div>`,
+  // Frise d'étapes
+  etapes: (items) => `<div class="etapes">${items.map((t, i) => `<div><i></i><span>${t}</span></div>`).join('')}</div>`,
+  // Deux cartes côte à côte : [{tag, titre, texte, on}]
+  duel: (cartes) => `<div class="duel">${cartes.map((c) =>
+    `<div class="${c.on ? 'on' : ''}${c.off ? ' off' : ''}"><em>${c.tag}</em><strong>${c.titre}</strong>${c.texte ? `<p>${c.texte}</p>` : ''}</div>`).join('')}</div>`,
+  // 12 mois bloqués
+  mois: (legende) => `<div class="mois">${'JFMAMJJASOND'.split('').map((m) => `<div><i></i><span>${m}</span></div>`).join('')}</div><div class="legende">${legende}</div>`,
+  // Vignettes photo avec légende
+  vignettes: (items) => `<div class="vignettes">${items.map(([src, t]) => `<figure><img src="${src}"><figcaption>${t}</figcaption></figure>`).join('')}</div>`,
+  // Équation en cases
+  equation: (cases) => `<div class="equation">${cases.map((c) => c === '=' || c === '+' ? `<b>${c}</b>` : `<span>${c}</span>`).join('')}</div>`,
+  // Comparaison de barres (hauteurs relatives, sans chiffres)
+  barres: (groupes) => `<div class="barres">${groupes.map((g) => `<div class="g"><div class="pile">${g.segments.map((h) =>
+    `<i style="height:${h}px" class="${g.on ? 'on' : ''}"></i>`).join('')}</div><span>${g.label}</span></div>`).join('')}</div>`,
+  // Cycle de l'argent
+  cycle: (labels) => `<div class="cycle"><svg viewBox="0 0 300 300"><defs><marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#B39674"/></marker></defs>
+    <path d="M150 30 A120 120 0 0 1 254 210" marker-end="url(#fl)"/><path d="M234 236 A120 120 0 0 1 66 236" marker-end="url(#fl)"/><path d="M46 210 A120 120 0 0 1 130 32" marker-end="url(#fl)"/></svg>
+    ${labels.map((l, i) => `<span class="c${i}">${l}</span>`).join('')}</div>`,
+  // Deux colonnes opposées
+  colonnes: (cols) => `<div class="colonnes">${cols.map(([h, t]) => `<div><em>${h}</em><p>${t}</p></div>`).join('')}</div>`,
+};
+
+function flux(s) {
+  const parts = [];
+  if (s.titre) parts.push(`<div class="titre" style="font-size:${s.taille || 80}px">${s.titre}</div>`);
+  if (s.visuelAvant) parts.push(s.visuelAvant);
+  if (s.corps) parts.push(`<div class="corps">${paras(s.corps)}</div>`);
+  if (s.visuel) parts.push(s.visuel);
+  if (s.main) parts.push(note(0, s.main, s.nom).replace(' style="top:0px"', '').replace('class="bloc note"', 'class="note"'));
+  return parts.join('');
+}
+
+Object.assign(GABARITS, {
+  // Slide de texte en flux, avec bandeau photo, grand numéro ou personnage détouré en option
+  page(C, s, n) {
+    const H = s.bande || 0;
+    const fond = (H ? `<div class="bande" style="height:${H}px;background-image:url(${s.photo});${s.photoStyle || ''}"></div>` : '')
+      + (s.decoupe ? `<img class="decoupe" src="${s.decoupe}" style="${s.decoupeStyle || ''}">` : '');
+    const num = s.num ? `<div class="grand-num" ${H ? `style="top:${H - 200}px"` : ''}>${s.num}</div>` : '';
+    return cadre(C, n, `${num}<div class="flux ${s.centre !== false && !H ? 'centre' : ''}" style="top:${H ? H - 40 : 175}px;${s.fluxStyle || ''}">${flux(s)}</div>`,
+      { kick: H ? null : s.kick, fond, classe: H ? 'avec-bande' : '' });
+  },
+
+  // Couverture en flux : photo plein cadre ou personnage détouré, signature de Guillaume
+  une(C, s, n) {
+    const fond = (s.photo ? `<div class="photo" style="background-image:url(${s.photo});${s.photoStyle || ''}"></div><div class="voile" style="${s.voile || ''}"></div>` : '')
+      + (s.decoupe ? `<img class="decoupe" src="${s.decoupe}" style="${s.decoupeStyle || ''}">` : '') + (s.surPhoto || '');
+    return cadre(C, n, `<div class="auteur"><img src="${AVA}" alt=""><div><b>Guillaume Herbin</b><span>${s.auteur || "16 ans dans l'achat-revente auto"}</span></div></div>
+      <div class="flux bas" style="${s.fluxStyle || ''}">${s.visuel || ''}<div class="titre" style="font-size:${s.taille || 96}px">${s.titre}</div>${s.sous ? `<div class="corps" style="font-size:32px;${s.sousStyle || ''}">${paras(s.sous)}</div>` : ''}</div>`,
+    { fond, sansProg: true, classe: 'couv' });
+  },
+
+  // Fin : enregistrer, question signée, bouton du test
+  fin(C, s, n) {
+    return cadre(C, n, `<div class="flux" style="top:170px;bottom:150px;justify-content:space-between">
+      <div style="display:flex;flex-direction:column;gap:34px">
+        <svg class="signet2" viewBox="0 0 64 80"><path d="M6 4 H58 V76 L32 56 L6 76 Z"/></svg>
+        <div class="titre" style="font-size:${s.taille || 100}px">${s.titre}</div>
+        <div class="corps">${paras(s.corps)}</div>
+        ${note(0, s.main, 'Guillaume Herbin').replace(' style="top:0px"', '').replace('class="bloc note"', 'class="note"')}
+        ${s.visuel || ''}
+      </div>
+      <div><div class="bouton">Teste ton profil d’entrepreneur</div><div class="rassure">13 questions • 3 minutes • Résultat immédiat</div></div>
+    </div>`, { kick: s.kick || 'Avant de partir', classe: 'fin' });
+  },
+});
+
+document.head.insertAdjacentHTML('beforeend', `<style>
+  .flux { position: absolute; left: 80px; right: 80px; bottom: 150px; z-index: 3; display: flex; flex-direction: column; gap: 46px; }
+  .flux .corps { font-size: 40px; }
+  .flux .main { font-size: 58px; }
+  .flux.centre { justify-content: center; }
+  .flux.bas { top: auto; bottom: 150px; gap: 30px; }
+  .flux .note { position: static; }
+  .bande { position: absolute; left: 0; right: 0; top: 0; z-index: 1; background-size: cover; background-position: center;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%); }
+  .avec-bande .prog { z-index: 6; }
+  .decoupe { position: absolute; z-index: 1; bottom: 0; }
+  .signet2 { width: 52px; height: 66px; }
+  .signet2 path { fill: none; stroke: var(--bronzeL); stroke-width: 5; stroke-linejoin: round; }
+
+  .puces { display: flex; flex-direction: column; gap: 24px; }
+  .puces > div { display: flex; align-items: center; gap: 26px; font: 400 42px/1.25 Inter; color: var(--creme); }
+  .puces .ic { flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font: 600 28px/1 Inter;
+    border: 2px solid var(--bronzeL); color: var(--bronzeL); }
+  .puces .ic.check { background: var(--bronzeL); color: var(--noir); }
+  .puces .ic.croix { border-color: rgba(248,246,243,.35); color: rgba(248,246,243,.7); }
+  .puces .ic.num { font-family: Fujecka; font-weight: 800; }
+  .puces strong { font-weight: 600; color: var(--creme); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 16px; }
+  .chips span { padding: 20px 30px; border-radius: 44px; border: 2px solid var(--bronzeL); font: 600 34px/1 Inter; color: var(--creme); }
+
+  .etapes { display: flex; justify-content: space-between; position: relative; padding-top: 6px; }
+  .etapes::before { content: ""; position: absolute; left: 20px; right: 20px; top: 26px; height: 3px; background: rgba(179,150,116,.45); }
+  .etapes > div { position: relative; width: 25%; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .etapes i { width: 42px; height: 42px; border-radius: 50%; background: var(--noir); border: 3px solid var(--bronzeL); }
+  .etapes > div:last-child i { background: var(--bronzeL); }
+  .etapes span { font: 600 25px/1.2 Inter; color: var(--creme); padding-right: 10px; }
+
+  .duel { display: flex; gap: 20px; }
+  .duel > div { flex: 1; border: 2px solid rgba(248,246,243,.16); border-radius: 18px; padding: 30px; background: rgba(248,246,243,.03); }
+  .duel > div.on { border-color: var(--bronzeL); background: rgba(179,150,116,.12); }
+  .duel > div.off { opacity: .45; }
+  .duel em { display: block; font: 600 20px/1 Inter; letter-spacing: .18em; text-transform: uppercase; color: var(--bronzeL); font-style: normal; margin-bottom: 16px; }
+  .duel strong { display: block; font: 800 44px/1.05 Fujecka; text-transform: uppercase; color: var(--creme); }
+  .duel p { margin-top: 14px; font: 400 27px/1.3 Inter; color: var(--texte); }
+
+  .mois { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; }
+  .mois div { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .mois i { width: 100%; height: 110px; border-radius: 8px; background: repeating-linear-gradient(-45deg, var(--bronzeL) 0 10px, #9d8263 10px 20px); }
+  .mois div:last-child i { background: rgba(248,246,243,.12); }
+  .mois span { font: 600 22px/1 Inter; color: var(--doux); }
+  .legende { margin-top: 14px; font: 600 22px/1 Inter; letter-spacing: .16em; text-transform: uppercase; color: var(--doux); }
+
+  .vignettes { display: flex; gap: 18px; }
+  .vignettes figure { flex: 1; }
+  .vignettes img { width: 100%; height: 200px; object-fit: cover; border-radius: 14px; display: block; }
+  .vignettes figcaption { margin-top: 12px; font: 600 21px/1.2 Inter; letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+
+  .equation { display: flex; align-items: center; gap: 16px; }
+  .equation span { flex: 1; min-height: 150px; border: 2px solid rgba(179,150,116,.6); border-radius: 16px; display: grid; place-items: center; text-align: center;
+    padding: 16px; font: 800 34px/1.05 Fujecka; text-transform: uppercase; color: var(--creme); }
+  .equation span:first-child { background: rgba(179,150,116,.14); }
+  .equation b { font: 800 50px/1 Fujecka; color: var(--bronzeL); }
+
+  .barres { display: flex; gap: 60px; align-items: flex-end; height: 330px; }
+  .barres .g { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .barres .pile { display: flex; gap: 10px; align-items: flex-end; }
+  .barres i { width: 110px; border-radius: 10px 10px 0 0; background: rgba(248,246,243,.18); }
+  .barres i.on { background: var(--bronzeL); }
+  .barres span { font: 600 22px/1.25 Inter; letter-spacing: .1em; text-transform: uppercase; color: var(--doux); max-width: 380px; }
+
+  .cycle { position: relative; width: 420px; height: 420px; margin: 0 auto; }
+  .cycle svg { width: 420px; height: 420px; }
+  .cycle path { fill: none; stroke: var(--bronzeL); stroke-width: 6; stroke-linecap: round; }
+  .cycle span { position: absolute; font: 800 32px/1 Fujecka; text-transform: uppercase; color: var(--creme); white-space: nowrap; transform: translate(-50%, -50%); }
+  .cycle .c0 { left: 210px; top: 18px; } .cycle .c1 { left: 400px; top: 330px; } .cycle .c2 { left: 20px; top: 330px; }
+
+  .colonnes { display: flex; gap: 20px; }
+  .colonnes > div { flex: 1; padding: 30px; border-radius: 18px; border: 2px solid rgba(248,246,243,.16); }
+  .colonnes > div:last-child { border-color: var(--bronzeL); }
+  .colonnes em { display: block; font: 600 20px/1.2 Inter; letter-spacing: .16em; text-transform: uppercase; color: var(--bronzeL); font-style: normal; margin-bottom: 16px; }
+  .colonnes p { font: 400 33px/1.3 Inter; color: var(--creme); }
+  .colonnes strong { font-family: Fujecka; font-weight: 800; text-transform: uppercase; color: var(--bronzeL); }
+</style>`);
