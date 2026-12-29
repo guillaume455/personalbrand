@@ -253,7 +253,8 @@ Object.assign(GABARITS, {
     const H = s.bande || 0;
     const fond = (H ? `<div class="bande" style="height:${H}px;background-image:url(${s.photo});${s.photoStyle || ''}"></div>` : '')
       + (s.decoupe ? `<img class="decoupe" src="${s.decoupe}" style="${s.decoupeStyle || ''}">` : '');
-    const num = s.num ? `<div class="grand-num" ${H ? `style="top:${H - 200}px"` : ''}>${s.num}</div>` : '';
+    if (H && s.kick && !s.surTitre) s = { ...s, surTitre: s.kick };
+    const num = s.num && !H ? `<div class="grand-num">${s.num}</div>` : '';
     return cadre(C, n, `${num}<div class="flux ${s.centre !== false && !H ? 'centre' : ''}" style="top:${H ? H - 40 : 175}px;${s.fluxStyle || ''}">${flux(s)}</div>`,
       { kick: H ? null : s.kick, fond, classe: H ? 'avec-bande' : '' });
   },

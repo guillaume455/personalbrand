@@ -24,7 +24,7 @@ Object.assign(CARROUSELS, {
         main: 'Voici comment faire la différence.',
       },
       {
-        type: 'page', kick: 'Promesse n°1', num: 1, centre: true,
+        type: 'page', kick: 'Promesse n°1', num: 1, centre: true, bande: 600, photo: IMG('b11.jpg'), photoStyle: 'background-position:50% 50%;',
         titre: '« Achète pas cher, <em>revends le double.</em> »', taille: 100,
         main: "Le chiffre qu'on te montre. Pas celui qui te reste.",
         fluxStyle: 'right:80px;',
@@ -49,11 +49,11 @@ Object.assign(CARROUSELS, {
         main: "Celui qui n'en connaît qu'un te vend le sien.",
       },
       {
-        type: 'page', kick: 'Promesse n°3', num: 3, centre: true,
+        type: 'page', kick: 'Promesse n°3', num: 3, centre: true, bande: 620, photo: IMG('b26.jpg'), photoStyle: 'background-position:50% 50%;',
         titre: '« Zéro risque. <em>Zéro stress.</em> »', taille: 110,
       },
       {
-        type: 'page', kick: 'Réalité n°3',
+        type: 'page', kick: 'Réalité n°3', bande: 430, photo: IMG('b48.jpg'), photoStyle: 'background-position:50% 50%;',
         titre: "Vendre des voitures, c'est engager ta responsabilité :", taille: 72,
         visuel: V.puces(['garantie de conformité', 'vices cachés', 'clients mécontents', 'voitures qui dorment'], 'alerte')
           + '<div class="corps">Le risque ne disparaît pas. <strong>Il se prévoit.</strong></div>',
@@ -95,7 +95,7 @@ Object.assign(CARROUSELS, {
         main: 'À partir de là, tout change.',
       },
       {
-        type: 'page', kick: 'Ce qui suit',
+        type: 'page', kick: 'Ce qui suit', bande: 560, photo: IMG('b16.jpg'), photoStyle: 'background-position:50% 50%;',
         titre: 'La voiture ne roule plus. <em>Elle attend.</em>', taille: 90,
         visuel: V.etapes(['Un diagnostic.', 'Puis une décision.', 'Puis des pièces.', "Puis un créneau d'atelier."]),
       },
@@ -112,7 +112,7 @@ Object.assign(CARROUSELS, {
         corps: 'Ce sont deux choses différentes.',
       },
       {
-        type: 'page', kick: 'Leçon n°2', num: 2,
+        type: 'page', kick: 'Leçon n°2', num: 2, bande: 560, photo: IMG('b54.jpg'), photoStyle: 'background-position:50% 50%;',
         titre: 'Le risque mécanique <em>fait la marge.</em>', taille: 92,
         corps: "Sur ce type de véhicule, ce n'est pas le prix d'achat qui fait la marge. <strong>C'est le risque mécanique.</strong>",
       },
@@ -145,7 +145,7 @@ Object.assign(CARROUSELS, {
         sous: 'Des photos ratées. Un vendeur pressé. Et pourtant, une des meilleures affaires de mes débuts.',
       },
       {
-        type: 'page', kick: "Ce que montrait l'annonce",
+        type: 'page', kick: "Ce que montrait l'annonce", bande: 420, photo: IMG('b39.jpg'), photoStyle: 'background-position:50% 50%;',
         titre: 'Cinq raisons de <em>passer son chemin.</em>', taille: 86,
         visuel: V.puces(['Photos ratées.', 'Vendeur pressé.', 'Il connaissait mal sa voiture.', 'Impossible à avoir au téléphone.', 'Pas commercial pour un sou.'], 'croix'),
       },
@@ -178,7 +178,7 @@ Object.assign(CARROUSELS, {
         main: "Mais la vraie leçon n'est pas le chiffre.",
       },
       {
-        type: 'page', kick: 'La leçon',
+        type: 'page', kick: 'La leçon', bande: 470, photo: IMG('b17.jpg'), photoStyle: 'background-position:50% 50%;',
         titre: 'La plupart éliminent une annonce sur sa <em>présentation.</em>', taille: 80,
         visuel: V.colonnes([['La plupart', 'Regardent les photos.'], ['Moi', '<strong>Je vérifie le dossier.</strong>']]),
         main: "Une mauvaise annonce n'est pas une mauvaise voiture.",
@@ -223,11 +223,11 @@ Object.assign(CARROUSELS, {
         titre: 'Combien de fois ton argent <em>revient.</em>', taille: 104,
       },
       {
-        type: 'page', kick: 'Question n°2', num: 2,
+        type: 'page', kick: 'Question n°2', num: 2, bande: 600, photo: IMG('b37.jpg'), photoStyle: 'background-position:50% 50%;',
         titre: 'Combien de fois tu peux <em>le replacer.</em>', taille: 104,
       },
       {
-        type: 'page', kick: 'Question n°3', num: 3,
+        type: 'page', kick: 'Question n°3', num: 3, bande: 600, photo: IMG('b84.jpg'), photoStyle: 'background-position:50% 50%;',
         titre: 'Combien de temps <br>il reste <em>bloqué.</em>', taille: 104,
         main: "Une voiture qui dort, c'est de l'argent qui ne travaille pas.",
       },
@@ -273,7 +273,7 @@ Object.assign(CARROUSELS, {
         corps: '…mais avec <strong>sa voiture en reprise.</strong>',
       },
       {
-        type: 'page', kick: 'Le réflexe',
+        type: 'page', kick: 'Le réflexe', bande: 580, photo: IMG('b55.jpg'), photoStyle: 'background-position:50% 50%;',
         titre: 'Beaucoup de débutants prennent <em>le premier.</em>', taille: 88,
         corps: "Et se félicitent d'avoir fait simple.",
         main: "C'est souvent le second qui rapporte le plus.",
@@ -284,12 +284,12 @@ Object.assign(CARROUSELS, {
         corps: "C'est une deuxième voiture qui rentre, <strong>à un prix que tu fixes toi,</strong> avec une marge que tu connais à l'avance.",
       },
       {
-        type: 'page', kick: 'Un seul rendez-vous',
+        type: 'page', kick: 'Un seul rendez-vous', bande: 480, photo: IMG('b15.jpg'), photoStyle: 'background-position:50% 50%;',
         titre: 'Une vente, et du stock <em>dans le même rendez-vous.</em>', taille: 92,
         visuel: V.equation(['1 rendez-vous', '=', '1 vente', '+', '1 voiture en stock']),
       },
       {
-        type: 'page', kick: 'Les conditions',
+        type: 'page', kick: 'Les conditions', bande: 520, photo: IMG('b63.jpg'), photoStyle: 'background-position:50% 50%;',
         titre: 'À deux <em>conditions.</em>', taille: 104,
         visuel: V.puces(['Tu estimes la reprise au <strong>prix du marché réel,</strong> pas au prix qui fait plaisir au client.', 'Tu sais déjà <strong>comment et où</strong> tu la revendras.'], 'num'),
       },
@@ -325,34 +325,34 @@ Object.assign(CARROUSELS, {
         sous: 'Ce ne sont pas deux variantes du même métier. Ce sont deux logiques d’argent opposées.',
       },
       {
-        type: 'page', kick: 'Modèle 1 : le marchand', num: 1,
+        type: 'page', kick: 'Modèle 1 : le marchand', num: 1, bande: 560, photo: IMG('b31.jpg'), photoStyle: 'background-position:50% 30%;',
         titre: 'Le marchand achète <br><em>la voiture.</em>', taille: 96,
         visuel: V.etapes(['Il la paie.', 'Il la porte.', 'Il la prépare.', 'Il la revend.']),
         main: 'Son capital travaille. Son risque aussi.',
       },
       {
-        type: 'page', kick: 'Modèle 1 : le marchand',
+        type: 'page', kick: 'Modèle 1 : le marchand', bande: 620, photo: IMG('b16.jpg'), photoStyle: 'background-position:50% 50%;',
         titre: 'Son <em>risque ?</em>', taille: 120,
         visuel: V.chips(['La décote.', "L'immobilisation.", 'Les frais.', 'Le SAV.']),
       },
       {
-        type: 'page', kick: 'Modèle 2 : vendre sans acheter', num: 2,
+        type: 'page', kick: 'Modèle 2 : vendre sans acheter', num: 2, bande: 600, photo: IMG('b73.jpg'), photoStyle: 'background-position:50% 35%;',
         titre: "L'autre vend <em>sans acheter.</em>", taille: 100,
         corps: 'Il vend la voiture pour son propriétaire et <strong>se rémunère à la commission.</strong>',
       },
       {
-        type: 'page', kick: 'Modèle 2 : vendre sans acheter',
+        type: 'page', kick: 'Modèle 2 : vendre sans acheter', bande: 600, photo: IMG('b53.jpg'), photoStyle: 'background-position:50% 35%;',
         titre: 'Pas de stock <em>à financer.</em>', taille: 100,
         corps: 'Pas de trésorerie bloquée.',
         main: 'Mais tout repose sur sa capacité à rentrer des mandats et à vendre vraiment.',
       },
       {
-        type: 'page', kick: 'En une phrase',
+        type: 'page', kick: 'En une phrase', bande: 560, photo: IMG('b24.jpg'), photoStyle: 'background-position:50% 50%;',
         titre: 'Dit <em>autrement :</em>', taille: 110,
         visuel: V.colonnes([['Chez le marchand', "C'est <strong>l'argent</strong> qui travaille."], ['Quand tu vends sans acheter', "C'est <strong>le commercial.</strong>"]]),
       },
       {
-        type: 'page', kick: 'Pas de gagnant',
+        type: 'page', kick: 'Pas de gagnant', bande: 560, photo: IMG('b69.jpg'), photoStyle: 'background-position:50% 50%;',
         titre: "Aucun des deux n'est <em>meilleur.</em>", taille: 96,
         corps: 'Ils ne demandent ni le même capital, ni les mêmes compétences, ni le même tempérament.',
         visuel: V.chips(['Capital', 'Compétences', 'Tempérament']),
@@ -363,7 +363,7 @@ Object.assign(CARROUSELS, {
         corps: "C'était le seul modèle compatible avec mes moyens de l'époque.",
       },
       {
-        type: 'page', kick: 'La bonne question',
+        type: 'page', kick: 'La bonne question', bande: 460, photo: IMG('b30.jpg'), photoStyle: 'background-position:50% 50%;',
         titre: 'La bonne question n’est pas «&nbsp;lequel <em>rapporte le plus</em>&nbsp;».', taille: 80,
         corps: 'C’est « lequel correspond à ce que tu as aujourd’hui : <strong>du capital, ou du temps et du réseau ?</strong> ».',
         visuel: V.duel([{ tag: 'Option 1', titre: 'Du capital' }, { tag: 'Option 2', titre: 'Du temps et du réseau' }]),
